@@ -69,6 +69,11 @@ export function lastActivity(data: OpenSourceData) {
   const dates = [
     ...data.days.filter((day) => day.active).map((day) => day.date),
     ...data.contributions.flatMap((repo) => repo.pullRequests.map((pr) => pr.date)),
+    ...data.contributions.flatMap((repo) =>
+      (repo.reports ?? []).map((report) => report.closed ?? report.filed),
+    ),
+    ...(data.credits?.advisories ?? []).map((advisory) => advisory.published),
+    ...(data.credits?.coAuthored ?? []).map((pr) => pr.merged),
     ...data.releases.map((release) => release.released),
   ];
   return dates.sort().at(-1) ?? data.today;

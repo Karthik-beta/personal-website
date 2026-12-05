@@ -1,7 +1,7 @@
 import { home } from "@/content/home";
 import { openSource } from "@/content/open-source";
 import type { OpenSourceData } from "./index";
-import type { PullRequest } from "./fetch";
+import type { Advisory, PullRequest, Report } from "./fetch";
 
 // The open-source data in words, shared by the pages and their Markdown versions.
 
@@ -54,13 +54,115 @@ export function counts(pullRequests: PullRequest[]) {
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-/** The whole ledger in one line: "6 pull requests to 3 projects: 1 merged, 5 in review." */
+/**
+ * A report's status in words, split so the first part can link to the fix: "Fixed by someone" +
+ * "3 days after my report"; "Fix in review" + "by someone"; "Open for 2 days".
+ */
+export function reportStatus(report: Report, today: string): { lead: string; rest: string } {
+  if (report.fix?.state === "merged") {
+    const n = daysBetween(report.filed, report.fix.date);
+    return {
+      lead: `Fixed by ${report.fix.author}`,
+      rest: n === 0 ? "the same day" : `${days(n)} after my report`,
+    };
+  }
+  if (report.fix) return { lead: "Fix in review", rest: `by ${report.fix.author}` };
+  if (report.state === "fixed") {
+    const n = daysBetween(report.filed, report.closed ?? today);
+    return {
+      lead: "",
+      rest: n === 0 ? "Closed as fixed the same day" : `Closed as fixed after ${days(n)}`,
+    };
+  }
+  const n = daysBetween(report.filed, today);
+  return { lead: "", rest: n === 0 ? "Open since today" : `Open for ${days(n)}` };
+}
+
+export const reportStatusText = (report: Report, today: string) => {
+  const { lead, rest } = reportStatus(report, today);
+  return [lead, rest].filter(Boolean).join(" ");
+};
+
+/** Reports that aren't open any more: fixed by Karthik's own pull request or by someone else. */
+const allReports = (data: OpenSourceData) => {
+  const own = data.contributions.flatMap((repo) =>
+    repo.pullRequests.flatMap((pr) => (pr.report ? [pr.state === "merged"] : [])),
+  );
+  const others = data.contributions.flatMap((repo) =>
+    (repo.reports ?? []).map((report) => report.state === "fixed"),
+  );
+  const all = [...own, ...others];
+  return { total: all.length, fixed: all.filter(Boolean).length };
+};
+
+/** Per project: "2 merged, 1 in review; 2 reports, 1 fixed". */
+export function projectCounts(pullRequests: PullRequest[], reports: Report[]) {
+  const own = pullRequests.filter((pr) => pr.report);
+  const total = own.length + reports.length;
+  const fixed =
+    own.filter((pr) => pr.state === "merged").length +
+    reports.filter((report) => report.state === "fixed").length;
+  const prs = counts(pullRequests);
+  if (total === 0) return prs;
+  const words = `${plural(total, "report")}, ${fixed} fixed`;
+  return prs ? `${prs}; ${words}` : words;
+}
+
+/**
+ * The whole ledger in one line: "22 pull requests and 6 reports to 9 projects: 15 merged, 5 in
+ * review; 4 of the reports fixed."
+ */
 export function contributionTotals(data: OpenSourceData) {
   const pullRequests = data.contributions.flatMap((repo) => repo.pullRequests);
+  const reports = allReports(data);
+  const projects = plural(data.contributions.length, "project");
+  if (reports.total === 0) {
+    return `${plural(pullRequests.length, "pull request")} to ${projects}: ${counts(pullRequests)}.`;
+  }
+  const fixed =
+    reports.total === 1
+      ? reports.fixed === 1
+        ? "the report fixed"
+        : "the report still open"
+      : `${reports.fixed} of the reports fixed`;
   return (
-    `${plural(pullRequests.length, "pull request")} to ` +
-    `${plural(data.contributions.length, "project")}: ${counts(pullRequests)}.`
+    `${plural(pullRequests.length, "pull request")} and ${plural(reports.total, "report")} to ` +
+    `${projects}: ${counts(pullRequests)}; ${fixed}.`
   );
+}
+
+/** Credits in one line: "Credited on 1 security advisory and 2 merged pull requests." */
+export function creditTotals(data: OpenSourceData) {
+  const credits = data.credits;
+  if (!credits) return null;
+  const parts = [
+    credits.advisories.length > 0 &&
+      `${credits.advisories.length} security ${credits.advisories.length === 1 ? "advisory" : "advisories"}`,
+    credits.coAuthored.length > 0 &&
+      `${credits.coAuthored.length} pull ${credits.coAuthored.length === 1 ? "request" : "requests"} by other people, as a co-author`,
+  ].filter((part): part is string => Boolean(part));
+  return parts.length > 0 ? `Credited on ${list(parts)}.` : null;
+}
+
+const creditWords: Record<string, string> = {
+  reporter: "Reported",
+  finder: "Found",
+  analyst: "Analysed",
+  coordinator: "Coordinated",
+  remediation_developer: "Fixed",
+  remediation_reviewer: "Reviewed the fix",
+  remediation_verifier: "Verified the fix",
+};
+
+/** "Reported; high severity; CVE-2026-1234". */
+export function advisoryLine(advisory: Advisory) {
+  return [
+    creditWords[advisory.credit] ?? "Credited",
+    advisory.severity && advisory.severity !== "unknown" && `${advisory.severity} severity`,
+    advisory.cve,
+  ]
+    .filter(Boolean)
+    .join(", ");
 }
 
 /** "32k stars", "1.9k stars", "12 stars"; nothing for a repository with none. */

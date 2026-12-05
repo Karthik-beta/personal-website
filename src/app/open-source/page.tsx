@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { MarginGrid } from "@/components/home/margin-grid";
-import { Contributions, LibraryEntry } from "@/components/open-source/sections";
+import { Contributions, Credits, LibraryEntry } from "@/components/open-source/sections";
 import { Timesheet } from "@/components/open-source/timesheet";
 import { JsonLd } from "@/components/site/json-ld";
 import { Container } from "@/components/ui/container";
 import { openSource } from "@/content/open-source";
 import { activitySummary, getOpenSource, lastActivity, timesheetWeeks } from "@/lib/open-source";
-import { contributionTotals, fetchedAt } from "@/lib/open-source/words";
+import { contributionTotals, creditTotals, fetchedAt } from "@/lib/open-source/words";
 import { site } from "@/lib/site";
 import { openSourceStructuredData } from "@/lib/structured-data";
 
@@ -36,6 +36,8 @@ export const metadata: Metadata = {
 export default async function OpenSourcePage() {
   const data = await getOpenSource();
   const at = fetchedAt(data.fetchedAt);
+  const credits = data.credits ?? { advisories: [], coAuthored: [] };
+  const credited = creditTotals(data);
 
   return (
     <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
@@ -45,8 +47,8 @@ export default async function OpenSourcePage() {
           <header className="grid max-w-[65ch] gap-3">
             <h1 className="text-3xl font-semibold stretch-heading">Open source</h1>
             <p className="text-lg">
-              Two libraries I maintain, fixes I&rsquo;ve sent to other people&rsquo;s projects, and
-              the days I&rsquo;ve shipped.
+              Two libraries I maintain, the fixes and issue reports I&rsquo;ve sent to other
+              people&rsquo;s projects, and the days I&rsquo;ve shipped.
             </p>
           </header>
         </MarginGrid>
@@ -71,14 +73,32 @@ export default async function OpenSourcePage() {
                 Contributions to other projects
               </h2>
               <p className="text-muted">
-                Pull requests I&rsquo;ve opened on other people&rsquo;s projects, newest first, with
-                their status on GitHub.
+                Pull requests I&rsquo;ve opened (squares) and issues I&rsquo;ve filed (circles) on
+                other people&rsquo;s projects, newest first, with their status on GitHub.
               </p>
               <p>{contributionTotals(data)}</p>
             </div>
           </MarginGrid>
           <Contributions data={data} />
         </section>
+
+        {credited && (
+          <section aria-labelledby="credits" className="grid gap-6">
+            <MarginGrid>
+              <div className="grid max-w-[65ch] gap-2">
+                <h2 id="credits" className="text-2xl font-semibold stretch-heading">
+                  Credits
+                </h2>
+                <p className="text-muted">
+                  Where other projects name me: security advisories that credit me, and other
+                  people&rsquo;s pull requests that list me as a co-author.
+                </p>
+                <p>{credited}</p>
+              </div>
+            </MarginGrid>
+            <Credits {...credits} today={data.today} />
+          </section>
+        )}
 
         <section aria-labelledby="activity" className="grid gap-6">
           <MarginGrid>
