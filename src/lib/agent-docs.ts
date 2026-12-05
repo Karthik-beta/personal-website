@@ -4,8 +4,11 @@ import { openSource } from "@/content/open-source";
 import { resume, resumeDescription, type ResumeRow, type ResumeSection } from "@/content/resume";
 import { activitySummary, formatDay, getOpenSource } from "@/lib/open-source";
 import {
+  advisoryLine,
   contributionTotals,
-  counts,
+  creditTotals,
+  projectCounts,
+  reportStatusText,
   fetchedAt,
   homeTeaser,
   registries,
@@ -159,12 +162,43 @@ async function resumeMarkdown() {
   );
 }
 
+function creditsMarkdown(data: Awaited<ReturnType<typeof getOpenSource>>) {
+  const credited = creditTotals(data);
+  if (!credited || !data.credits) return [];
+  const { advisories, coAuthored } = data.credits;
+  return [
+    "## Credits",
+    "Where other projects name me: security advisories that credit me, and other people’s pull requests that list me as a co-author.",
+    credited,
+    advisories.length > 0 &&
+      md(
+        "### Security advisories",
+        advisories
+          .map(
+            (a) =>
+              `- ${link(a.summary, a.url)} · ${formatDay(a.published, data.today)} · ${openSource.projectNames[a.repo] ?? a.repo}, ${a.id}. ${advisoryLine(a)}`,
+          )
+          .join("\n"),
+      ).trimEnd(),
+    coAuthored.length > 0 &&
+      md(
+        "### Co-authored",
+        coAuthored
+          .map(
+            (pr) =>
+              `- ${link(pr.title, pr.url)} · ${formatDay(pr.merged, data.today)} · Co-author on ${pr.author}’s pull request to ${openSource.projectNames[pr.repo] ?? pr.repo}`,
+          )
+          .join("\n"),
+      ).trimEnd(),
+  ].filter((part): part is string => Boolean(part));
+}
+
 async function openSourceMarkdown() {
   const data = await getOpenSource();
   const at = fetchedAt(data.fetchedAt);
   return md(
     "# Open source",
-    "Two libraries I maintain, fixes I’ve sent to other people’s projects, and the days I’ve shipped.",
+    "Two libraries I maintain, the fixes and issue reports I’ve sent to other people’s projects, and the days I’ve shipped.",
     "## Libraries",
     ...openSource.libraries.map((library) => {
       const release = data.releases.find((item) => item.name === library.name);
@@ -183,20 +217,37 @@ async function openSourceMarkdown() {
       ).trimEnd();
     }),
     "## Contributions to other projects",
-    "Pull requests I’ve opened on other people’s projects, newest first, with their status on GitHub.",
+    "Pull requests I’ve opened (squares) and issues I’ve filed (circles) on other people’s projects, newest first, with their status on GitHub.",
     contributionTotals(data),
-    ...data.contributions.map((repo) =>
-      md(
+    ...data.contributions.map((repo) => {
+      const reports = repo.reports ?? [];
+      const rows = [
+        ...repo.pullRequests.map((pr) => ({
+          date: pr.date,
+          line: [
+            `- ${link(pr.title, pr.url)} · ${formatDay(pr.date, data.today)} · ${reviewTime(pr, data.today)}`,
+            pr.report &&
+              ` · Fixes ${link("my report", pr.report.url)} from ${formatDay(pr.report.filed, data.today)}`,
+          ]
+            .filter(Boolean)
+            .join(""),
+        })),
+        ...reports.map((report) => ({
+          date: report.filed,
+          line:
+            `- Report: ${link(report.title, report.url)} · ${formatDay(report.filed, data.today)} · ` +
+            (report.fix
+              ? `${reportStatusText(report, data.today)} (${link("fix", report.fix.url)})`
+              : reportStatusText(report, data.today)),
+        })),
+      ].toSorted((a, b) => b.date.localeCompare(a.date));
+      return md(
         `### ${[link(repo.repo, repo.url), stars(repo.stars)].filter(Boolean).join(" · ")}`,
-        counts(repo.pullRequests),
-        repo.pullRequests
-          .map(
-            (pr) =>
-              `- ${link(pr.title, pr.url)} · ${formatDay(pr.date, data.today)} · ${reviewTime(pr, data.today)}`,
-          )
-          .join("\n"),
-      ).trimEnd(),
-    ),
+        projectCounts(repo.pullRequests, reports),
+        rows.map((row) => row.line).join("\n"),
+      ).trimEnd();
+    }),
+    ...creditsMarkdown(data),
     "## Activity",
     activitySummary(data),
     `Updated from GitHub and the package registries at ${at.hour}:${at.minute} on ${at.day} ${at.month} (Bengaluru time).`,

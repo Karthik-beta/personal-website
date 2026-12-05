@@ -155,6 +155,16 @@ page has one visual language: **filled ultramarine = merged**, **ultramarine out
 - **Maintainer quotes** appear only once a real one exists, and only after Karthik approves it.
   The page has no slot for them until then, so it never looks like something is missing.
 
+### Reports and Credits (ADR 0031, proposed)
+
+- **Reports** are round marks in the same tally and rows as pull requests: filled = fixed,
+  ultramarine outline = open. A report fixed by Karthik's own pull request is a second line on that
+  pull request's row ("Fixes my report from 31 Oct"); one fixed by someone else is its own row,
+  whose status links to the fix ("Fixed by <login> 3 days after my report").
+- **Credits** sits between Contributions and Activity, only when it has rows: "Security
+  advisories" (summary, project, GHSA ID, credit type, severity in words) and "Co-authored"
+  (title, whose pull request, which project). Date in the margin, no badges or tiles.
+
 ### The timesheet (the one bold element)
 
 The GitHub contribution graph is the default way to show activity, and it shows up on most

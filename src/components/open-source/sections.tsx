@@ -3,11 +3,25 @@ import Image from "next/image";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { MetaList } from "@/components/site/meta-list";
 import { TextLink } from "@/components/ui/text-link";
-import type { Library } from "@/content/open-source";
+import { type Library, openSource } from "@/content/open-source";
 import { cn } from "@/lib/cn";
 import { formatDay, type OpenSourceData } from "@/lib/open-source";
-import type { PullRequest, RepoContributions } from "@/lib/open-source/fetch";
-import { counts, plural, registries, reviewTime, stars } from "@/lib/open-source/words";
+import type {
+  Advisory,
+  CoAuthored,
+  PullRequest,
+  RepoContributions,
+  Report,
+} from "@/lib/open-source/fetch";
+import {
+  advisoryLine,
+  plural,
+  projectCounts,
+  registries,
+  reportStatus,
+  reviewTime,
+  stars,
+} from "@/lib/open-source/words";
 
 function LinkList({ links }: { links: { href: string; label: string; track: string }[] }) {
   return (
@@ -107,6 +121,19 @@ function StatusMark({ state }: { state: PullRequest["state"] }) {
   );
 }
 
+/** The report mark, round to tell it from a pull request: filled = fixed, outline = open. */
+function ReportMark({ fixed }: { fixed: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "inline-block size-3 shrink-0 rounded-full",
+        fixed ? "bg-accent" : "border border-accent",
+      )}
+    />
+  );
+}
+
 // Past these, the rest wait behind a "Show" toggle so the page doesn't grow with every pull
 // request and project (ADR 0020). Newest first, so what's hidden is always the oldest.
 const shownPullRequests = 5;
@@ -167,20 +194,81 @@ function PullRequestRow({ pr, today }: { pr: PullRequest; today: string }) {
             {pr.title}
           </TextLink>
           <p className="col-start-2 text-sm text-muted">{reviewTime(pr, today)}</p>
+          {pr.report && (
+            <p className="col-start-2 text-sm text-muted">
+              Fixes{" "}
+              <TextLink href={pr.report.url} data-track="report_link">
+                my report
+              </TextLink>{" "}
+              from {formatDay(pr.report.filed, today)}
+            </p>
+          )}
         </div>
       </MarginGrid>
     </li>
   );
 }
 
+/** An issue Karthik filed: round mark, its title, and what became of it, linking to the fix. */
+function ReportRow({ report, today }: { report: Report; today: string }) {
+  const { lead, rest } = reportStatus(report, today);
+  return (
+    <li>
+      <MarginGrid
+        className="border-t border-rule py-3"
+        margin={<time dateTime={report.filed}>{formatDay(report.filed, today)}</time>}
+      >
+        <div className="grid max-w-[65ch] grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-0.5">
+          <ReportMark fixed={report.state === "fixed"} />
+          <span>
+            <span className="sr-only">Report: </span>
+            <TextLink href={report.url} data-track="report_link">
+              {report.title}
+            </TextLink>
+          </span>
+          <p className="col-start-2 text-sm text-muted">
+            {report.fix && lead ? (
+              <>
+                <TextLink href={report.fix.url} data-track="pr_link">
+                  {lead}
+                </TextLink>{" "}
+                {rest}
+              </>
+            ) : (
+              [lead, rest].filter(Boolean).join(" ")
+            )}
+          </p>
+        </div>
+      </MarginGrid>
+    </li>
+  );
+}
+
+type Row = { kind: "pr"; pr: PullRequest } | { kind: "report"; report: Report };
+const rowDate = (row: Row) => (row.kind === "pr" ? row.pr.date : row.report.filed);
+const rowKey = (row: Row) => (row.kind === "pr" ? row.pr.url : row.report.url);
+function RowItem({ row, today }: { row: Row; today: string }) {
+  return row.kind === "pr" ? (
+    <PullRequestRow pr={row.pr} today={today} />
+  ) : (
+    <ReportRow report={row.report} today={today} />
+  );
+}
+
 /**
- * One repository: a tally of squares and a count, then one row per pull request with its date
- * in the margin, its status square, and its review time in words. Older rows wait behind a
- * toggle.
+ * One repository: a tally of marks and a count, then one row per pull request or report with its
+ * date in the margin, its mark, and its status in words. Older rows wait behind a toggle.
  */
 function Project({ repo, today }: { repo: RepoContributions; today: string }) {
-  const shown = repo.pullRequests.slice(0, shownPullRequests);
-  const older = repo.pullRequests.slice(shownPullRequests);
+  const reports = repo.reports ?? [];
+  // Newest first; the sort is stable, so same-day rows keep the order they were fetched in.
+  const rows: Row[] = [
+    ...repo.pullRequests.map((pr): Row => ({ kind: "pr", pr })),
+    ...reports.map((report): Row => ({ kind: "report", report })),
+  ].toSorted((a, b) => rowDate(b).localeCompare(rowDate(a)));
+  const shown = rows.slice(0, shownPullRequests);
+  const older = rows.slice(shownPullRequests);
+  const olderWords = plural(older.length, "older entry").replace(/entrys$/, "entries");
   return (
     <section aria-label={repo.repo} className="grid">
       <MarginGrid className="pb-3">
@@ -207,30 +295,40 @@ function Project({ repo, today }: { repo: RepoContributions; today: string }) {
                 <span className="text-xs text-muted tabular-nums">{stars(repo.stars)}</span>
               )}
             </div>
-            <p className="text-sm text-muted">{counts(repo.pullRequests)}</p>
+            <p className="text-sm text-muted">{projectCounts(repo.pullRequests, reports)}</p>
           </div>
-          {/* Wraps onto more lines as the pull requests add up. */}
-          <p aria-hidden className="flex flex-wrap gap-1 pt-2">
+          {/* Wraps onto more lines as the rows add up: squares for pull requests, then circles
+              for reports (a report fixed by Karthik's own pull request counts as fixed once
+              that pull request is merged). */}
+          <p aria-hidden className="flex flex-wrap items-center gap-1 pt-2">
             {repo.pullRequests.map((pr) => (
               <StatusMark key={pr.url} state={pr.state} />
+            ))}
+            {repo.pullRequests
+              .filter((pr) => pr.report)
+              .map((pr) => (
+                <ReportMark key={pr.report!.url} fixed={pr.state === "merged"} />
+              ))}
+            {reports.map((report) => (
+              <ReportMark key={report.url} fixed={report.state === "fixed"} />
             ))}
           </p>
         </div>
       </MarginGrid>
       <ul className="grid">
-        {shown.map((pr) => (
-          <PullRequestRow key={pr.url} pr={pr} today={today} />
+        {shown.map((row) => (
+          <RowItem key={rowKey(row)} row={row} today={today} />
         ))}
       </ul>
       {older.length > 0 && (
         <More
-          show={`Show ${plural(older.length, "older pull request")}`}
-          hide={`Hide ${plural(older.length, "older pull request")}`}
+          show={`Show ${olderWords}`}
+          hide={`Hide ${olderWords}`}
           className="border-t border-rule py-3"
         >
           <ul className="grid">
-            {older.map((pr) => (
-              <PullRequestRow key={pr.url} pr={pr} today={today} />
+            {older.map((row) => (
+              <RowItem key={rowKey(row)} row={row} today={today} />
             ))}
           </ul>
         </More>
@@ -262,6 +360,105 @@ export function Contributions({ data }: { data: OpenSourceData }) {
             ))}
           </div>
         </More>
+      )}
+    </div>
+  );
+}
+
+/** One credit: date in the margin, a linked title, and a line saying what the credit is. */
+function CreditRow({
+  date,
+  today,
+  href,
+  track,
+  title,
+  line,
+}: {
+  date: string;
+  today: string;
+  href: string;
+  track: string;
+  title: string;
+  line: string;
+}) {
+  return (
+    <li>
+      <MarginGrid
+        className="border-t border-rule py-3"
+        margin={<time dateTime={date}>{formatDay(date, today)}</time>}
+      >
+        <div className="grid max-w-[65ch] gap-y-0.5">
+          <TextLink href={href} data-track={track}>
+            {title}
+          </TextLink>
+          <p className="text-sm text-muted">{line}</p>
+        </div>
+      </MarginGrid>
+    </li>
+  );
+}
+
+const projectName = (repo: string) => openSource.projectNames[repo] ?? repo;
+
+/**
+ * Where other projects credit Karthik, found from GitHub on its own: published security
+ * advisories that name Karthik, and other people's merged pull requests with Karthik as a
+ * co-author. Each group shows only when it has something in it.
+ */
+export function Credits({
+  advisories,
+  coAuthored,
+  today,
+}: {
+  advisories: Advisory[];
+  coAuthored: CoAuthored[];
+  today: string;
+}) {
+  return (
+    <div className="grid gap-10">
+      {advisories.length > 0 && (
+        <section aria-labelledby="advisories" className="grid">
+          <MarginGrid className="pb-3">
+            <h3 id="advisories" className="text-lg font-semibold">
+              Security advisories
+            </h3>
+          </MarginGrid>
+          <ul className="grid">
+            {advisories.map((advisory) => (
+              <CreditRow
+                key={advisory.id}
+                date={advisory.published}
+                today={today}
+                href={advisory.url}
+                track="advisory_link"
+                title={advisory.summary}
+                line={`${projectName(advisory.repo)}, ${advisory.id}. ${advisoryLine(advisory)}`}
+              />
+            ))}
+          </ul>
+        </section>
+      )}
+      {coAuthored.length > 0 && (
+        <section aria-labelledby="co-authored" className="grid">
+          <MarginGrid className="pb-3">
+            <h3 id="co-authored" className="text-lg font-semibold">
+              Co-authored
+            </h3>
+          </MarginGrid>
+          <ul className="grid">
+            {coAuthored.map((pr) => (
+              <CreditRow
+                key={pr.url}
+                date={pr.merged}
+                today={today}
+                href={pr.url}
+                track="pr_link"
+                title={pr.title}
+                line={`Co-author on ${pr.author}’s pull request to ${projectName(pr.repo)}`}
+              />
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );
