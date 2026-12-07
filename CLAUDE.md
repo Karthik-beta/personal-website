@@ -73,6 +73,7 @@ file fully before doing anything in this repo.
 | [0029](docs/decisions/0029-x-pixel.md)                           | X pixel (`ri4iu`) allowed in the CSP and disclosed on `/privacy`; LinkedIn Insight Tag dropped; Apollo stays blocked           |
 | [0030](docs/decisions/0030-owner-opt-out.md)                     | `?notrack` on any page stops all analytics in that browser (localStorage); `?track` turns it back on                           |
 | [0031](docs/decisions/0031-reports-and-credits.md)               | Proposed: issue reports in the ledger beside their fixes; Credits (advisories, co-authored) detected from GitHub               |
+| [0032](docs/decisions/0032-search-console-fixes.md)              | Case studies get a `searchTitle` for `<title>`; `/mcp` disallowed; `noindex` header on Markdown copies and OG images           |
 
 ## Conventions
 

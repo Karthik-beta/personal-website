@@ -24,7 +24,7 @@ export function caseStudyMetadata(slug: Slug): Metadata {
   const url = `/work/${study.slug}`;
   // openGraph and twitter replace the layout's objects rather than merging, so repeat the shared fields.
   return {
-    title: study.title,
+    title: study.searchTitle,
     description: study.summary,
     alternates: { canonical: url },
     openGraph: {

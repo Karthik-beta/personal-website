@@ -42,6 +42,8 @@ export type CaseSection = { paragraphs?: string[]; points?: string[]; figures?: 
 export type CaseStudy = {
   slug: string;
   title: string;
+  /** The page's <title> in search results: the name plus what it is, from the summary. */
+  searchTitle: string;
   /** One sentence, for the page lede, metadata and the link preview. */
   summary: string;
   role: string;
@@ -81,6 +83,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "aria",
     title: "Aria",
+    searchTitle: "Aria: asset and inventory ERP modules",
     summary:
       "Core asset and inventory modules, and the platform beneath them, for Pivotr’s modular B2B ERP. Built as the company’s only engineer and taken through 12 customer deployments.",
     role: "Co-founder and the only engineer, Pivotr",
@@ -135,6 +138,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "job-matcher",
     title: "Job Matcher",
+    searchTitle: "Job Matcher: self-hosted job listing scorer",
     summary:
       "A self-hosted tool that watches the job boards I follow and scores every new listing against my resume. I use it in my own job hunt.",
     role: "Sole developer",
@@ -198,6 +202,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "workclock",
     title: "workclock",
+    searchTitle: "workclock: business-time library",
     summary:
       "A maintained, correct replacement for an unmaintained business-time library, with one Rust core shared by Rust, Python and JavaScript.",
     role: "Author and maintainer",
@@ -257,6 +262,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "blinkql",
     title: "Blinkql",
+    searchTitle: "Blinkql: in-browser SQL on local files",
     summary:
       "An in-browser SQL workbench that queries CSV, Parquet and JSON files on your own machine, with no upload. Every performance change is benchmarked and published.",
     role: "Creator and maintainer",
