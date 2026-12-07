@@ -52,6 +52,7 @@ const markdownPages = [
   { source: "/open-source", destination: "/md/open-source", markdown: "/open-source.md" },
   { source: "/work/:slug([^/.]+)", destination: "/md/work/:slug", markdown: "/work/:slug.md" },
 ];
+const noindex = { key: "X-Robots-Tag", value: "noindex" };
 const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" }];
 
 const nextConfig: NextConfig = {
@@ -60,9 +61,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Markdown copies and generated share images are for agents and link previews, not search
+      // results: Google was crawling them and listing them as "Crawled - currently not indexed".
+      ...["/:path*.md", "/opengraph-image", "/:path*/opengraph-image"].map((source) => ({
+        source,
+        headers: [noindex],
+      })),
       // The same URL answers with HTML or Markdown, so caches must key on Accept.
       ...markdownPages.flatMap(({ source, markdown }) => [
         { source, headers: [{ key: "Vary", value: "Accept" }] },
+        { source, has: wantsMarkdown, headers: [noindex] },
         {
           // Only on the HTML: the Markdown answer keeps its own Link to the canonical page.
           source,
