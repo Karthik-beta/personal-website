@@ -316,9 +316,49 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
   },
+  // Source: the fiscalclock README ("Why it exists", "Why you can check the results", "Supply
+  // chain") and the approved fiscalclock facts in the Job Hunt facts bank.
+  {
+    slug: "fiscalclock",
+    title: "fiscalclock",
+    searchTitle: "fiscalclock: fiscal calendar engine",
+    summary:
+      "An open-source fiscal calendar engine: describe a fiscal calendar as JSON, and get the fiscal year, quarter, period and week of any date, with the same answers in Rust, Python and JavaScript.",
+    role: "Author and maintainer",
+    when: { label: "October 2026", from: "2026-10" },
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    stack: ["Rust", "Python (PyO3)", "WebAssembly", "TypeScript"],
+    links: [
+      { href: "https://fiscalclock.karthik.nz/", label: "Read the docs" },
+      { href: gh("fiscalclock"), label: "Code on GitHub" },
+    ],
+    problem: {
+      paragraphs: [
+        "Fiscal calendars vary more than they look. A year can end on a fixed date or on a 52/53-week rule such as “the Saturday nearest 31 January”. It can be split into calendar months, 4-4-5 week patterns or thirteen 4-week periods, and named “FY2026”, “fiscal 2025” or “FY 2025-26”.",
+        "Java, Perl, Power BI, SAP and Elixir tools each handle parts of this. In a survey of them on 31 October 2026, I found no open engine, driven by a data definition, that Rust, Python and JavaScript could share.",
+      ],
+    },
+    work: {
+      points: [
+        "Wrote the core in Rust and exposed it to Python through PyO3 and to JavaScript through WebAssembly, published on crates.io, PyPI and npm. It computes the fiscal year, quarter, period and week of any date from a JSON definition, covering 4-4-5 week patterns, 52/53-week years and fixed-date years.",
+        "Verified it with 288 shared conformance vectors taken from cited sources (company annual reports and NRF’s published 53-week years) or from independent generators, never from the library’s own output.",
+        "Compared a deliberately slow, day-by-day reference implementation with the core for every date from 1900 to 2200, across 960 generated definitions, and added property tests.",
+        "Made CI require identical output from the Rust, Python and npm packages on Linux, macOS and Windows.",
+        "Built and published releases only from a release workflow, with build provenance attestations and trusted publishing: short-lived OIDC credentials and no stored registry tokens. The core forbids unsafe code and depends only on serde, serde_json and sha2.",
+        "Wrote a documentation site, a versioned specification of the definition format, product design requirements and architecture decision records.",
+      ],
+    },
+    outcome: {
+      paragraphs: [
+        "Version 0.2.0, published on 15 November 2026, adds definitions whose year rule changes, with transition periods. Every file of the release has a build provenance attestation, and the files on crates.io, PyPI and npm match the release files byte for byte.",
+        "It’s pre-1.0: the definition format and API are version 1 drafts and may change. A command-line interface and an MCP server are planned for 0.6.0.",
+      ],
+    },
+  },
 ];
 
-export type Slug = "aria" | "job-matcher" | "workclock" | "blinkql";
+export type Slug = "aria" | "job-matcher" | "workclock" | "blinkql" | "fiscalclock";
 
 /** The case study a home Work row links to, if any. */
 export const caseStudyAt = (href: string | undefined) =>
