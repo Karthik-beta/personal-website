@@ -85,6 +85,16 @@ const nextConfig: NextConfig = {
       ]),
     ];
   },
+  async redirects() {
+    // fiscalclock has no case study yet; Google had found /work/fiscalclock and logged a 404.
+    return [
+      {
+        source: "/work/fiscalclock",
+        destination: "https://fiscalclock.karthik.nz/",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
