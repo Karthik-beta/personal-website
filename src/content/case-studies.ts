@@ -336,7 +336,7 @@ export const caseStudies: CaseStudy[] = [
     problem: {
       paragraphs: [
         "Fiscal calendars vary more than they look. A year can end on a fixed date or on a 52/53-week rule such as “the Saturday nearest 31 January”. It can be split into calendar months, 4-4-5 week patterns or thirteen 4-week periods, and named “FY2026”, “fiscal 2025” or “FY 2025-26”.",
-        "Java, Perl, Power BI, SAP and Elixir tools each handle parts of this. In a survey of them on 31 October 2026, I found no open engine, driven by a data definition, that Rust, Python and JavaScript could share.",
+        "Java, Perl, Power BI, SAP and Elixir tools each handle parts of this, but a survey of them on 31 October 2026 found no open engine, driven by a data definition, that Rust, Python and JavaScript could share.",
       ],
     },
     work: {
@@ -351,7 +351,7 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       paragraphs: [
-        "Version 0.2.0, published on 15 November 2026, adds definitions whose year rule changes, with transition periods. Every file of the release has a build provenance attestation, and the files on crates.io, PyPI and npm match the release files byte for byte.",
+        "The latest release, 0.3.0, published on 6 December 2026, adds table years, stub years, anchored subdivisions, special periods and era labels. Every file of the release has a build provenance attestation, and the files on crates.io, PyPI and npm have the same SHA-256 digests as the release files.",
         "It’s pre-1.0: the definition format and API are version 1 drafts and may change. A command-line interface and an MCP server are planned for 0.6.0.",
       ],
     },
