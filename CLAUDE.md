@@ -155,9 +155,10 @@ file fully before doing anything in this repo.
   Pages in `src/app/notes/`, components in `src/components/notes/`, fixed words in
   `src/content/notes.ts`, tags in `src/content/notes-tags.ts`. The push webhook is
   `src/app/api/notes/revalidate/route.ts`; draft preview is `src/app/api/notes/preview/`. Env:
-  `NOTES_REPO`, `NOTES_GITHUB_TOKEN`, `NOTES_WEBHOOK_SECRET`, `NOTES_PREVIEW_SECRET` (values in
-  Vercel only). For a local build with sample notes, set `NOTES_LOCAL_DIR` to a folder of note
-  files. A note goes live only when Karthik merges its pull request or says to.
+  `NOTES_REPO`, `GITHUB_TOKEN` (shared with the open-source page), `NOTES_WEBHOOK_SECRET`,
+  `NOTES_PREVIEW_SECRET` (values in Vercel only). For a local build with sample notes, set
+  `NOTES_LOCAL_DIR` to a folder of note files. A note goes live only when Karthik merges its pull
+  request or says to.
 - **Tests:** `bun run test` (Bun's built-in runner, `src/**/*.test.ts`); part of `bun run check`.
 - **IndexNow (ADR 0022):** after a deploy with new or changed pages is live, run
   `bun run indexnow` to tell Bing. The key is `site.indexNowKey` and `public/<key>.txt`; change
