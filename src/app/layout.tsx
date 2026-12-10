@@ -57,6 +57,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* In the layout, not in metadata: each page's own `alternates` would replace it. */}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`Notes | ${site.name}`}
+          href={`${site.url}/notes/feed.xml`}
+        />
       </head>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
