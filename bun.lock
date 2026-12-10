@@ -12,6 +12,7 @@
         "next": "16.5.0",
         "react": "19.3.0",
         "react-dom": "19.3.0",
+        "workclock": "0.4.1",
         "zod": "4.6.7",
       },
       "devDependencies": {
@@ -1030,6 +1031,8 @@
     "which-typed-array": ["which-typed-array@1.1.24", "", { "dependencies": { "available-typed-arrays": "^1.0.7", "call-bind": "^1.0.9", "call-bound": "^1.0.4", "for-each": "^0.3.5", "get-proto": "^1.0.1", "gopd": "^1.2.0", "has-tostringtag": "^1.0.2" } }, "sha512-wk4Mf4pR5mRP7eYuuTBCIQ9d0ud2Fv2jRLQpfgnRjbOxAFHmjKFValgTpitVKzJJS8ajnYQV2Du1SZ8j6b/EUQ=="],
 
     "word-wrap": ["word-wrap@1.2.5", "", {}, "sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA=="],
+
+    "workclock": ["workclock@0.4.1", "", {}, "sha512-Hac4B4ZO4hSjAub1wpy1PC2x3I9e2q86JjUD/wIZ9MwMX51VVBWZVy2dc9fUtttriWqHOJYsrnj3zqa1C+Ks/A=="],
 
     "wrappy": ["wrappy@1.0.2", "", {}, "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ=="],
 
