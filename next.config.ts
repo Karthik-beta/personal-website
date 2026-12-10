@@ -65,6 +65,10 @@ const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)tex
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // workclock's Node build reads its .wasm from its own folder (readFileSync of __dirname), which
+  // breaks once bundled. Left external, Node loads it from node_modules and Vercel's file tracing
+  // copies the .wasm with the function (ADR 0034). It runs on the server only.
+  serverExternalPackages: ["workclock"],
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

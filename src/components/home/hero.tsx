@@ -8,13 +8,15 @@ import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
 import { site } from "@/lib/site";
+import { getWorkingPeriods } from "@/lib/working-hours";
 import { MarginGrid } from "./margin-grid";
 
 const iconProps = { "aria-hidden": true, size: 18, strokeWidth: 1.75 } as const;
 
 /** The skim layer: everything a recruiter needs in ten seconds, without scrolling. */
-export function Hero() {
+export async function Hero() {
   const { hero } = home;
+  const periods = await getWorkingPeriods();
   return (
     <section aria-labelledby="hero-name">
       <Container className="grid gap-12 pt-12 pb-16 md:gap-16 lg:pt-24 lg:pb-24">
@@ -30,7 +32,7 @@ export function Hero() {
           <div className="mt-8 grid gap-6">
             <FactsRow items={hero.facts} className="@2xl:grid-cols-[1.5fr_0.8fr_0.9fr_1.3fr]" />
             <div>
-              <LocalTime />
+              <LocalTime periods={periods} />
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <ButtonLink href={site.resume}>
