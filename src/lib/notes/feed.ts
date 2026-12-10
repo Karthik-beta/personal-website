@@ -28,7 +28,13 @@ export function notesFeed(notes: Note[], limit = feedLimit): string {
     .filter((note) => note.status === "published" && note.publishedAt)
     .slice(0, limit);
   const url = `${site.url}/notes`;
-  const lastBuild = items[0]?.updatedAt ?? items[0]?.publishedAt;
+  // The latest change of any item, since an older note can be updated after a newer one.
+  const lastBuild = items
+    .map((note) => note.updatedAt ?? note.publishedAt!)
+    .reduce<string | undefined>(
+      (latest, date) => (!latest || date > latest ? date : latest),
+      undefined,
+    );
   const lines = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">`,

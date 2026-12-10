@@ -74,31 +74,42 @@ const visibleText = (html: string) =>
  */
 function fragments(markdown: string) {
   const pieces: string[] = [];
-  for (const raw of markdown.split("\n")) {
-    // A note's own Markdown (ADR 0033): fence lines and table rules show nothing on the page,
-    // table cells are separate pieces, and inline code and emphasis marks are not text.
-    if (/^\s*(```|~~~)/.test(raw) || /^\s*\|?[\s:|-]+\|?\s*$/.test(raw)) continue;
-    if (/^\s*\|.*\|\s*$/.test(raw)) {
-      pieces.push(...raw.split("|"));
-      continue;
-    }
-    const line = raw
-      .replace(/^\s*(#+|>|-)\s+/, "")
-      .replace(/^_(.*)_$/, "$1")
-      .replace(/^-{3,}$/, "");
-    const parts = line.split(/(\[(?:\\.|[^\]])*\]\([^)]*\)|\*\*[^*]+\*\*)/);
+  // Inline text: link labels, bold runs and code spans are pieces of their own; code is literal,
+  // and emphasis marks are dropped only outside code.
+  const inline = (line: string) => {
+    const parts = line.split(/(\[(?:\\.|[^\]])*\]\([^)]*\)|\*\*[^*]+\*\*|`[^`]*`)/);
     for (const part of parts) {
       const label = part.match(/^\[((?:\\.|[^\]])*)\]\(/);
       if (label) pieces.push(label[1].replace(/\\(.)/g, "$1"));
       else if (part.startsWith("**")) pieces.push(part.slice(2, -2).replace(/:$/, ""));
+      else if (part.startsWith("`")) pieces.push(part.slice(1, -1));
       else
-        pieces.push(
-          ...part
-            .replace(/`([^`]*)`/g, "$1")
-            .replace(/(^|[^*\w])[*_]([^*_]+)[*_](?![*\w])/g, "$1$2")
-            .split(" · "),
-        );
+        pieces.push(...part.replace(/(^|[^*\w])[*_]([^*_]+)[*_](?![*\w])/g, "$1$2").split(" · "));
     }
+  };
+  let fence = false;
+  for (const raw of markdown.split("\n")) {
+    // A note's own Markdown (ADR 0033): fence lines and table rules show nothing on the page,
+    // lines inside a fence are literal, and table cells are separate pieces.
+    if (/^\s*(```|~~~)/.test(raw)) {
+      fence = !fence;
+      continue;
+    }
+    if (fence) {
+      pieces.push(raw);
+      continue;
+    }
+    if (/^\s*\|?[\s:|-]+\|?\s*$/.test(raw)) continue;
+    if (/^\s*\|.*\|\s*$/.test(raw)) {
+      for (const cell of raw.split("|")) inline(cell);
+      continue;
+    }
+    inline(
+      raw
+        .replace(/^\s*(#+|>|-)\s+/, "")
+        .replace(/^_(.*)_$/, "$1")
+        .replace(/^-{3,}$/, ""),
+    );
   }
   return pieces.map((piece) => piece.trim()).filter((piece) => /[\p{L}\p{N}]/u.test(piece));
 }
@@ -140,7 +151,13 @@ for (const doc of pages) {
     `${mdPath}: Content-Type is ${md.res.headers.get("content-type")}`,
   );
   check(variesOnAccept(md.res), `${mdPath}: no Vary: Accept (${md.res.headers.get("vary")})`);
-  const canonical = `<${site.url}${doc.path}>; rel="canonical"`;
+  // A note can name its canonical elsewhere (ADR 0033): expect the one its HTML page declares.
+  const declared = /<link rel="canonical" href="([^"]+)"/.exec(page.body)?.[1];
+  const target =
+    doc.path.startsWith("/notes/") && declared
+      ? new URL(decode(declared)).href
+      : `${site.url}${doc.path}`;
+  const canonical = `<${target}>; rel="canonical"`;
   check(
     md.res.headers.get("link") === canonical,
     `${mdPath}: Link is ${md.res.headers.get("link")}, expected ${canonical}`,

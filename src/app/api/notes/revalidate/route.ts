@@ -1,7 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { after } from "next/server";
 import { pingIndexNow } from "@/lib/indexnow";
-import { getDraftNotes, notesTag } from "@/lib/notes";
+import { getDraftNotes, getNotes, notesTag } from "@/lib/notes";
 import { notesRepo } from "@/lib/notes/github";
 import { checkWebhook } from "@/lib/notes/webhook";
 import { site } from "@/lib/site";
@@ -27,6 +27,10 @@ export async function POST(request: Request) {
   }
   const { changed } = result;
 
+  // The published slugs before this push, from the cache it is about to clear. A removal is
+  // announced only for one of these, so a deleted or broken draft's slug never leaves the site.
+  const wasPublished = new Set((await getNotes()).map((note) => note.slug));
+
   // A webhook isn't a Server Action, so the docs' choice is { expire: 0 }: the next visit
   // renders fresh instead of being served the old list while it refreshes.
   revalidateTag(notesTag, { expire: 0 });
@@ -36,10 +40,9 @@ export async function POST(request: Request) {
     try {
       const onMain = await getDraftNotes("main");
       const published = new Set(onMain.filter((n) => n.status === "published").map((n) => n.slug));
-      const all = new Set(onMain.map((note) => note.slug));
-      // Changed notes that are published, and removed ones (so search engines drop them).
-      // Drafts on main are never announced.
-      const slugs = changed.filter((slug) => published.has(slug) || !all.has(slug));
+      // Changed notes that are published now or were before (so search engines drop or update
+      // them). A slug that was never published is never announced.
+      const slugs = changed.filter((slug) => published.has(slug) || wasPublished.has(slug));
       const urls = [
         `${site.url}/notes`,
         `${site.url}/notes/feed.xml`,

@@ -41,6 +41,21 @@ describe("frontmatter", () => {
     expect(data.summary).toBe("It's fine");
   });
 
+  test("a # inside quotes is kept, and a comment after the quote is dropped", () => {
+    const { data } = splitFrontmatter(
+      note(`title: "Fix #123"  # issue\nsummary: 'Step #2'\nstatus: published # live`),
+    );
+    expect(data.title).toBe("Fix #123");
+    expect(data.summary).toBe("Step #2");
+    expect(data.status).toBe("published");
+  });
+
+  test("a slug taken by a route under /notes fails", () => {
+    const taken = valid.replace("slug: first-note", "slug: opengraph-image");
+    const result = parseNote("2026-12-14-opengraph-image.md", note(taken));
+    expect(result.ok).toBe(false);
+  });
+
   test.each([
     ["title", valid.replace(/^title:.*\n/m, "")],
     ["summary", valid.replace(/^summary:.*\n/m, "")],

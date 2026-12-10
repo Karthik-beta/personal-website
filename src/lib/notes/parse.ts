@@ -13,12 +13,17 @@ const kebab = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const noteFileName = /^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 
 const isoDate = z.iso.date();
+/** Static routes under /notes win over a note with the same slug. */
+const reservedSlugs = new Set(["opengraph-image"]);
 const caseStudySlugs = caseStudies.map((study) => study.slug) as [string, ...string[]];
 
 export const frontmatterSchema = z
   .object({
     title: z.string().trim().min(1).max(70),
-    slug: z.string().regex(kebab, "must be kebab-case"),
+    slug: z
+      .string()
+      .regex(kebab, "must be kebab-case")
+      .refine((slug) => !reservedSlugs.has(slug), "is taken by a route under /notes"),
     summary: z.string().trim().min(1).max(160),
     status: z.enum(["draft", "published"]),
     publishedAt: isoDate.optional(),
@@ -90,12 +95,12 @@ export function splitFrontmatter(source: string): { data: Record<string, unknown
 }
 
 function scalar(raw: string): string {
-  const value = raw.replace(/\s+#.*$/, "").trim();
-  const quoted = /^"(.*)"$/.exec(value) ?? /^'(.*)'$/.exec(value);
-  if (!quoted) return value;
-  return value.startsWith('"')
-    ? quoted[1].replace(/\\(["\\])/g, "$1")
-    : quoted[1].replace(/''/g, "'");
+  // A quoted value keeps any "#" inside it; a comment can only follow the closing quote.
+  const double = /^"((?:\\.|[^"\\])*)"(?:\s+#.*)?$/.exec(raw.trim());
+  if (double) return double[1].replace(/\\(["\\])/g, "$1");
+  const single = /^'((?:''|[^'])*)'(?:\s+#.*)?$/.exec(raw.trim());
+  if (single) return single[1].replace(/''/g, "'");
+  return raw.replace(/\s+#.*$/, "").trim();
 }
 
 // ---- Markdown ------------------------------------------------------------------------------

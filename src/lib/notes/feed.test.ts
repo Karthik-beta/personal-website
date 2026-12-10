@@ -64,6 +64,16 @@ describe("RSS feed", () => {
     expect(notesFeed(many).match(/<item>/g)).toHaveLength(20);
     expect(notesFeed([note("d", "2026-12-01", { status: "draft" })])).not.toContain("<item>");
   });
+
+  test("lastBuildDate is the latest change, even on an older note", () => {
+    const updated = notesFeed([
+      note("newest", "2026-12-09"),
+      note("older", "2026-12-01", { updatedAt: "2026-12-10" }),
+    ]);
+    expect(updated).toContain(
+      `<lastBuildDate>${new Date("2026-12-10T00:00:00+05:30").toUTCString()}`,
+    );
+  });
 });
 
 /** A small well-formedness check: every tag closes in order (CDATA and declarations skipped). */

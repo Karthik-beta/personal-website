@@ -5,6 +5,6 @@ import { notesFeed } from "@/lib/notes/feed";
 // "notes" tag like the pages.
 export async function GET() {
   return new Response(notesFeed(await getNotes()), {
-    headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
+    headers: { "Content-Type": "application/rss+xml; charset=utf-8", "X-Robots-Tag": "noindex" },
   });
 }
