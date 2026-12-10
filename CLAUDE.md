@@ -164,11 +164,12 @@ file fully before doing anything in this repo.
   both together or not at all.
 - **Easter eggs (ADR 0019):** the console note is `src/instrumentation-client.ts`; the `curl`
   card is `src/app/card.txt/route.ts`, behind a user-agent rewrite in `next.config.ts`; the clock
-  toggle is in `src/components/site/local-time.tsx`. The working-hours line under the clock
-  (ADR 0034) takes its hours from `src/content/working-hours.ts`; workclock runs on the server
-  only (`src/lib/working-hours.ts`, `serverExternalPackages`), and `src/lib/work-state.ts` words
-  the line for both React and the first-paint script. Add each year's holidays there. All three share the time sentence in
+  toggle is in `src/components/site/local-time.tsx`. All three share the time sentence in
   `src/lib/bengaluru-time.ts`. Keep it to these: a new egg needs its own ADR.
+- **Working-hours line (ADR 0034):** under the clock in `src/components/site/local-time.tsx`. The
+  hours are in `src/content/working-hours.ts` (add each year's holidays there); workclock runs on
+  the server only (`src/lib/working-hours.ts`, `serverExternalPackages`), and
+  `src/lib/work-state.ts` words the line for both React and the first-paint script.
 - **Brand assets:** `bun run brand` regenerates the monogram, favicons and font instances from
   `assets/fonts` (see `assets/README.md`). Never edit generated files by hand.
 - **Resume:** the source is the general resume in the Job Hunt app (`Job Hunt/App`). Render
