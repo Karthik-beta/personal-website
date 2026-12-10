@@ -1,7 +1,15 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { caseStudies, type Slug } from "@/content/case-studies";
-import { agentDocs, markdownPath, profileMarkdown, type AgentDoc } from "@/lib/agent-docs";
+import {
+  agentDocs,
+  allAgentDocs,
+  markdownPath,
+  noteDoc,
+  profileMarkdown,
+  type AgentDoc,
+} from "@/lib/agent-docs";
+import { formatNoteDate, getNotes } from "@/lib/notes";
 import { site } from "@/lib/site";
 
 // The read-only MCP server at /mcp (docs/design/14-agent-access.md, Phase 3). Every tool and
@@ -19,7 +27,9 @@ function doc(path: string): AgentDoc {
 
 const text = (markdown: string) => ({ content: [{ type: "text" as const, text: markdown }] });
 
-export function createMcpServer() {
+export async function createMcpServer() {
+  // Published notes only (ADR 0033), from the cached list: drafts never reach agents.
+  const notes = await getNotes();
   const server = new McpServer(
     { name: "karthik-nz", title: site.name, version: "1.0.0", websiteUrl: site.url },
     {
@@ -87,7 +97,42 @@ export function createMcpServer() {
     async () => text(await doc("/open-source").markdown()),
   );
 
-  for (const item of agentDocs) {
+  server.registerTool(
+    "list_notes",
+    {
+      title: "Notes",
+      description: "Published notes, newest first: title, slug, date, one-line summary and URL.",
+      annotations: readOnly,
+    },
+    () =>
+      text(
+        notes.length === 0
+          ? "No notes yet.\n"
+          : notes
+              .map(
+                (note) =>
+                  `- **${note.title}** (slug: ${note.slug}, ${formatNoteDate(note.publishedAt!)}): ${note.summary} ${site.url}/notes/${note.slug}`,
+              )
+              .join("\n") + "\n",
+      ),
+  );
+
+  server.registerTool(
+    "get_note",
+    {
+      title: "Note",
+      description: "One published note as Markdown.",
+      inputSchema: { slug: z.string().describe("The note's slug, from list_notes") },
+      annotations: readOnly,
+    },
+    async ({ slug }) => {
+      const note = notes.find((item) => item.slug === slug);
+      if (!note) return { ...text(`No published note with the slug ${slug}.\n`), isError: true };
+      return text(await noteDoc(note).markdown());
+    },
+  );
+
+  for (const item of await allAgentDocs()) {
     const uri = `${site.url}${markdownPath(item)}`;
     server.registerResource(
       markdownPath(item).slice(1, -3),

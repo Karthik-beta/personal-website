@@ -39,10 +39,12 @@ check(
 );
 
 const expectedTools = [
+  "get_note",
   "get_open_source",
   "get_profile",
   "get_project",
   "get_resume",
+  "list_notes",
   "list_projects",
 ];
 const { tools } = await client.listTools();
@@ -92,20 +94,38 @@ for (const study of caseStudies) {
   }
 }
 
+// Published notes (ADR 0033), as the running build lists them in /notes.md.
+const notesIndex = await markdown("/notes.md");
+const noteSlugs = [
+  ...new Set(
+    [...notesIndex.matchAll(/\]\(https:\/\/karthik\.nz\/notes\/([a-z0-9-]+)\)/g)].map((m) => m[1]),
+  ),
+];
+const noteList = await call("list_notes");
+for (const slug of noteSlugs) {
+  check(noteList.includes(`${site.url}/notes/${slug}`), `list_notes lacks ${slug}`);
+  check(
+    sameContent(await call("get_note", { slug })) === (await markdown(`/notes/${slug}.md`)),
+    `get_note {"slug":"${slug}"} differs from /notes/${slug}.md`,
+  );
+}
+
+const mdPaths = [
+  ...agentDocs.map((doc) => markdownPath(doc)),
+  ...noteSlugs.map((slug) => `/notes/${slug}.md`),
+];
 const { resources } = await client.listResources();
-const expectedUris = agentDocs.map((doc) => `${site.url}${markdownPath(doc)}`).sort();
+const expectedUris = mdPaths.map((path) => `${site.url}${path}`).sort();
 const uris = resources.map((resource) => resource.uri).sort();
 check(JSON.stringify(uris) === JSON.stringify(expectedUris), `resources are ${uris.join(", ")}`);
-for (const doc of agentDocs) {
-  const uri = `${site.url}${markdownPath(doc)}`;
+for (const path of mdPaths) {
+  const uri = `${site.url}${path}`;
   const { contents } = await client.readResource({ uri });
   const [content] = contents;
   check(content?.mimeType === "text/markdown", `${uri}: mimeType is ${content?.mimeType}`);
   check(
-    content &&
-      "text" in content &&
-      sameContent(content.text) === (await markdown(markdownPath(doc))),
-    `${uri} differs from ${markdownPath(doc)}`,
+    content && "text" in content && sameContent(content.text) === (await markdown(path)),
+    `${uri} differs from ${path}`,
   );
 }
 

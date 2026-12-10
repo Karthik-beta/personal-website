@@ -5,6 +5,6 @@ import { createMcpServer } from "@/lib/mcp";
 // serverless function. With only POST exported, Next.js answers GET and DELETE with 405.
 export async function POST(request: Request) {
   const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
-  await createMcpServer().connect(transport);
+  await (await createMcpServer()).connect(transport);
   return transport.handleRequest(request);
 }
