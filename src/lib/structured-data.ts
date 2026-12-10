@@ -1,6 +1,7 @@
 import photo from "../../assets/photo/karthik-parameshwara-square.jpg";
 import type { CaseStudy } from "@/content/case-studies";
 import { openSource } from "@/content/open-source";
+import type { Note } from "@/lib/notes/parse";
 import { site } from "@/lib/site";
 
 // schema.org JSON-LD for search engines (docs/design/11-performance-and-seo.md). Confirmed facts
@@ -183,6 +184,81 @@ export function resumeStructuredData({
         itemListElement: [
           { "@type": "ListItem", position: 1, name: site.name, item: site.url },
           { "@type": "ListItem", position: 2, name: "Resume", item: url },
+        ],
+      },
+    ],
+  };
+}
+
+const notesUrl = `${site.url}/notes`;
+const blogId = `${notesUrl}#blog`;
+
+/** Notes: a blog written by Karthik, listing each published note, plus breadcrumbs. */
+export function notesStructuredData({
+  description,
+  notes,
+  updated,
+}: {
+  description: string;
+  notes: Note[];
+  updated?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": blogId,
+        url: notesUrl,
+        name: `Notes | ${site.name}`,
+        description,
+        ...(updated && { dateModified: dateTime(updated) }),
+        inLanguage: "en-GB",
+        author: personRef,
+        publisher: personRef,
+        isPartOf: { "@id": websiteId },
+        blogPost: notes.map((note) => ({ "@id": `${notesUrl}/${note.slug}#article` })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: site.url },
+          { "@type": "ListItem", position: 2, name: "Notes", item: notesUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/** A note: a blog post by Karthik, part of the notes blog, plus breadcrumbs. */
+export function noteStructuredData(note: Note) {
+  const url = `${notesUrl}/${note.slug}`;
+  const published = note.publishedAt ?? note.file.slice(0, 10);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        url,
+        mainEntityOfPage: note.canonical ?? url,
+        headline: note.title,
+        description: note.summary,
+        image: `${url}/opengraph-image`,
+        datePublished: dateTime(published),
+        dateModified: dateTime(note.updatedAt ?? published),
+        ...(note.tags.length > 0 && { keywords: note.tags.join(", ") }),
+        inLanguage: "en-GB",
+        author: personRef,
+        publisher: personRef,
+        isPartOf: { "@id": blogId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: site.url },
+          { "@type": "ListItem", position: 2, name: "Notes", item: notesUrl },
+          { "@type": "ListItem", position: 3, name: note.title, item: url },
         ],
       },
     ],

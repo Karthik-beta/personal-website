@@ -28,10 +28,11 @@ export const site = {
   },
 } as const;
 
-/** Main nav: home sections, plus the open-source page (ADR 0017). */
+/** Main nav: home sections, plus the open-source page (ADR 0017) and notes (ADR 0033). */
 export const nav = [
   { href: "/#work", label: "Work" },
   { href: "/open-source", label: "Open source" },
+  { href: "/notes", label: "Notes" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ] as const;
@@ -40,6 +41,7 @@ export const nav = [
  *  study (its link leads to the home page's Work section, not to the page being read). */
 export function navCurrent(href: string, pathname: string) {
   if (href === pathname) return "page";
+  if (href === "/notes" && pathname.startsWith("/notes/")) return "true";
   if (href === "/#work" && pathname.startsWith("/work")) return "true";
   return undefined;
 }
