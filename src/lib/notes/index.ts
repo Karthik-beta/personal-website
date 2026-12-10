@@ -23,7 +23,9 @@ async function readFiles(ref: string) {
       })),
     );
   }
-  const token = process.env.NOTES_GITHUB_TOKEN;
+  // The same server-only token as the open-source page (Karthik, 2026-12-10); it must be able
+  // to read the notes repo.
+  const token = process.env.GITHUB_TOKEN;
   if (!token) return [];
   return fetchNoteFiles({ token, repo: notesRepo(), ref });
 }

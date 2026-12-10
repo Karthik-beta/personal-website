@@ -21,8 +21,9 @@ karthik.nz. Drafts must stay private until Karthik says yes.
 ## Decision
 
 - **Source:** the private repo `Karthik-beta/notes` (`NOTES_REPO`), branch `main`, folder
-  `notes/`, one file per note named `YYYY-MM-DD-slug.md`. The site reads it with a fine-grained,
-  read-only token (`NOTES_GITHUB_TOKEN`), on the server only (`src/lib/notes/github.ts`).
+  `notes/`, one file per note named `YYYY-MM-DD-slug.md`. The site reads it with the same
+  server-only `GITHUB_TOKEN` as the open-source page (ADR 0017), which Karthik set to cover all
+  repos (2026-12-10), so there is no separate notes token (`src/lib/notes/github.ts`).
 - **Frontmatter**, checked with zod (`src/lib/notes/parse.ts`): `title` (≤ 70), `slug`
   (kebab-case, matches the file name), `summary` (≤ 160), `status` (`draft` | `published`),
   `publishedAt` (required when published), optional `updatedAt`, up to 3 `tags` from
