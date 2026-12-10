@@ -373,7 +373,8 @@ export const findAgentDoc = async (segments: string[]) =>
 export const markdownHeaders = (doc: AgentDoc) => ({
   "Content-Type": "text/markdown; charset=utf-8",
   Vary: "Accept",
-  Link: `<${doc.canonical ?? `${site.url}${doc.path}`}>; rel="canonical"`,
+  // Serialised, so a canonical with non-ASCII characters is still a valid header value.
+  Link: `<${doc.canonical ? new URL(doc.canonical).href : `${site.url}${doc.path}`}>; rel="canonical"`,
 });
 
 /** llms.txt (llmstxt.org): who this is, then one link per page's Markdown version. */

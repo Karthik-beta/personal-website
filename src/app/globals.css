@@ -193,6 +193,7 @@
 @layer components {
   .note-body {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: --spacing(4);
   }
   .note-body :where(h2) {
