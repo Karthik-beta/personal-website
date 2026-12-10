@@ -13,6 +13,9 @@
 | `/work/workclock`   | Case study: workclock                         | Yes                       |
 | `/work/blinkql`     | Case study: Blinkql (added 2026-10-27)        | Yes                       |
 | `/open-source`      | Libraries, upstream PRs, activity (ADR 0017)  | Yes                       |
+| `/notes`            | Short field notes, newest first (ADR 0033)    | Yes                       |
+| `/notes/<slug>`     | One note (ADR 0033)                           | Yes; drafts never         |
+| `/notes/feed.xml`   | RSS feed of the latest 20 notes               | No                        |
 | `/resume`           | Resume, with evidence notes (ADR 0016)        | Yes                       |
 | `/resume.pdf`       | Resume PDF, downloaded from `/resume`         | Yes                       |
 | `/styleguide`       | Design tokens and components                  | **No** (`noindex`)        |
@@ -25,7 +28,7 @@ email. Shorter projects (Pivotr's internal tools) appear on the home page only.
 ## Navigation bar
 
 ```text
-Desktop:  KP  Karthik Parameshwara     Work  Open source  About  Contact  [◐]  [Resume]
+Desktop:  KP  Karthik Parameshwara     Work  Open source  Notes  About  Contact  [◐]  [Resume]
 Phone:    KP  Karthik Parameshwara                          [◐]  [Resume]  [Menu]
 ```
 
