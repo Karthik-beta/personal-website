@@ -1,7 +1,10 @@
 import { caseStudies, type CaseSection, type CaseStudy } from "@/content/case-studies";
 import { home, type Chapter, type ChapterBlock } from "@/content/home";
 import { openSource } from "@/content/open-source";
+import { notesPage } from "@/content/notes";
 import { resume, resumeDescription, type ResumeRow, type ResumeSection } from "@/content/resume";
+import { formatNoteDate, getNotes, type Note } from "@/lib/notes";
+import { feedPath } from "@/lib/notes/feed";
 import { activitySummary, formatDay, getOpenSource } from "@/lib/open-source";
 import {
   advisoryLine,
@@ -28,6 +31,8 @@ export type AgentDoc = {
   title: string;
   /** One line, for llms.txt. */
   summary: string;
+  /** Where search engines should look instead, when not this site (a note first published elsewhere). */
+  canonical?: string;
   markdown: () => Promise<string>;
 };
 
@@ -282,6 +287,51 @@ async function caseStudyMarkdown(study: CaseStudy) {
   );
 }
 
+/** The note's facts as the page shows them: dates, reading time, tags, related work. */
+function noteFacts(note: Note) {
+  const study = note.project ? caseStudies.find((item) => item.slug === note.project) : undefined;
+  return [
+    note.publishedAt && `- ${formatNoteDate(note.publishedAt)}`,
+    note.updatedAt && `- Updated ${formatNoteDate(note.updatedAt)}`,
+    `- ${readingLabel(note.readingMinutes)}`,
+    note.tags.length > 0 && `- ${note.tags.join(" · ")}`,
+    study && `- From the work on ${link(study.title, `/work/${study.slug}`)}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+async function notesMarkdown() {
+  const notes = await getNotes();
+  return md(
+    `# ${notesPage.title}`,
+    notesPage.lead,
+    link(notesPage.feedLabel, feedPath),
+    notes.length === 0 && notesPage.empty,
+    ...notes.map((note) =>
+      md(
+        `## ${link(note.title, `/notes/${note.slug}`)}`,
+        [note.publishedAt && formatNoteDate(note.publishedAt), readingLabel(note.readingMinutes)]
+          .filter(Boolean)
+          .join(" · "),
+        note.summary,
+        note.tags.length > 0 && note.tags.join(" · "),
+      ).trimEnd(),
+    ),
+  );
+}
+
+/** A published note: its facts, then its body exactly as written in the notes repo. */
+export function noteDoc(note: Note): AgentDoc {
+  return {
+    path: `/notes/${note.slug}`,
+    title: note.title,
+    summary: note.summary,
+    canonical: note.canonical,
+    markdown: async () => md(`# ${note.title}`, note.summary, noteFacts(note), note.markdown),
+  };
+}
+
 export const agentDocs: AgentDoc[] = [
   { path: "/", title: "Home", summary: site.description, markdown: homeMarkdown },
   { path: "/resume", title: "Resume", summary: resumeDescription, markdown: resumeMarkdown },
@@ -297,28 +347,43 @@ export const agentDocs: AgentDoc[] = [
     summary: study.summary,
     markdown: () => caseStudyMarkdown(study),
   })),
+  {
+    path: "/notes",
+    title: notesPage.title,
+    summary: notesPage.description,
+    markdown: notesMarkdown,
+  },
 ];
+
+/**
+ * Every page with a Markdown version: the fixed pages above, plus each published note (ADR 0033),
+ * read from the cached notes list so they refresh with the "notes" tag. Drafts never appear.
+ */
+export async function allAgentDocs(): Promise<AgentDoc[]> {
+  return [...agentDocs, ...(await getNotes()).map(noteDoc)];
+}
 
 /** "/" is /index.md; every other page is its path plus ".md". */
 export const markdownPath = (doc: AgentDoc) => `${doc.path === "/" ? "/index" : doc.path}.md`;
 
 /** The doc for a Markdown route's segments: ["index"], ["resume"], ["work", "aria"]. */
-export const findAgentDoc = (segments: string[]) =>
-  agentDocs.find((doc) => markdownPath(doc) === `/${segments.join("/")}.md`);
+export const findAgentDoc = async (segments: string[]) =>
+  (await allAgentDocs()).find((doc) => markdownPath(doc) === `/${segments.join("/")}.md`);
 
 export const markdownHeaders = (doc: AgentDoc) => ({
   "Content-Type": "text/markdown; charset=utf-8",
   Vary: "Accept",
-  Link: `<${site.url}${doc.path}>; rel="canonical"`,
+  Link: `<${doc.canonical ?? `${site.url}${doc.path}`}>; rel="canonical"`,
 });
 
 /** llms.txt (llmstxt.org): who this is, then one link per page's Markdown version. */
-export function llmsTxt() {
+export async function llmsTxt() {
+  const docs = await allAgentDocs();
   return md(
     `# ${site.name}`,
     `> ${site.description}`,
     "## Pages",
-    agentDocs.map((doc) => `- ${link(doc.title, markdownPath(doc))}: ${doc.summary}`).join("\n"),
+    docs.map((doc) => `- ${link(doc.title, markdownPath(doc))}: ${doc.summary}`).join("\n"),
     "## Contact",
     [
       `- ${link("Resume (PDF)", site.resumePdf)}`,
@@ -351,12 +416,13 @@ export function profileMarkdown() {
 
 /** Every page's Markdown in one file. */
 export async function llmsFullTxt() {
-  const pages = await Promise.all(agentDocs.map((doc) => doc.markdown()));
+  const docs = await allAgentDocs();
+  const pages = await Promise.all(docs.map((doc) => doc.markdown()));
   return md(
     `# ${site.name}`,
     `> ${site.description}`,
     ...pages.map(
-      (markdown, i) => `---\n\nSource: ${site.url}${agentDocs[i].path}\n\n${markdown.trimEnd()}`,
+      (markdown, i) => `---\n\nSource: ${site.url}${docs[i].path}\n\n${markdown.trimEnd()}`,
     ),
   );
 }

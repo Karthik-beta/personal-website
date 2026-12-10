@@ -51,6 +51,13 @@ const markdownPages = [
   { source: "/resume", destination: "/md/resume", markdown: "/resume.md" },
   { source: "/open-source", destination: "/md/open-source", markdown: "/open-source.md" },
   { source: "/work/:slug([^/.]+)", destination: "/md/work/:slug", markdown: "/work/:slug.md" },
+  // Notes (ADR 0033). The slug pattern leaves out /notes/opengraph-image and /notes/feed.xml.
+  { source: "/notes", destination: "/md/notes", markdown: "/notes.md" },
+  {
+    source: "/notes/:slug((?!opengraph-image$)[^/.]+)",
+    destination: "/md/notes/:slug",
+    markdown: "/notes/:slug.md",
+  },
 ];
 const noindex = { key: "X-Robots-Tag", value: "noindex" };
 const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" }];

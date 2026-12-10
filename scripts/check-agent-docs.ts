@@ -7,6 +7,19 @@ import { agentDocs, markdownPath } from "@/lib/agent-docs";
 import { site } from "@/lib/site";
 
 const base = (process.argv[2] ?? "http://localhost:3200").replace(/\/$/, "");
+
+// Notes come from the notes repo (ADR 0033), not from this code, so their pages are read from the
+// running build's /notes.md: whatever notes it has, each must pass the same checks.
+const notesIndex = await (await fetch(`${base}/notes.md`)).text();
+const notePaths = [
+  ...new Set(
+    [...notesIndex.matchAll(/\]\(https:\/\/karthik\.nz(\/notes\/[a-z0-9-]+)\)/g)].map((m) => m[1]),
+  ),
+];
+const pages = [
+  ...agentDocs.map((doc) => ({ path: doc.path, mdPath: markdownPath(doc) })),
+  ...notePaths.map((path) => ({ path, mdPath: `${path}.md` })),
+];
 const failures: string[] = [];
 const check = (ok: boolean, message: string) => {
   if (!ok) failures.push(message);
@@ -62,6 +75,13 @@ const visibleText = (html: string) =>
 function fragments(markdown: string) {
   const pieces: string[] = [];
   for (const raw of markdown.split("\n")) {
+    // A note's own Markdown (ADR 0033): fence lines and table rules show nothing on the page,
+    // table cells are separate pieces, and inline code and emphasis marks are not text.
+    if (/^\s*(```|~~~)/.test(raw) || /^\s*\|?[\s:|-]+\|?\s*$/.test(raw)) continue;
+    if (/^\s*\|.*\|\s*$/.test(raw)) {
+      pieces.push(...raw.split("|"));
+      continue;
+    }
     const line = raw
       .replace(/^\s*(#+|>|-)\s+/, "")
       .replace(/^_(.*)_$/, "$1")
@@ -71,7 +91,13 @@ function fragments(markdown: string) {
       const label = part.match(/^\[((?:\\.|[^\]])*)\]\(/);
       if (label) pieces.push(label[1].replace(/\\(.)/g, "$1"));
       else if (part.startsWith("**")) pieces.push(part.slice(2, -2).replace(/:$/, ""));
-      else pieces.push(...part.split(" · "));
+      else
+        pieces.push(
+          ...part
+            .replace(/`([^`]*)`/g, "$1")
+            .replace(/(^|[^*\w])[*_]([^*_]+)[*_](?![*\w])/g, "$1$2")
+            .split(" · "),
+        );
     }
   }
   return pieces.map((piece) => piece.trim()).filter((piece) => /[\p{L}\p{N}]/u.test(piece));
@@ -88,8 +114,8 @@ async function get(path: string, headers: Record<string, string>) {
   return { res, body: await res.text() };
 }
 
-for (const doc of agentDocs) {
-  const mdPath = markdownPath(doc);
+for (const doc of pages) {
+  const { mdPath } = doc;
   const page = await get(doc.path, browser);
   const md = await get(mdPath, agent);
   const negotiated = await get(doc.path, agent);
@@ -133,17 +159,14 @@ for (const doc of agentDocs) {
 
 const llms = await get("/llms.txt", agent);
 check(llms.res.status === 200, `/llms.txt answered ${llms.res.status}`);
-for (const doc of agentDocs) {
-  check(
-    llms.body.includes(`(${site.url}${markdownPath(doc)})`),
-    `/llms.txt does not list ${markdownPath(doc)}`,
-  );
+for (const { mdPath } of pages) {
+  check(llms.body.includes(`(${site.url}${mdPath})`), `/llms.txt does not list ${mdPath}`);
 }
 const full = await get("/llms-full.txt", agent);
 check(full.res.status === 200, `/llms-full.txt answered ${full.res.status}`);
-for (const doc of agentDocs) {
-  const md = await get(markdownPath(doc), agent);
-  check(full.body.includes(md.body.trimEnd()), `/llms-full.txt lacks ${markdownPath(doc)}`);
+for (const { mdPath } of pages) {
+  const md = await get(mdPath, agent);
+  check(full.body.includes(md.body.trimEnd()), `/llms-full.txt lacks ${mdPath}`);
 }
 
 const curl = await get("/", { "User-Agent": "curl/8.9.1", Accept: "*/*" });
@@ -160,7 +183,7 @@ check(
   curlMarkdown.res.headers.get("content-type")?.startsWith("text/markdown") ?? false,
   `curl with Accept: text/markdown on / got ${curlMarkdown.res.headers.get("content-type")}`,
 );
-for (const path of ["/nope.md", "/work/nope.md", "/md/nope"]) {
+for (const path of ["/nope.md", "/work/nope.md", "/notes/nope.md", "/md/nope"]) {
   const missing = await get(path, agent);
   check(missing.res.status === 404, `${path} answered ${missing.res.status}, not 404`);
 }
@@ -182,5 +205,5 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log(
-  `OK: ${agentDocs.length} pages, their Markdown, llms.txt, llms-full.txt, the card and the IndexNow key`,
+  `OK: ${pages.length} pages (${notePaths.length} notes), their Markdown, llms.txt, llms-full.txt, the card and the IndexNow key`,
 );
