@@ -1,5 +1,14 @@
 import { describe, expect, test } from "bun:test";
-import { collectNotes, parseNote, renderMarkdown, safeHref, splitFrontmatter } from "./parse";
+import {
+  absoluteMarkdown,
+  collectNotes,
+  noteBlocks,
+  parseNote,
+  renderMarkdown,
+  safeHref,
+  splitFrontmatter,
+  type MediaFile,
+} from "./parse";
 
 const file = "2026-12-14-first-note.md";
 const note = (frontmatter: string, body = "Body text.") => `---\n${frontmatter}\n---\n\n${body}\n`;
@@ -25,7 +34,8 @@ describe("frontmatter", () => {
       project: "workclock",
       readingMinutes: 1,
     });
-    expect(result.note.html).toBe("<p>Body text.</p>\n");
+    expect(result.note.blocks).toEqual([{ kind: "html", html: "<p>Body text.</p>\n" }]);
+    expect(result.note.ogImage).toBe("auto");
   });
 
   test("lists can be written as - items", () => {
@@ -92,14 +102,95 @@ describe("frontmatter", () => {
   test.each([
     ["a title over 70 characters", `title: ${"x".repeat(71)}`, /^title:.*$/m],
     ["a summary over 160 characters", `summary: ${"x".repeat(161)}`, /^summary:.*$/m],
-    ["an unknown tag", "tags: [Factories]", /^tags:.*$/m],
-    ["four tags", "tags: [Backend, Frontend, Tooling, Shipping]", /^tags:.*$/m],
-    ["an unknown project", "project: nope", /^project:.*$/m],
-    ["an unknown field", "project: workclock\nauthor: someone", /^project:.*$/m],
-    ["a bad date", "publishedAt: 14/12/2026", /^publishedAt:.*$/m],
-    ["an http canonical", "project: workclock\ncanonical: http://example.com/a", /^project:.*$/m],
-  ])("%s fails", (_, line, pattern) => {
+    ["a bad publishedAt", "publishedAt: 14/12/2026", /^publishedAt:.*$/m],
+  ])("a required field with a bad value fails: %s", (_, line, pattern) => {
     expect(parseNote(file, note(valid.replace(pattern, line))).ok).toBe(false);
+  });
+
+  // ADR 0035: optional fields that are wrong are dropped, one by one, with a warning.
+  test.each([
+    ["an unknown tag", "tags: [Factories, Backend]", { tags: ["Backend"] }],
+    [
+      "four tags",
+      "tags: [Backend, Frontend, Tooling, Shipping]",
+      { tags: ["Backend", "Frontend", "Tooling"] },
+    ],
+    ["an unknown project", "tags: []\nproject: nope", { project: undefined }],
+    ["an http canonical", "tags: []\ncanonical: http://example.com/a", { canonical: undefined }],
+    ["a bad updatedAt", "tags: []\nupdatedAt: soon", { updatedAt: undefined }],
+    [
+      "an updatedAt before publishedAt",
+      "tags: []\nupdatedAt: 2026-12-01",
+      { updatedAt: undefined },
+    ],
+  ])("%s is dropped with a warning, and the note stays", (_, line, expected) => {
+    const warnings: string[] = [];
+    const result = parseNote(
+      file,
+      note(valid.replace("\nproject: workclock", "").replace(/^tags:.*$/m, line)),
+      (_, message) => warnings.push(message),
+    );
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.note).toMatchObject(expected);
+    expect(warnings.length).toBeGreaterThan(0);
+  });
+
+  test("an unknown field is reported and ignored, never dropping the note", () => {
+    const warnings: string[] = [];
+    const result = parseNote(
+      file,
+      note(`${valid}\nauthor: someone\nmood:\n  colour: blue`),
+      (_, m) => warnings.push(m),
+    );
+    expect(result.ok).toBe(true);
+    expect(warnings).toEqual(["unknown field author is ignored", "unknown field mood is ignored"]);
+  });
+
+  test("nested keys one level deep: hero", () => {
+    const { data } = splitFrontmatter(
+      note(
+        'hero:\n  src: images/first-note/hero.svg\n  alt: "A shift: 22:00 to 06:00"\n  width: full',
+      ),
+    );
+    expect(data.hero).toEqual({
+      src: "images/first-note/hero.svg",
+      alt: "A shift: 22:00 to 06:00",
+      width: "full",
+    });
+    expect(splitFrontmatter(note("hero: none")).data.hero).toBe("none");
+  });
+
+  test("a hero from the note's folder, with its dark partner found by name", () => {
+    const media: MediaFile[] = [
+      { name: "hero.svg", size: 10, sha: "1".repeat(40), width: 1200, height: 600 },
+      { name: "hero-dark.svg", size: 10, sha: "2".repeat(40), width: 1200, height: 600 },
+    ];
+    const result = parseNote({
+      name: file,
+      source: note(`${valid}\nhero:\n  src: hero.svg\n  alt: The shift`),
+      media,
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.note.hero).toMatchObject({
+      name: "hero.svg",
+      alt: "The shift",
+      span: "wide",
+      width: 1200,
+      height: 600,
+      dark: { name: "hero-dark.svg" },
+    });
+  });
+
+  test("a hero without alt, or from another folder, is dropped", () => {
+    const media: MediaFile[] = [
+      { name: "a.png", size: 10, sha: "1".repeat(40), width: 4, height: 3 },
+    ];
+    for (const hero of ["hero:\n  src: a.png", "hero:\n  src: images/other/a.png\n  alt: x"]) {
+      const result = parseNote({ name: file, source: note(`${valid}\n${hero}`), media });
+      expect(result.ok).toBe(true);
+      if (result.ok) expect(result.note.hero).toBeUndefined();
+    }
   });
 
   test("no frontmatter fails", () => {
@@ -149,7 +240,7 @@ describe("Markdown", () => {
     expect(html).toContain("&lt;script&gt;");
   });
 
-  test("images become their alt text", () => {
+  test("images in running text become their alt text", () => {
     expect(renderMarkdown("![a chart](https://example.com/x.png)")).toBe("<p>a chart</p>\n");
   });
 
@@ -184,5 +275,59 @@ describe("Markdown", () => {
     expect(safeHref("mailto:a@b.c")).toBe("mailto:a@b.c");
     expect(safeHref("//evil.example")).toBeNull();
     expect(safeHref(" JavaScript:alert(1)")).toBeNull();
+  });
+});
+
+describe("figures (ADR 0035)", () => {
+  const slug = "shapes";
+  const media: MediaFile[] = [
+    { name: "shift.svg", size: 10, sha: "a".repeat(40), width: 640, height: 320 },
+    { name: "shift-dark.svg", size: 10, sha: "b".repeat(40), width: 640, height: 320 },
+    { name: "wide.png", size: 10, sha: "c".repeat(40), width: 1600, height: 900 },
+  ];
+  const blocks = (body: string, warnings: string[] = []) =>
+    noteBlocks(slug, body, media, (message) => warnings.push(message)).blocks;
+
+  test("plain Markdown is one HTML block, exactly as before", () => {
+    const body = "Some *text*.\n\n## A heading\n\n- a\n- b";
+    expect(blocks(body)).toEqual([{ kind: "html", html: renderMarkdown(body) }]);
+  });
+
+  test("an image on its own line from the folder is a figure, with its dark pair", () => {
+    const [before, figure, after] = blocks(
+      'Before.\n\n![The shift](images/shapes/shift.svg "Monday night")\n\nAfter.',
+    );
+    expect(before).toEqual({ kind: "html", html: "<p>Before.</p>\n" });
+    expect(figure).toMatchObject({
+      kind: "figure",
+
+      image: {
+        name: "shift.svg",
+        alt: "The shift",
+        caption: "Monday night",
+        dark: { name: "shift-dark.svg" },
+      },
+    });
+    expect(after).toEqual({ kind: "html", html: "<p>After.</p>\n" });
+  });
+
+  test("other images keep showing their alt text", () => {
+    const warnings: string[] = [];
+    const result = blocks(
+      "![elsewhere](https://example.com/a.png)\n\n![other note](images/other/shift.svg)\n\n![up](../images/shapes/shift.svg)\n\n![missing](images/shapes/nope.png)",
+      warnings,
+    );
+    expect(result).toEqual([
+      { kind: "html", html: "<p>elsewhere</p>\n<p>other note</p>\n<p>up</p>\n<p>missing</p>\n" },
+    ]);
+    expect(warnings).toHaveLength(1);
+  });
+
+  test("the Markdown copy gets absolute media URLs; other paths are left alone", () => {
+    expect(
+      absoluteMarkdown(slug, "![a](images/shapes/shift.svg) ![b](images/other/x.png)", media),
+    ).toBe(
+      "![a](https://karthik.nz/notes/shapes/media/shift.svg?v=aaaaaaaaaaaa) ![b](images/other/x.png)",
+    );
   });
 });
