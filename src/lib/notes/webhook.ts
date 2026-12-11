@@ -33,7 +33,7 @@ export type WebhookResult =
 
 /**
  * Decides what a webhook delivery means. Only a correctly signed push to `repo`'s main branch
- * refreshes notes; `changed` is the slugs of note files the push added, changed or removed.
+ * refreshes notes; `changed` is the slugs of notes whose file or media the push added, changed or removed.
  */
 export function checkWebhook({
   body,
@@ -68,9 +68,13 @@ export function checkWebhook({
     ...(commit.modified ?? []),
     ...(commit.removed ?? []),
   ]);
+  // A note's file, or a file in its media folder (ADR 0035): either changes the note's page.
   const changed = files
-    .filter((file) => file.startsWith("notes/"))
-    .map((file) => noteFileName.exec(file.slice("notes/".length))?.[2])
+    .map((file) =>
+      file.startsWith("notes/")
+        ? noteFileName.exec(file.slice("notes/".length))?.[2]
+        : /^images\/([a-z0-9]+(?:-[a-z0-9]+)*)\/[^/]+$/.exec(file)?.[1],
+    )
     .filter((slug): slug is string => Boolean(slug));
   return { status: 200, reason: "refresh", changed: [...new Set(changed)] };
 }

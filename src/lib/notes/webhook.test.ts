@@ -44,6 +44,14 @@ describe("checkWebhook", () => {
       changed: ["first-note", "older"],
     });
   });
+  test("a change to a note's media folder counts as a change to that note", () => {
+    const body = push({
+      commits: [
+        { added: ["images/first-note/hero.svg", "images/x/y/too-deep.svg", "images/readme.md"] },
+      ],
+    });
+    expect(deliver(body, sign(body))).toMatchObject({ changed: ["first-note"] });
+  });
   test("a bad or missing signature is 401", () => {
     const body = push();
     expect(deliver(body, sign(body, "wrong")).status).toBe(401);

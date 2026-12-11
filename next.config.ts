@@ -72,6 +72,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // A note's media (ADR 0035): an SVG opened directly gets no scripts and loads nothing.
+      // Later rules win, so this replaces the page policy for these files only.
+      {
+        source: "/notes/:slug/media/:file",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'none'; style-src 'unsafe-inline'",
+          },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
       // Markdown copies and generated share images are for agents and link previews, not search
       // results: Google was crawling them and listing them as "Crawled - currently not indexed".
       ...["/:path*.md", "/opengraph-image", "/:path*/opengraph-image"].map((source) => ({
