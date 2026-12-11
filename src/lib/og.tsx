@@ -15,7 +15,14 @@ import { site } from "@/lib/site";
 // image URLs change; otherwise LinkedIn and others keep showing their cached copy.
 export const ogSize = { width: 1200, height: 630 };
 
-const colors = { paper: "#f5f6f8", band: "#e3e7f5", ink: "#15191f", muted: "#59626e" };
+const colors = {
+  paper: "#f5f6f8",
+  surface: "#ffffff",
+  band: "#e3e7f5",
+  ink: "#15191f",
+  muted: "#59626e",
+  rule: "#d6dbe1",
+};
 
 const asset = (path: string) => readFile(join(process.cwd(), "assets", path));
 
@@ -37,6 +44,105 @@ type OgImageProps = {
   /** Shown on the band at the bottom. */
   footer: string;
 };
+
+const fonts = [
+  { name: "Instrument Sans", data: regular, weight: 400 as const, style: "normal" as const },
+  { name: "Instrument Sans", data: semibold, weight: 600 as const, style: "normal" as const },
+  { name: "Instrument Sans Narrow", data: narrow, weight: 600 as const, style: "normal" as const },
+];
+
+/**
+ * A note with a hero (ADR 0035): the hero on the right, the title on the left, the same name,
+ * band and host as the other cards. `hero.src` is a data URL (PNG or SVG; Satori can't read WebP
+ * or AVIF).
+ */
+export function renderOgHeroImage({
+  title,
+  footer,
+  hero,
+}: {
+  title: string;
+  footer: string;
+  hero: { src: string; width: number; height: number };
+}) {
+  const box = { width: 560, height: 486 };
+  const scale = Math.min(box.width / hero.width, box.height / hero.height);
+  return new ImageResponse(
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        gap: 48,
+        padding: 72,
+        backgroundColor: colors.paper,
+        color: colors.ink,
+        fontFamily: "Instrument Sans",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          flex: 1,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
+          <img src={monogramSrc} width={52} height={52} alt="" />
+          <span style={{ fontSize: 28, fontWeight: 600 }}>{site.name}</span>
+        </div>
+        <span
+          style={{
+            fontFamily: "Instrument Sans Narrow",
+            fontSize: title.length > 40 ? 56 : 64,
+            fontWeight: 600,
+            lineHeight: 1.06,
+            letterSpacing: "-0.01em",
+            textWrap: "balance",
+          }}
+        >
+          {title}
+        </span>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span
+            style={{
+              fontSize: 26,
+              backgroundColor: colors.band,
+              padding: "8px 16px",
+              borderRadius: 10,
+            }}
+          >
+            {footer}
+          </span>
+          <span style={{ fontSize: 26, color: colors.muted }}>{new URL(site.url).host}</span>
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: box.width,
+          backgroundColor: colors.surface,
+          border: `1px solid ${colors.rule}`,
+          borderRadius: 16,
+          overflow: "hidden",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
+        <img
+          src={hero.src}
+          width={Math.round(hero.width * scale)}
+          height={Math.round(hero.height * scale)}
+          alt=""
+        />
+      </div>
+    </div>,
+    { ...ogSize, fonts },
+  );
+}
 
 export function renderOgImage({ title, summary, footer }: OgImageProps) {
   return new ImageResponse(
@@ -92,13 +198,6 @@ export function renderOgImage({ title, summary, footer }: OgImageProps) {
         <span style={{ fontSize: 28, color: colors.muted }}>{new URL(site.url).host}</span>
       </div>
     </div>,
-    {
-      ...ogSize,
-      fonts: [
-        { name: "Instrument Sans", data: regular, weight: 400, style: "normal" },
-        { name: "Instrument Sans", data: semibold, weight: 600, style: "normal" },
-        { name: "Instrument Sans Narrow", data: narrow, weight: 600, style: "normal" },
-      ],
-    },
+    { ...ogSize, fonts },
   );
 }

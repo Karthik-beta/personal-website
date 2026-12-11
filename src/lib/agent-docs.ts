@@ -5,6 +5,8 @@ import { notesPage } from "@/content/notes";
 import { resume, resumeDescription, type ResumeRow, type ResumeSection } from "@/content/resume";
 import { formatNoteDate, getNotes, type Note } from "@/lib/notes";
 import { feedPath } from "@/lib/notes/feed";
+import { absoluteMediaUrl } from "@/lib/notes/media";
+import { absoluteMarkdown } from "@/lib/notes/parse";
 import { activitySummary, formatDay, getOpenSource } from "@/lib/open-source";
 import {
   advisoryLine,
@@ -321,14 +323,35 @@ async function notesMarkdown() {
   );
 }
 
-/** A published note: its facts, then its body exactly as written in the notes repo. */
+/** Every image the note shows (hero first), with its alt text, for agents that can't see them. */
+function noteFigures(note: Note) {
+  if (note.figures.length === 0) return false;
+  return md(
+    "## Figures",
+    note.figures
+      .map((image) => `- ![${image.alt}](${absoluteMediaUrl(note.slug, image.name, image.sha)})`)
+      .join("\n"),
+  ).trimEnd();
+}
+
+/**
+ * A published note: its facts, then its body as written in the notes repo, with its own media
+ * paths made absolute, and a list of its figures (ADR 0035).
+ */
 export function noteDoc(note: Note): AgentDoc {
   return {
     path: `/notes/${note.slug}`,
     title: note.title,
     summary: note.summary,
     canonical: note.canonical,
-    markdown: async () => md(`# ${note.title}`, note.summary, noteFacts(note), note.markdown),
+    markdown: async () =>
+      md(
+        `# ${note.title}`,
+        note.summary,
+        noteFacts(note),
+        absoluteMarkdown(note.slug, note.markdown, note.media),
+        noteFigures(note),
+      ),
   };
 }
 

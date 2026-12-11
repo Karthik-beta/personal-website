@@ -1,7 +1,8 @@
 import { site } from "@/lib/site";
 import type { Note } from "./parse";
 
-// RSS 2.0 for /notes/feed.xml (ADR 0033): the latest notes with their full text.
+// RSS 2.0 for /notes/feed.xml (ADR 0033): the latest notes with their full text, as the static
+// HTML parse.ts builds for feed readers (ADR 0035): absolute URLs, no script, iframe or SVG.
 
 export const feedPath = "/notes/feed.xml";
 export const feedLimit = 20;
@@ -19,9 +20,6 @@ const cdata = (text: string) => `<![CDATA[${text.replace(/]]>/g, "]]]]><![CDATA[
 
 /** RFC 822 date for the start of the day in Bengaluru, like the structured data. */
 const rfc822 = (date: string) => new Date(`${date}T00:00:00+05:30`).toUTCString();
-
-/** Feed readers show the HTML outside the site, so site-relative links become absolute. */
-const absoluteLinks = (html: string) => html.replace(/href="\//g, `href="${site.url}/`);
 
 export function notesFeed(notes: Note[], limit = feedLimit): string {
   const items = notes
@@ -55,7 +53,7 @@ export function notesFeed(notes: Note[], limit = feedLimit): string {
         `<pubDate>${rfc822(note.publishedAt!)}</pubDate>`,
         `<description>${escapeXml(note.summary)}</description>`,
         ...note.tags.map((tag) => `<category>${escapeXml(tag)}</category>`),
-        `<content:encoded>${cdata(absoluteLinks(note.html))}</content:encoded>`,
+        `<content:encoded>${cdata(note.feedHtml)}</content:encoded>`,
         `</item>`,
       ].join("\n");
     }),

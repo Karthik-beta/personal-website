@@ -1,17 +1,28 @@
 import { describe, expect, test } from "bun:test";
 import { notesFeed } from "./feed";
-import type { Note } from "./parse";
+import { feedBody, noteBlocks, type MediaFile, type Note } from "./parse";
 
-const note = (slug: string, publishedAt: string, extra: Partial<Note> = {}): Note => ({
+const feedHtml = (slug: string, markdown: string, media: MediaFile[] = []) =>
+  feedBody(slug, noteBlocks(slug, markdown, media, () => {}).blocks);
+
+const note = (
+  slug: string,
+  publishedAt: string,
+  { markdown = "Body", media = [], ...extra }: Partial<Note> & { media?: MediaFile[] } = {},
+): Note => ({
   title: `Note ${slug}`,
   slug,
   summary: `Summary of ${slug}`,
   status: "published",
   publishedAt,
   tags: [],
+  ogImage: "auto",
   file: `${publishedAt}-${slug}.md`,
-  markdown: "Body",
-  html: "<p>Body</p>\n",
+  markdown,
+  blocks: [],
+  feedHtml: feedHtml(slug, markdown, media),
+  figures: [],
+  media,
   readingMinutes: 1,
   ...extra,
 });
@@ -22,7 +33,11 @@ describe("RSS feed", () => {
       title: `Tom & Jerry's <"cache">`,
       summary: "a < b & c",
       tags: ["Backend"],
-      html: '<p>See <a href="/work/aria">Aria</a>. A CDATA end: ]]> here.</p>',
+      markdown: "See [Aria](/work/aria).",
+    }),
+    note("cdata", "2026-12-12", {
+      // Markdown escapes ">", so only hand-made HTML can hold a CDATA end.
+      feedHtml: "<p>A CDATA end: ]]> here.</p>",
     }),
     note("middle", "2026-12-10"),
     note("oldest", "2026-12-01"),
@@ -49,11 +64,30 @@ describe("RSS feed", () => {
     expect(xml).toContain("]]]]><![CDATA[>");
   });
 
+  test("figures become plain HTML with absolute image URLs", () => {
+    const media: MediaFile[] = [
+      { name: "shift.svg", size: 100, sha: "a".repeat(40), width: 600, height: 300 },
+    ];
+    const body = [
+      "Before, with a [link](/work/workclock).",
+      '![A night shift on a timeline](images/shaped/shift.svg "Mon 22:00 to Tue 06:00")',
+      "After.",
+    ].join("\n\n");
+    const shaped = notesFeed([note("shaped", "2026-12-14", { markdown: body, media })]);
+    expect(shaped).toContain(
+      '<img src="https://karthik.nz/notes/shaped/media/shift.svg?v=aaaaaaaaaaaa" alt="A night shift on a timeline" width="600" height="300"><figcaption>Mon 22:00 to Tue 06:00</figcaption>',
+    );
+    expect(shaped).toContain('href="https://karthik.nz/work/workclock"');
+    expect(shaped).not.toMatch(/<(script|iframe|svg)\b/i);
+    expect(shaped).not.toMatch(/(src|href)="\//);
+    expect(new DOMParserLike(shaped).ok).toBe(true);
+  });
+
   test("lists notes newest first, as given, with RFC 822 dates", () => {
     const order = [...xml.matchAll(/<link>https:\/\/karthik\.nz\/notes\/([a-z]+)<\/link>/g)].map(
       (m) => m[1],
     );
-    expect(order).toEqual(["newest", "middle", "oldest"]);
+    expect(order).toEqual(["newest", "cdata", "middle", "oldest"]);
     expect(xml).toContain("<pubDate>Sun, 13 Dec 2026 18:30:00 GMT</pubDate>");
   });
 

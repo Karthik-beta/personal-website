@@ -3,7 +3,7 @@ import Image, { type ImageProps, type StaticImageData } from "next/image";
 type FigureProps = Pick<ImageProps, "src" | "width" | "height" | "unoptimized" | "priority"> & {
   /** Says what the image shows and why it matters, not "screenshot". */
   alt: string;
-  caption: React.ReactNode;
+  caption?: React.ReactNode;
   /** Optional dark-theme version (e.g. a diagram drawn for dark backgrounds). */
   darkSrc?: string | StaticImageData;
 };
@@ -29,7 +29,7 @@ export function Figure({ caption, alt, darkSrc, ...image }: FigureProps) {
           className={`${imageClasses} hidden dark:block`}
         />
       )}
-      <figcaption className="text-xs text-muted">{caption}</figcaption>
+      {caption && <figcaption className="text-xs text-muted">{caption}</figcaption>}
     </figure>
   );
 }
