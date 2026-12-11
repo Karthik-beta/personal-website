@@ -1,10 +1,13 @@
-import { MarginGrid } from "@/components/home/margin-grid";
 import { Figure } from "@/components/site/figure";
-import type { Block, Note, NoteImage } from "@/lib/notes/parse";
+import { cn } from "@/lib/cn";
+import type { Block, FigureWidth, Note, NoteImage } from "@/lib/notes/parse";
 import { mediaUrl } from "@/lib/notes/media";
+import { NoteDemo } from "./demos";
 
-// A note's body, block by block (ADR 0035): Markdown and figures in the reading column at a
-// readable measure, and the hero under the header at the width the note asks for.
+// A note's body, block by block (ADR 0035), on the note grid: a 10rem margin column and the
+// reading column, as on the rest of the site. Text sits in the reading column at a readable
+// measure; wide blocks take the whole reading column; full blocks take the whole container
+// (and the whole screen on phones); asides sit in the margin on wide screens.
 
 export function NoteImageFigure({
   note,
@@ -33,25 +36,57 @@ export function NoteImageFigure({
 }
 
 function BlockView({ note, block, previewRef }: { note: Note; block: Block; previewRef?: string }) {
-  if (block.kind === "figure")
-    return (
-      <div className="note-figure" data-span="text">
-        <NoteImageFigure note={note} image={block.image} previewRef={previewRef} />
-      </div>
-    );
-  return (
-    <div
-      className="note-text note-body"
-      // Rendered on the server from the note's Markdown, with raw HTML escaped and links
-      // restricted to http(s), mailto and this site (parse.ts).
-      dangerouslySetInnerHTML={{ __html: block.html }}
-    />
-  );
+  switch (block.kind) {
+    case "html":
+      return (
+        <div
+          className="note-text note-body"
+          // Rendered on the server from the note's Markdown, with raw HTML escaped and links
+          // restricted to http(s), mailto and this site (parse.ts).
+          dangerouslySetInnerHTML={{ __html: block.html }}
+        />
+      );
+    case "figure":
+      return (
+        <div className="note-figure" data-span={block.span}>
+          <NoteImageFigure note={note} image={block.image} previewRef={previewRef} />
+        </div>
+      );
+    case "chart":
+      return (
+        <figure className="note-figure note-chart" data-span={block.span}>
+          {/* Drawn on the server from the note's data file; its text is escaped (chart.ts). */}
+          <div dangerouslySetInnerHTML={{ __html: block.svg }} />
+          <p className="sr-only">{block.summary}</p>
+          {block.caption && <figcaption className="text-xs text-muted">{block.caption}</figcaption>}
+          <details className="note-chart-data text-sm">
+            <summary className="cursor-pointer text-xs text-muted">Data as a table</summary>
+            <div
+              className="note-table note-body"
+              dangerouslySetInnerHTML={{ __html: block.table }}
+            />
+          </details>
+        </figure>
+      );
+    case "aside":
+      return (
+        <aside
+          className="note-aside note-body text-sm text-muted"
+          dangerouslySetInnerHTML={{ __html: block.html }}
+        />
+      );
+    case "demo":
+      return (
+        <div className="note-demo" data-span="text">
+          <NoteDemo name={block.name} options={block.options} />
+        </div>
+      );
+  }
 }
 
 export function NoteBody({ note, previewRef }: { note: Note; previewRef?: string }) {
   return (
-    <div className="note-flow">
+    <div className="note-flow" data-layout={note.layout}>
       {note.blocks.map((block, i) => (
         <BlockView key={i} note={note} block={block} previewRef={previewRef} />
       ))}
@@ -59,14 +94,27 @@ export function NoteBody({ note, previewRef }: { note: Note; previewRef?: string
   );
 }
 
-/** The hero, under the note's header: at the text width, the whole reading column or the page. */
-export function NoteHero({ note, previewRef }: { note: Note; previewRef?: string }) {
+/** The hero: above the title for the visual layout, under the header otherwise. */
+export function NoteHero({
+  note,
+  previewRef,
+  className,
+}: {
+  note: Note;
+  previewRef?: string;
+  className?: string;
+}) {
   if (!note.hero) return null;
-  const figure = <NoteImageFigure note={note} image={note.hero} previewRef={previewRef} priority />;
-  if (note.hero.span === "full") return <div className="note-hero-full">{figure}</div>;
+  const span: FigureWidth = note.hero.span;
   return (
-    <MarginGrid>
-      <div className={note.hero.span === "text" ? "max-w-[65ch]" : undefined}>{figure}</div>
-    </MarginGrid>
+    // A full hero starts right under the header on phones, with no margin-label space above it.
+    <div
+      className={cn("note-flow", span === "full" && "pt-0", className)}
+      data-layout={note.layout}
+    >
+      <div className="note-figure note-hero" data-span={span}>
+        <NoteImageFigure note={note} image={note.hero} previewRef={previewRef} priority />
+      </div>
+    </div>
   );
 }

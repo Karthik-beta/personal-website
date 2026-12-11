@@ -31,7 +31,12 @@ export function NoteArticle({
   const onward = [newer, older].filter((other): other is Note => Boolean(other));
 
   return (
-    <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+    <main
+      id="content"
+      className="pt-8 pb-16 lg:pt-12 lg:pb-24"
+      // The note's accent (ADR 0035) colours only its rules, caption marks and callout bars.
+      data-accent={note.accent}
+    >
       {!draft && <JsonLd data={noteStructuredData(note)} />}
       <Container className="grid gap-10 md:gap-12">
         <MarginGrid>
@@ -44,8 +49,12 @@ export function NoteArticle({
           </TextLink>
         </MarginGrid>
 
+        {note.layout === "visual" && <NoteHero note={note} previewRef={previewRef} />}
+
         <MarginGrid margin={<NoteWhen note={note} updated />}>
-          <header className="grid max-w-[65ch] gap-4">
+          <header
+            className={cn("grid gap-4", note.layout === "essay" ? "max-w-[36rem]" : "max-w-[65ch]")}
+          >
             <h1 className="text-3xl font-semibold stretch-heading">{note.title}</h1>
             <p className="text-lg">{note.summary}</p>
             <NoteTags tags={note.tags} />
@@ -64,11 +73,11 @@ export function NoteArticle({
           </header>
         </MarginGrid>
 
-        <NoteHero note={note} previewRef={previewRef} />
+        {note.layout === "standard" && <NoteHero note={note} previewRef={previewRef} />}
 
-        <MarginGrid className="border-t border-rule pt-8">
+        <div className="border-t border-note-rule pt-8">
           <NoteBody note={note} previewRef={previewRef} />
-        </MarginGrid>
+        </div>
 
         {!draft && (
           <MarginGrid className="border-t border-rule pt-8">

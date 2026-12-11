@@ -89,15 +89,22 @@ function fragments(markdown: string) {
   };
   // A note's figure list (ADR 0035) is for agents: the page shows the images, not their alt text.
   const text = markdown.replace(/\n## Figures\n[\s\S]*$/, "\n");
-  let fence = false;
+  // A note's own Markdown (ADR 0033): fence lines and table rules show nothing on the page, and
+  // table cells are separate pieces. Its building blocks (ADR 0035): chart, demo and figure
+  // fences hold settings, not text; callout fences hold Markdown that is shown; any other fence,
+  // output included, is literal like code.
+  let fence: false | "literal" | "markdown" | "hidden" = false;
   for (const line of text.split("\n")) {
-    // A note's own Markdown (ADR 0033): fence lines and table rules show nothing on the page,
-    // lines inside a fence are literal, and table cells are separate pieces.
-    if (/^\s*(```|~~~)/.test(line)) {
-      fence = !fence;
+    const opening = /^\s*(```|~~~)\s*(\S*)/.exec(line);
+    if (opening) {
+      if (fence) fence = false;
+      else if (["chart", "demo", "figure"].includes(opening[2])) fence = "hidden";
+      else if (["note", "warning", "aside"].includes(opening[2])) fence = "markdown";
+      else fence = "literal";
       continue;
     }
-    if (fence) {
+    if (fence === "hidden") continue;
+    if (fence === "literal") {
       pieces.push(line);
       continue;
     }

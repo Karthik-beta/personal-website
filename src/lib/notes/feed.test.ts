@@ -16,6 +16,7 @@ const note = (
   status: "published",
   publishedAt,
   tags: [],
+  layout: "standard",
   ogImage: "auto",
   file: `${publishedAt}-${slug}.md`,
   markdown,
@@ -64,20 +65,31 @@ describe("RSS feed", () => {
     expect(xml).toContain("]]]]><![CDATA[>");
   });
 
-  test("figures become plain HTML with absolute image URLs", () => {
+  test("shapes become plain HTML: absolute images, tables for charts, links for demos", () => {
     const media: MediaFile[] = [
       { name: "shift.svg", size: 100, sha: "a".repeat(40), width: 600, height: 300 },
+      { name: "hours.csv", size: 30, sha: "b".repeat(40), text: "day,hours\nMon,8\nTue,6\n" },
     ];
     const body = [
       "Before, with a [link](/work/workclock).",
       '![A night shift on a timeline](images/shaped/shift.svg "Mon 22:00 to Tue 06:00")',
-      "After.",
+      '```chart\n{ "type": "bar", "data": "hours.csv", "x": "day", "y": "hours", "caption": "Hours counted" }\n```',
+      "```note\nCheck the **time zone**.\n```",
+      "```aside\nA side remark.\n```",
+      "```demo overnight-shift\nstart: 22:00\n```",
     ].join("\n\n");
     const shaped = notesFeed([note("shaped", "2026-12-14", { markdown: body, media })]);
     expect(shaped).toContain(
       '<img src="https://karthik.nz/notes/shaped/media/shift.svg?v=aaaaaaaaaaaa" alt="A night shift on a timeline" width="600" height="300"><figcaption>Mon 22:00 to Tue 06:00</figcaption>',
     );
     expect(shaped).toContain('href="https://karthik.nz/work/workclock"');
+    expect(shaped).toContain("<table>");
+    expect(shaped).toContain("<figcaption>Hours counted</figcaption>");
+    expect(shaped).toContain("<blockquote><p><strong>Note</strong></p>");
+    expect(shaped).toContain("<p>A side remark.</p>");
+    expect(shaped).toContain(
+      '<p><a href="https://karthik.nz/notes/shaped">Interactive demo on karthik.nz</a></p>',
+    );
     expect(shaped).not.toMatch(/<(script|iframe|svg)\b/i);
     expect(shaped).not.toMatch(/(src|href)="\//);
     expect(new DOMParserLike(shaped).ok).toBe(true);
