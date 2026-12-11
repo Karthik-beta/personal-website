@@ -4,11 +4,13 @@ import { caseStudies } from "@/content/case-studies";
 import { noteTags } from "@/content/notes-tags";
 import { minutesFor, words } from "@/lib/reading-time";
 import { site } from "@/lib/site";
+import { ChartError, chartRows, chartTypes, renderChart, type ChartSpec } from "./chart";
+import { isNoteDemo } from "./demos";
 import { absoluteMediaUrl, darkName, isImageName, mediaExtension, mediaFolder } from "./media";
 
 // A note is one Markdown file in the notes repo (ADR 0033): YAML-style frontmatter between `---`
-// lines, then a CommonMark + GFM body. ADR 0035 lets a note carry a hero and figures from
-// images/<slug>/ in the same repo.
+// lines, then a CommonMark + GFM body. ADR 0035 lets a note pick its own shape: a hero, a layout,
+// an accent, figures, charts, callouts and demos, all from images/<slug>/ in the same repo.
 // Everything here is pure, so it is unit-tested. Nothing from the notes repo is ever executed:
 // no raw HTML, no script, no iframe, no MDX.
 
@@ -21,9 +23,15 @@ const isoDate = z.iso.date();
 const reservedSlugs = new Set(["opengraph-image"]);
 const caseStudySlugs = caseStudies.map((study) => study.slug) as [string, ...string[]];
 
+export const noteLayouts = ["standard", "essay", "visual"] as const;
+/** Token names, never raw colours: each has a light and a dark value in globals.css. */
+export const noteAccents = ["ultramarine", "amber", "green", "ink"] as const;
 export const figureWidths = ["text", "wide", "full"] as const;
 export const ogImageModes = ["auto", "hero", "title"] as const;
+export const calloutKinds = ["note", "warning", "aside"] as const;
 
+export type NoteLayout = (typeof noteLayouts)[number];
+export type NoteAccent = (typeof noteAccents)[number];
 export type FigureWidth = (typeof figureWidths)[number];
 export type OgImageMode = (typeof ogImageModes)[number];
 
@@ -82,6 +90,8 @@ const optionalSchemas = {
   project: z.enum(caseStudySlugs),
   canonical: z.url({ protocol: /^https$/ }),
   hero: heroSchema,
+  layout: z.enum(noteLayouts),
+  accent: z.enum(noteAccents),
   ogImage: z.enum(ogImageModes),
 } as const;
 
@@ -95,6 +105,8 @@ export type Frontmatter = z.infer<typeof requiredSchema> & {
   tags: string[];
   project?: string;
   canonical?: string;
+  layout: NoteLayout;
+  accent?: NoteAccent;
   ogImage: OgImageMode;
 };
 
@@ -110,7 +122,19 @@ export type NoteImage = {
   dark?: { name: string; sha: string };
 };
 
-export type Block = { kind: "html"; html: string } | { kind: "figure"; image: NoteImage };
+export type Block =
+  | { kind: "html"; html: string }
+  | { kind: "figure"; image: NoteImage; span: FigureWidth }
+  | {
+      kind: "chart";
+      svg: string;
+      table: string;
+      summary: string;
+      caption?: string;
+      span: FigureWidth;
+    }
+  | { kind: "aside"; html: string }
+  | { kind: "demo"; name: string; options: Record<string, string> };
 
 export type Note = Frontmatter & {
   /** The file name in the notes repo: 2026-12-14-some-slug.md */
@@ -119,9 +143,9 @@ export type Note = Frontmatter & {
   markdown: string;
   /** The body as the page shows it, block by block (ADR 0035). */
   blocks: Block[];
-  /** The body as static HTML for feed readers: absolute URLs, no script or SVG. */
+  /** The body as static HTML for feed readers: no SVG, no demos, absolute URLs. */
   feedHtml: string;
-  /** The hero image, if the note has one that can be shown. */
+  /** The hero image, if the note has one and its layout shows it. */
   hero?: NoteImage & { span: FigureWidth };
   /** Every figure, in order, for the Markdown copy and MCP. */
   figures: NoteImage[];
@@ -146,7 +170,7 @@ export function splitFrontmatter(source: string): { data: Record<string, unknown
   return { data: readPairs(match[1].split("\n")), body: text.slice(match[0].length) };
 }
 
-/** `key: value` lines, with lists and one level of nesting. */
+/** `key: value` lines, with lists and one level of nesting. Used for frontmatter and blocks. */
 export function readPairs(lines: string[]): Record<string, unknown> {
   const data: Record<string, unknown> = {};
   let openKey: string | null = null;
@@ -248,6 +272,8 @@ export function readFrontmatter(
     tags: tags.slice(0, 3),
     project: optional.project as string | undefined,
     canonical: optional.canonical as string | undefined,
+    layout: (optional.layout as NoteLayout | undefined) ?? "standard",
+    accent: optional.accent as NoteAccent | undefined,
     ogImage: (optional.ogImage as OgImageMode | undefined) ?? "auto",
   };
   if (fm.updatedAt && fm.publishedAt && fm.updatedAt < fm.publishedAt) {
@@ -401,6 +427,8 @@ class Media {
 
 // ---- Body blocks ----------------------------------------------------------------------------
 
+const fence = /^(\S+)(?:\s+(.*))?$/;
+
 /** The one image in a paragraph that has nothing else in it, or null. */
 function loneImage(token: Token): Tokens.Image | null {
   if (token.type !== "paragraph") return null;
@@ -410,10 +438,15 @@ function loneImage(token: Token): Tokens.Image | null {
   return parts.length === 1 && parts[0].type === "image" ? (parts[0] as Tokens.Image) : null;
 }
 
+function calloutHtml(kind: "note" | "warning", inner: string) {
+  const label = kind === "note" ? "Note" : "Warning";
+  return `<div class="note-callout" data-kind="${kind}" role="note"><p class="note-callout-label">${label}</p>${inner}</div>\n`;
+}
+
 /**
- * The body as blocks (ADR 0035). Plain Markdown is one HTML block, exactly as before; an image
- * on its own line from the note's folder becomes a figure. An image that can't be shown keeps
- * showing its alt text, with a warning; it never breaks the page.
+ * The body as blocks (ADR 0035). Plain Markdown is one HTML block, exactly as before; the
+ * building blocks are found among the top-level tokens. A block that can't be built is shown
+ * as text, with a warning; it never breaks the page.
  */
 export function noteBlocks(
   slug: string,
@@ -435,40 +468,182 @@ export function noteBlocks(
     if (last?.kind === "html") last.html += html;
     else blocks.push({ kind: "html", html });
   };
+  const push = (block: Block) => {
+    flush();
+    const last = blocks.at(-1);
+    if (block.kind === "html" && last?.kind === "html") last.html += block.html;
+    else blocks.push(block);
+  };
+  const figure = (image: Tokens.Image, span: FigureWidth) => {
+    const found = files.image(image.href, image.text, image.title ?? undefined);
+    if (!found) return false;
+    figures.push(found);
+    push({ kind: "figure", image: found, span });
+    return true;
+  };
+  /** The last code block, if nothing but space came after it: an output block joins it. */
+  let lastCode: Tokens.Code | null = null;
 
   for (const token of tokens) {
-    const image = loneImage(token);
-    const found =
-      image && ownMediaName(slug, image.href)
-        ? files.image(image.href, image.text, image.title ?? undefined)
-        : null;
-    if (found) {
-      flush();
-      figures.push(found);
-      blocks.push({ kind: "figure", image: found });
-    } else {
+    if (token.type === "space") {
       pending.push(token);
+      continue;
     }
+    const code = token.type === "code" ? (token as Tokens.Code) : null;
+    const info = code?.lang ? fence.exec(code.lang.trim()) : null;
+    const [, word = "", rest = ""] = info ?? [];
+    const previous = lastCode;
+    lastCode = null;
+
+    // An image on its own line, from the note's folder: a figure at the text width.
+    const image = loneImage(token);
+    if (image && ownMediaName(slug, image.href) && figure(image, "text")) continue;
+
+    if (code && word === "figure") {
+      const width = (figureWidths as readonly string[]).includes(rest.trim())
+        ? (rest.trim() as FigureWidth)
+        : "text";
+      if (rest.trim() && width === "text" && rest.trim() !== "text")
+        warn(`figure width "${rest.trim()}" is not text, wide or full: text is used`);
+      const inner = markdown.lexer(code.text.trim());
+      const lone = inner.length === 1 ? loneImage(inner[0]) : null;
+      if (lone && figure(lone, width)) continue;
+      if (!lone) warn("a figure block must hold one image line: shown as text");
+      pending.push(...inner);
+      continue;
+    }
+
+    if (code && word === "chart") {
+      const chart = buildChart(code.text, files, warn);
+      if (chart) {
+        push({ kind: "chart", ...chart });
+        continue;
+      }
+      // Shown as the spec, so the reader still sees what was meant.
+      pending.push(token);
+      continue;
+    }
+
+    if (code && (word === "note" || word === "warning")) {
+      push({ kind: "html", html: calloutHtml(word, renderMarkdown(code.text)) });
+      continue;
+    }
+
+    if (code && word === "aside") {
+      push({ kind: "aside", html: renderMarkdown(code.text) });
+      continue;
+    }
+
+    if (code && word === "demo") {
+      const name = rest.trim();
+      let options: Record<string, string> = {};
+      try {
+        options = Object.fromEntries(
+          Object.entries(readPairs(code.text.split("\n"))).map(([key, entry]) => [
+            key,
+            String(entry),
+          ]),
+        );
+      } catch (error) {
+        warn(`demo ${name} options: ${(error as Error).message}`);
+      }
+      if (!isNoteDemo(name)) warn(`demo "${name}" is not in demos.ts: the fallback is shown`);
+      push({ kind: "demo", name, options });
+      continue;
+    }
+
+    // ```bash output after a code block: shown under it, as one unit.
+    if (code && rest.trim() === "output") {
+      const output = `<p class="note-run-label">Output</p><pre class="note-output"><code>${escapeHtml(code.text)}</code></pre>\n`;
+      // The code block is still in `pending`, followed only by blank space.
+      if (previous) pending = pending.slice(0, pending.lastIndexOf(previous));
+      const codeHtml = previous ? renderTokens([previous], tokens.links) : "";
+      push({ kind: "html", html: `<div class="note-run">${codeHtml}${output}</div>\n` });
+      continue;
+    }
+
+    if (code) lastCode = code;
+    pending.push(token);
   }
   flush();
   return { blocks, figures };
+}
+
+function buildChart(source: string, files: Media, warn: (message: string) => void) {
+  try {
+    const text = source.trim();
+    // JSON only (Karthik, 2026-12-11), so the frontmatter reader never needs to grow into YAML.
+    if (!text.startsWith("{")) throw new ChartError("a chart spec must be a JSON object");
+    const raw = JSON.parse(text) as Record<string, unknown>;
+    const spec = z
+      .object({
+        type: z.enum(chartTypes),
+        data: z.string().min(1),
+        x: z.string().min(1),
+        y: z.string().min(1),
+        units: z.string().max(20).optional(),
+        caption: z.string().max(300).optional(),
+        summary: z.string().max(300).optional(),
+        width: z.enum(figureWidths).optional(),
+      })
+      .parse(raw);
+    const name = ownMediaName(files.slug, spec.data, true);
+    if (!name || !/\.(csv|json)$/i.test(name))
+      throw new ChartError(`data must be a .csv or .json file in the note's folder`);
+    const file = files.find(name);
+    if (file?.text === undefined) throw new ChartError(`${name} is missing or too big`);
+    const chartSpec: ChartSpec = { ...spec, data: name };
+    const rows = chartRows(chartSpec, file.text);
+    return { ...renderChart(chartSpec, rows), span: spec.width ?? "text" };
+  } catch (error) {
+    const reason =
+      error instanceof z.ZodError
+        ? issueText(error)
+        : error instanceof ChartError || error instanceof SyntaxError
+          ? error.message
+          : "can't be read";
+    warn(`chart is shown as text: ${reason}`);
+    return null;
+  }
 }
 
 // ---- Feed and Markdown copies ---------------------------------------------------------------
 
 /**
  * The body for feed readers (ADR 0035): the hero first, then figures with their captions and
- * absolute image URLs,
- * links made absolute. Never a script, an iframe or an SVG.
+ * absolute URLs, charts as their table, demos as a link to the note, callouts as blockquotes,
+ * asides as paragraphs.
+ * Never a script, an iframe or an SVG.
  */
 export function feedBody(slug: string, blocks: Block[], hero?: NoteImage): string {
-  const all: Block[] = hero ? [{ kind: "figure", image: hero }, ...blocks] : blocks;
+  const noteUrl = `${site.url}/notes/${slug}`;
+  const absolute = (html: string) => html.replace(/href="\//g, `href="${site.url}/`);
+  const all: Block[] = hero ? [{ kind: "figure", image: hero, span: "text" }, ...blocks] : blocks;
   return all
     .map((block) => {
-      if (block.kind === "html") return block.html.replace(/href="\//g, `href="${site.url}/`);
-      const { image } = block;
-      const caption = image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : "";
-      return `<figure><img src="${absoluteMediaUrl(slug, image.name, image.sha)}" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}">${caption}</figure>\n`;
+      switch (block.kind) {
+        case "html":
+          return absolute(
+            block.html.replace(
+              /<div class="note-callout" data-kind="(\w+)" role="note"><p class="note-callout-label">(\w+)<\/p>([\s\S]*?)<\/div>\n/g,
+              (_, _kind: string, label: string, inner: string) =>
+                `<blockquote><p><strong>${label}</strong></p>${inner}</blockquote>\n`,
+            ),
+          );
+        case "figure": {
+          const { image } = block;
+          const caption = image.caption
+            ? `<figcaption>${escapeHtml(image.caption)}</figcaption>`
+            : "";
+          return `<figure><img src="${absoluteMediaUrl(slug, image.name, image.sha)}" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}">${caption}</figure>\n`;
+        }
+        case "chart":
+          return `<figure>${block.table}<figcaption>${escapeHtml(block.caption ?? block.summary)}</figcaption></figure>\n`;
+        case "aside":
+          return absolute(block.html);
+        case "demo":
+          return `<p><a href="${noteUrl}">Interactive demo on karthik.nz</a></p>\n`;
+      }
     })
     .join("");
 }
@@ -520,14 +695,17 @@ export function parseNote(
   const files = new Media(fm.slug, media, warn);
   let hero: Note["hero"];
   if (read.hero && read.hero !== "none") {
-    const image = files.image(
-      read.hero.src,
-      read.hero.alt,
-      read.hero.caption,
-      read.hero.dark,
-      true,
-    );
-    if (image) hero = { ...image, span: read.hero.width ?? "wide" };
+    if (fm.layout === "essay") warn("hero is not shown: an essay has no hero");
+    else {
+      const image = files.image(
+        read.hero.src,
+        read.hero.alt,
+        read.hero.caption,
+        read.hero.dark,
+        true,
+      );
+      if (image) hero = { ...image, span: read.hero.width ?? "wide" };
+    }
   }
   if (fm.ogImage === "hero" && !hero)
     warn("ogImage is hero but there is no hero: the title card is used");

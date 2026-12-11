@@ -35,6 +35,7 @@ describe("frontmatter", () => {
       readingMinutes: 1,
     });
     expect(result.note.blocks).toEqual([{ kind: "html", html: "<p>Body text.</p>\n" }]);
+    expect(result.note.layout).toBe("standard");
     expect(result.note.ogImage).toBe("auto");
   });
 
@@ -123,6 +124,8 @@ describe("frontmatter", () => {
       "tags: []\nupdatedAt: 2026-12-01",
       { updatedAt: undefined },
     ],
+    ["an unknown layout", "tags: []\nlayout: magazine", { layout: "standard" }],
+    ["a raw colour as accent", "tags: []\naccent: '#ff0000'", { accent: undefined }],
   ])("%s is dropped with a warning, and the note stays", (_, line, expected) => {
     const warnings: string[] = [];
     const result = parseNote(
@@ -167,7 +170,9 @@ describe("frontmatter", () => {
     ];
     const result = parseNote({
       name: file,
-      source: note(`${valid}\nhero:\n  src: hero.svg\n  alt: The shift`),
+      source: note(
+        `${valid}\nhero:\n  src: hero.svg\n  alt: The shift\nlayout: visual\naccent: amber`,
+      ),
       media,
     });
     expect(result.ok).toBe(true);
@@ -180,6 +185,7 @@ describe("frontmatter", () => {
       height: 600,
       dark: { name: "hero-dark.svg" },
     });
+    expect(result.note).toMatchObject({ layout: "visual", accent: "amber" });
   });
 
   test("a hero without alt, or from another folder, is dropped", () => {
@@ -278,12 +284,13 @@ describe("Markdown", () => {
   });
 });
 
-describe("figures (ADR 0035)", () => {
+describe("building blocks (ADR 0035)", () => {
   const slug = "shapes";
   const media: MediaFile[] = [
     { name: "shift.svg", size: 10, sha: "a".repeat(40), width: 640, height: 320 },
     { name: "shift-dark.svg", size: 10, sha: "b".repeat(40), width: 640, height: 320 },
     { name: "wide.png", size: 10, sha: "c".repeat(40), width: 1600, height: 900 },
+    { name: "hours.csv", size: 10, sha: "d".repeat(40), text: "day,hours\nMon,8\nTue,0\n" },
   ];
   const blocks = (body: string, warnings: string[] = []) =>
     noteBlocks(slug, body, media, (message) => warnings.push(message)).blocks;
@@ -300,7 +307,7 @@ describe("figures (ADR 0035)", () => {
     expect(before).toEqual({ kind: "html", html: "<p>Before.</p>\n" });
     expect(figure).toMatchObject({
       kind: "figure",
-
+      span: "text",
       image: {
         name: "shift.svg",
         alt: "The shift",
@@ -321,6 +328,90 @@ describe("figures (ADR 0035)", () => {
       { kind: "html", html: "<p>elsewhere</p>\n<p>other note</p>\n<p>up</p>\n<p>missing</p>\n" },
     ]);
     expect(warnings).toHaveLength(1);
+  });
+
+  test("figure fences set the width", () => {
+    expect(blocks("```figure wide\n![Wide](images/shapes/wide.png)\n```")[0]).toMatchObject({
+      kind: "figure",
+      span: "wide",
+    });
+    expect(blocks("```figure full\n![Full](images/shapes/wide.png)\n```")[0]).toMatchObject({
+      span: "full",
+    });
+  });
+
+  test("a chart is an SVG with a table and a summary", () => {
+    const [chart] = blocks(
+      '```chart\n{ "type": "bar", "data": "hours.csv", "x": "day", "y": "hours", "units": "h", "caption": "Hours counted" }\n```',
+    );
+    expect(chart.kind).toBe("chart");
+    if (chart.kind !== "chart") return;
+    expect(chart.svg).toStartWith(
+      '<svg class="note-chart-svg" data-size="narrow" viewBox="0 0 480',
+    );
+    expect(chart.svg).not.toContain('data-size="broad"');
+    expect(chart.table).toContain("<td>Mon</td><td>8</td>");
+    expect(chart.summary).toBe(
+      "Bar chart of hours by day, 2 values: highest 8 h (Mon), lowest 0 h (Tue).",
+    );
+    expect(chart.caption).toBe("Hours counted");
+  });
+
+  test("a wide chart also gets a broader drawing for wide screens", () => {
+    const [chart] = blocks(
+      '```chart\n{ "type": "line", "data": "hours.csv", "x": "day", "y": "hours", "width": "wide" }\n```',
+    );
+    if (chart.kind !== "chart") throw new Error("not a chart");
+    expect(chart.span).toBe("wide");
+    expect(chart.svg).toContain('data-size="narrow" viewBox="0 0 480');
+    expect(chart.svg).toContain('data-size="broad" viewBox="0 0 800');
+  });
+
+  test("a broken chart degrades to its text, with a warning", () => {
+    const warnings: string[] = [];
+    const [block] = blocks("```chart\ntype: pie\ndata: hours.csv\nx: day\ny: hours\n```", warnings);
+    expect(block.kind).toBe("html");
+    expect(warnings[0]).toStartWith("chart is shown as text");
+    const missing: string[] = [];
+    blocks("```chart\ntype: bar\ndata: ../secrets.csv\nx: a\ny: b\n```", missing);
+    expect(missing).toHaveLength(1);
+  });
+
+  test("callouts, asides, code output and demos", () => {
+    const result = blocks(
+      [
+        "```note\nMind the *time zone*.\n```",
+        "```warning\nNot for production.\n```",
+        "```aside\nIn the margin.\n```",
+        "```ts\nconsole.log(1 + 1);\n```",
+        "```ts output\n2\n```",
+        "```demo overnight-shift\nstart: 22:00\nlength: 8\n```",
+        "```demo nope\n```",
+      ].join("\n\n"),
+    );
+    expect(result[0]).toEqual({
+      kind: "html",
+      html: '<div class="note-callout" data-kind="note" role="note"><p class="note-callout-label">Note</p><p>Mind the <em>time zone</em>.</p>\n</div>\n<div class="note-callout" data-kind="warning" role="note"><p class="note-callout-label">Warning</p><p>Not for production.</p>\n</div>\n',
+    });
+    expect(result[1]).toEqual({ kind: "aside", html: "<p>In the margin.</p>\n" });
+    expect(result[2]).toEqual({
+      kind: "html",
+      html: '<div class="note-run"><pre><code class="language-ts">console.log(1 + 1);\n</code></pre>\n<p class="note-run-label">Output</p><pre class="note-output"><code>2</code></pre>\n</div>\n',
+    });
+    expect(result[3]).toEqual({
+      kind: "demo",
+      name: "overnight-shift",
+      options: { start: "22:00", length: "8" },
+    });
+    expect(result[4]).toEqual({ kind: "demo", name: "nope", options: {} });
+  });
+
+  test("nothing from the note is executed: HTML inside blocks stays text", () => {
+    const html = JSON.stringify(
+      blocks("```note\n<script>alert(1)</script>\n```\n\n```aside\n<iframe src=x>\n```"),
+    );
+    expect(html).not.toContain("<script");
+    expect(html).not.toContain("<iframe");
   });
 
   test("the Markdown copy gets absolute media URLs; other paths are left alone", () => {
