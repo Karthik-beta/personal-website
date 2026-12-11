@@ -285,6 +285,42 @@
   }
 }
 
+/* A note's figures (ADR 0035). Text and figures share the reading column at a readable measure;
+   a wide hero takes the whole column, a full one the whole container, and the whole screen on
+   phones. */
+@layer components {
+  .note-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: --spacing(6);
+  }
+  .note-flow > :where(.note-text, [data-span="text"]) {
+    max-width: 65ch;
+  }
+  .note-hero-full {
+    margin-inline: calc(50% - 50vw);
+  }
+  .note-hero-full img {
+    border-inline-width: 0;
+    border-radius: 0;
+  }
+  .note-hero-full figcaption {
+    padding-inline: --spacing(4);
+  }
+  @media (width >= 48rem) {
+    .note-hero-full {
+      margin-inline: 0;
+    }
+    .note-hero-full img {
+      border-inline-width: 1px;
+      border-radius: var(--radius-control);
+    }
+    .note-hero-full figcaption {
+      padding-inline: 0;
+    }
+  }
+}
+
 /* Printing (the resume page): the margins of the Harvard PDF. Header, footer and the page's
    controls hide themselves with `print:hidden`. */
 @media print {

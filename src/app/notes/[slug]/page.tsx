@@ -81,7 +81,7 @@ async function DraftNote({
   return (
     <>
       <DraftBar branch={branch === "main" ? undefined : branch} />
-      <NoteArticle note={note} draft />
+      <NoteArticle note={note} draft previewRef={branch} />
     </>
   );
 }

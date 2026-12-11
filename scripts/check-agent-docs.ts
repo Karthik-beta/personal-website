@@ -87,18 +87,24 @@ function fragments(markdown: string) {
         pieces.push(...part.replace(/(^|[^*\w])[*_]([^*_]+)[*_](?![*\w])/g, "$1$2").split(" · "));
     }
   };
+  // A note's figure list (ADR 0035) is for agents: the page shows the images, not their alt text.
+  const text = markdown.replace(/\n## Figures\n[\s\S]*$/, "\n");
   let fence = false;
-  for (const raw of markdown.split("\n")) {
+  for (const line of text.split("\n")) {
     // A note's own Markdown (ADR 0033): fence lines and table rules show nothing on the page,
     // lines inside a fence are literal, and table cells are separate pieces.
-    if (/^\s*(```|~~~)/.test(raw)) {
+    if (/^\s*(```|~~~)/.test(line)) {
       fence = !fence;
       continue;
     }
     if (fence) {
-      pieces.push(raw);
+      pieces.push(line);
       continue;
     }
+    // An image on its own line may be a figure, which shows its caption, not its alt text
+    // (ADR 0035); an image in running text shows its alt text.
+    if (/^\s*!\[(?:\\.|[^\]])*\]\([^)]*\)\s*$/.test(line)) continue;
+    const raw = line.replace(/!\[((?:\\.|[^\]])*)\]\([^)]*\)/g, "$1");
     if (/^\s*\|?[\s:|-]+\|?\s*$/.test(raw)) continue;
     if (/^\s*\|.*\|\s*$/.test(raw)) {
       for (const cell of raw.split("|")) inline(cell);

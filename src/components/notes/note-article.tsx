@@ -8,6 +8,7 @@ import { getCaseStudy, type Slug } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
 import { formatNoteDate, type Note } from "@/lib/notes";
 import { noteStructuredData } from "@/lib/structured-data";
+import { NoteBody, NoteHero } from "./note-body";
 import { NoteTags, NoteWhen } from "./note-meta";
 
 /** One note: the case-study page's shape, with the note's own Markdown as the body. */
@@ -16,12 +17,15 @@ export function NoteArticle({
   older,
   newer,
   draft = false,
+  previewRef,
 }: {
   note: Note;
   older?: Note;
   newer?: Note;
   /** Draft previews get no structured data and no onward links. */
   draft?: boolean;
+  /** The branch a draft preview reads its images from. */
+  previewRef?: string;
 }) {
   const study = note.project ? getCaseStudy(note.project as Slug) : undefined;
   const onward = [newer, older].filter((other): other is Note => Boolean(other));
@@ -60,13 +64,10 @@ export function NoteArticle({
           </header>
         </MarginGrid>
 
+        <NoteHero note={note} previewRef={previewRef} />
+
         <MarginGrid className="border-t border-rule pt-8">
-          <div
-            className="note-body max-w-[65ch]"
-            // Rendered on the server from the note's Markdown, with raw HTML escaped, images
-            // dropped and links restricted to http(s), mailto and this site (parse.ts).
-            dangerouslySetInnerHTML={{ __html: note.html }}
-          />
+          <NoteBody note={note} previewRef={previewRef} />
         </MarginGrid>
 
         {!draft && (
