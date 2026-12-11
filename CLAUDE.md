@@ -77,6 +77,7 @@ file fully before doing anything in this repo.
 | [0033](docs/decisions/0033-notes-from-a-github-repo.md)          | `/notes` read from the private notes repo; drafts are PRs, live on Karthik's merge; signed webhook clears the `notes` tag       |
 | [0034](docs/decisions/0034-live-working-hours.md)                | "At my desk now" line under the clock: hours in `working-hours.ts`, periods from workclock on the server, no WebAssembly client |
 | [0035](docs/decisions/0035-note-figures-and-media.md)            | Notes phase 1: tolerant frontmatter, hero and figures from `images/<slug>/`, media route for published notes only, hero OG card |
+| [0036](docs/decisions/0036-note-shapes-phase-2.md)               | Notes phase 2: layout and accent fields; chart (JSON), callout, aside, output and demo fences; demos load only where used       |
 
 ## Conventions
 
@@ -163,8 +164,11 @@ file fully before doing anything in this repo.
 - **Note media (ADR 0035):** `/notes/<slug>/media/<file>` in `src/app/notes/[slug]/media/`; who
   may see what is `src/lib/notes/media-access.ts` (published notes from the cached list, or the
   draft branch in draft mode); names, types and image sizes in `src/lib/notes/media.ts`; figures
-  and the hero in `src/components/notes/note-body.tsx`. Phase 2 (charts, demos, callouts, layout,
-  accent) is not built in yet.
+  and the hero in `src/components/notes/note-body.tsx`.
+- **Note shapes (ADR 0036):** fences are read in `noteBlocks()` (`src/lib/notes/parse.ts`); charts
+  are drawn in `src/lib/notes/chart.ts`; demo names in `src/lib/notes/demos.ts`, components in
+  `src/components/notes/demos/` (load each through `lazy.tsx` so its JavaScript ships only with
+  notes that use it). Accent tokens and note-flow styles are in `globals.css`.
 - **Tests:** `bun run test` (Bun's built-in runner, `src/**/*.test.ts`); part of `bun run check`.
 - **IndexNow (ADR 0022):** after a deploy with new or changed pages is live, run
   `bun run indexnow` to tell Bing. The key is `site.indexNowKey` and `public/<key>.txt`; change

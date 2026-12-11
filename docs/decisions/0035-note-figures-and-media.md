@@ -1,6 +1,6 @@
 # 0035: Notes carry figures from the notes repo (phase 1 of note shapes)
 
-- Status: Accepted (phase 1). Phase 2 is planned, not built into the site yet.
+- Status: Accepted (phase 1). Phase 2 is [0036](0036-note-shapes-phase-2.md).
 - Date: 2026-12-11
 - Extends: [0033](0033-notes-from-a-github-repo.md)
 
@@ -49,12 +49,10 @@ for the work in two phases.
   with each image's alt text.
 - **Webhook.** A push that changes `images/<slug>/` counts as a change to that note.
 
-## Phase 2 (later, after Karthik's go-ahead)
+## Phase 2
 
-Chart blocks (JSON specs only, so the frontmatter reader stays dependency-free), demo components
-(the first being the overnight shift), callouts and asides, code with output, and the `layout` and
-`accent` fields. Until then, `layout` and `accent` are unknown fields (ignored), and chart, demo
-and callout fences show as plain code blocks.
+Built later as [ADR 0036](0036-note-shapes-phase-2.md): charts (JSON specs only), demos, callouts
+and asides, code with output, and the `layout` and `accent` fields.
 
 ## Why
 
