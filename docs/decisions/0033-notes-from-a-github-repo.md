@@ -38,15 +38,18 @@ karthik.nz. Drafts must stay private until Karthik says yes.
   with `status: draft`). A note goes live only when Karthik merges it, or tells Claude to merge
   it. Claude never merges without that yes.
 - **Publishing without a build:** `getNotes()` is a `"use cache"` function tagged `notes`,
-  with `cacheLife("hours")` as a safety net. GitHub's push webhook calls
+  with a long cache life (refresh behind the scenes daily, expire after 30 days; amended
+  2026-12-11, was `"hours"`, whose one-day expiry made the first reader after a quiet day wait
+  for a cold render). GitHub's push webhook calls
   `POST /api/notes/revalidate`, which checks `X-Hub-Signature-256` (HMAC SHA-256 with
   `NOTES_WEBHOOK_SECRET`, constant-time), accepts only pushes to the notes repo's `main` (200 for
   `ping`, 202 for anything else, 401 for a bad signature), and calls
   `revalidateTag("notes", { expire: 0 })`. The Next 16 docs give `{ expire: 0 }` for webhooks:
   with `"max"`, the first visitor after a merge would still get the old list. The list, every
   note, the feed, the sitemap, the Markdown copies and MCP all read `getNotes()`, so they refresh
-  together. After the response, IndexNow is told about /notes, the feed and each changed note
-  that is published (or removed); a failed ping never fails the webhook.
+  together. After the response, the webhook requests /notes, the feed and each changed note
+  once so they are cached before anyone reads them (2026-12-11), then IndexNow is told about the
+  same URLs for notes that are published (or were); a failed ping never fails the webhook.
 - **If GitHub fails:** the last good list in that server instance, or an empty list, cached for
   minutes instead of hours so the next try comes soon. Without a token (local builds) the list is
   empty and the build passes. `NOTES_LOCAL_DIR` reads a local folder instead, for local builds

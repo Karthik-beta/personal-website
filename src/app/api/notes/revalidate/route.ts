@@ -48,6 +48,16 @@ export async function POST(request: Request) {
         `${site.url}/notes/feed.xml`,
         ...slugs.map((slug) => `${site.url}/notes/${slug}`),
       ];
+      // Render the changed pages now, so the first reader after a merge gets a cached page
+      // instead of waiting for a cold render. Runs no client code, so it's never a visit.
+      await Promise.allSettled(
+        urls.map((url) =>
+          fetch(url, {
+            headers: { "User-Agent": "Mozilla/5.0 (compatible; karthik.nz cache warm-up)" },
+            signal: AbortSignal.timeout(15_000),
+          }).then((res) => res.arrayBuffer()),
+        ),
+      );
       const status = await pingIndexNow(urls);
       console.log(`[notes] IndexNow answered ${status} for ${urls.length} URLs`);
     } catch (error) {
