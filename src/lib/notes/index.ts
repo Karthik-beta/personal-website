@@ -36,16 +36,21 @@ const logSkip = (file: string, error: string) => console.warn(`[notes] skipped $
 let lastGood: Note[] | null = null;
 
 /**
- * Published notes on main, newest first. Cached for hours as a safety net; the webhook clears
- * the "notes" tag on every push, so a merged note shows up on the next visit.
+ * How long a good list is kept. The webhook clears the "notes" tag on every push, so freshness
+ * doesn't depend on these times. A long expire means a page nobody has opened for a while is
+ * still served from the cache (and refreshed behind it), instead of making that visitor wait for
+ * a cold server render and two GitHub calls.
  */
+const notesLife = { stale: 300, revalidate: 86_400, expire: 30 * 86_400 };
+
+/** Published notes on main, newest first. */
 export async function getNotes(): Promise<Note[]> {
   "use cache";
   cacheTag(notesTag);
   try {
     const notes = collectNotes(await readFiles("main"), { onSkip: logSkip });
     lastGood = notes;
-    cacheLife("hours");
+    cacheLife(notesLife);
     return notes;
   } catch (error) {
     // Never GitHub's text, only our own message. Cached briefly, so the next try comes soon.
