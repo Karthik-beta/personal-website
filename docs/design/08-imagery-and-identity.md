@@ -13,8 +13,14 @@ No gradients, noise, grids, dot patterns or blobs. The typography is the visual.
 
 ## Illustrations
 
-**None.** Illustrations would compete with the headline and push the site towards the template
-look.
+**None** on site pages. Illustrations would compete with the headline and push the site towards
+the template look.
+
+**Notes are the exception (ADR 0035):** a note may carry a hero and figures, drawn from real facts
+(a measured result, a timeline, a diagram of how something works), never decoration. They live in
+the notes repo under `images/<slug>/`, are shown with the site's Figure (surface, rule border,
+8 px radius, muted caption), and may have a `-dark` pair for the dark theme. Every one has alt
+text that says what it shows.
 
 ## Photo of Karthik
 
@@ -83,7 +89,8 @@ What shows up when the site is shared on LinkedIn, Slack, WhatsApp or X.
   style (narrowed). One line at the bottom on the `band`: "Bengaluru, India. Available now."
 - Safe area: keep text 64 px from every edge (some apps crop).
 - One per page: home (above), and one per case study (title + one-line summary instead of the
-  headline).
+  headline). A note with a PNG or SVG hero shows the hero on the right and the title on the left
+  (ADR 0035); other notes use the title card.
 - Headline line breaks are balanced (`textWrap: balance`), so no single word sits alone.
 - Text in the image is also in the page's `og:title` and `og:description`. The image is never the
   only place information appears.
