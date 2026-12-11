@@ -44,29 +44,51 @@ async function github(path: string, { token }: Options, accept: string) {
   return res;
 }
 
-/** Every note file in notes/ at `ref`, with its text. */
-export async function fetchNoteFiles(
-  options: Options,
-): Promise<{ name: string; source: string }[]> {
+type TreeEntry = { path: string; type: string; size?: number; sha: string };
+
+/** A file as the repo lists it: its path, size and blob sha. */
+export type RepoFile = { path: string; size: number; sha: string };
+
+/**
+ * Every file under notes/ and images/ at `ref`, from one call to the trees API (ADR 0035): the
+ * sizes let the reader refuse big files before fetching them, and the shas version media URLs.
+ */
+export async function fetchRepoTree(options: Options): Promise<RepoFile[]> {
   const { repo, ref } = options;
   if (!isSafeRef(ref)) throw new NotesSourceError("unsafe ref");
-  const query = `?ref=${encodeURIComponent(ref)}`;
-  const listing = await github(
-    `/repos/${repo}/contents/${folder}${query}`,
+  const res = await github(
+    `/repos/${repo}/git/trees/${encodeURIComponent(ref)}?recursive=1`,
     options,
     "application/vnd.github+json",
   );
-  const entries = (await listing.json()) as { name: string; path: string; type: string }[];
-  if (!Array.isArray(entries)) throw new NotesSourceError("notes/ is not a folder");
-  const files = entries.filter((entry) => entry.type === "file" && noteFileName.test(entry.name));
-  return Promise.all(
-    files.map(async (entry) => {
-      const res = await github(
-        `/repos/${repo}/contents/${folder}/${encodeURIComponent(entry.name)}${query}`,
-        options,
-        "application/vnd.github.raw+json",
-      );
-      return { name: entry.name, source: await res.text() };
-    }),
-  );
+  const body = (await res.json()) as { tree?: TreeEntry[]; truncated?: boolean };
+  if (!Array.isArray(body.tree)) throw new NotesSourceError("the tree has no entries");
+  if (body.truncated) console.warn("[notes] the repo tree is truncated: some files are missing");
+  return body.tree
+    .filter(
+      (entry) =>
+        entry.type === "blob" &&
+        (entry.path.startsWith(`${folder}/`) || entry.path.startsWith("images/")),
+    )
+    .map((entry) => ({ path: entry.path, size: entry.size ?? 0, sha: entry.sha }));
 }
+
+/** One file's bytes, by its blob sha (which never changes for the same bytes). */
+export async function fetchBlob(options: Options, sha: string): Promise<Uint8Array> {
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new NotesSourceError("bad blob sha");
+  const res = await github(
+    `/repos/${options.repo}/git/blobs/${sha}`,
+    options,
+    "application/vnd.github.raw+json",
+  );
+  return new Uint8Array(await res.arrayBuffer());
+}
+
+/** The note files in notes/ (not nested), by name. */
+export const noteFilesIn = (tree: RepoFile[]) =>
+  tree.filter((file) => {
+    const name = file.path.slice(folder.length + 1);
+    return file.path.startsWith(`${folder}/`) && noteFileName.test(name);
+  });
+
+export { type Options as GitHubOptions };
