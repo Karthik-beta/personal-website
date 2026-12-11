@@ -297,27 +297,29 @@
   .note-flow > :where(.note-text, [data-span="text"]) {
     max-width: 65ch;
   }
+}
+
+/* Outside the layer, so they win over the Figure's border and radius utilities. */
+.note-hero-full {
+  margin-inline: calc(50% - 50vw);
+}
+.note-hero-full img {
+  border-inline-width: 0;
+  border-radius: 0;
+}
+.note-hero-full figcaption {
+  padding-inline: --spacing(4);
+}
+@media (width >= 48rem) {
   .note-hero-full {
-    margin-inline: calc(50% - 50vw);
+    margin-inline: 0;
   }
   .note-hero-full img {
-    border-inline-width: 0;
-    border-radius: 0;
+    border-inline-width: 1px;
+    border-radius: var(--radius-control);
   }
   .note-hero-full figcaption {
-    padding-inline: --spacing(4);
-  }
-  @media (width >= 48rem) {
-    .note-hero-full {
-      margin-inline: 0;
-    }
-    .note-hero-full img {
-      border-inline-width: 1px;
-      border-radius: var(--radius-control);
-    }
-    .note-hero-full figcaption {
-      padding-inline: 0;
-    }
+    padding-inline: 0;
   }
 }
 
