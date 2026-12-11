@@ -32,7 +32,7 @@ karthik.nz. Drafts must stay private until Karthik says yes.
 - **Body:** CommonMark plus GFM tables and fenced code, rendered on the server with `marked`
   (one package, no dependencies, 0.7 MB, never sent to the browser). Raw HTML is escaped, links
   are limited to http(s), mailto and this site, and links to other sites get `rel="noopener"`.
-  No MDX, scripts or iframes. **No images in this version:** a private repo's images would need a
+  No MDX, scripts or iframes. **No images in this version** (images came later, in ADR 0035): a private repo's images would need a
   proxy route, left for a later phase. Code blocks are plain monospace, with no highlighting.
 - **Draft and publish flow:** a draft is a pull request in the notes repo (or a file on `main`
   with `status: draft`). A note goes live only when Karthik merges it, or tells Claude to merge

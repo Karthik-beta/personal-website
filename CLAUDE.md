@@ -76,6 +76,7 @@ file fully before doing anything in this repo.
 | [0032](docs/decisions/0032-search-console-fixes.md)              | Case studies get a `searchTitle` for `<title>`; `/mcp` disallowed; `noindex` header on Markdown copies and OG images            |
 | [0033](docs/decisions/0033-notes-from-a-github-repo.md)          | `/notes` read from the private notes repo; drafts are PRs, live on Karthik's merge; signed webhook clears the `notes` tag       |
 | [0034](docs/decisions/0034-live-working-hours.md)                | "At my desk now" line under the clock: hours in `working-hours.ts`, periods from workclock on the server, no WebAssembly client |
+| [0035](docs/decisions/0035-note-figures-and-media.md)            | Notes phase 1: tolerant frontmatter, hero and figures from `images/<slug>/`, media route for published notes only, hero OG card |
 
 ## Conventions
 
@@ -157,8 +158,13 @@ file fully before doing anything in this repo.
   `src/app/api/notes/revalidate/route.ts`; draft preview is `src/app/api/notes/preview/`. Env:
   `NOTES_REPO`, `GITHUB_TOKEN` (shared with the open-source page), `NOTES_WEBHOOK_SECRET`,
   `NOTES_PREVIEW_SECRET` (values in Vercel only). For a local build with sample notes, set
-  `NOTES_LOCAL_DIR` to a folder of note files. A note goes live only when Karthik merges its pull
-  request or says to.
+  `NOTES_LOCAL_DIR` to a folder of note files (or one laid out like the repo, with `notes/` and
+  `images/<slug>/`). A note goes live only when Karthik merges its pull request or says to.
+- **Note media (ADR 0035):** `/notes/<slug>/media/<file>` in `src/app/notes/[slug]/media/`; who
+  may see what is `src/lib/notes/media-access.ts` (published notes from the cached list, or the
+  draft branch in draft mode); names, types and image sizes in `src/lib/notes/media.ts`; figures
+  and the hero in `src/components/notes/note-body.tsx`. Phase 2 (charts, demos, callouts, layout,
+  accent) is not built in yet.
 - **Tests:** `bun run test` (Bun's built-in runner, `src/**/*.test.ts`); part of `bun run check`.
 - **IndexNow (ADR 0022):** after a deploy with new or changed pages is live, run
   `bun run indexnow` to tell Bing. The key is `site.indexNowKey` and `public/<key>.txt`; change
