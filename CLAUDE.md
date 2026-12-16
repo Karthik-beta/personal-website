@@ -78,6 +78,7 @@ file fully before doing anything in this repo.
 | [0034](docs/decisions/0034-live-working-hours.md)                | "At my desk now" line under the clock: hours in `working-hours.ts`, periods from workclock on the server, no WebAssembly client |
 | [0035](docs/decisions/0035-note-figures-and-media.md)            | Notes phase 1: tolerant frontmatter, hero and figures from `images/<slug>/`, media route for published notes only, hero OG card |
 | [0036](docs/decisions/0036-note-shapes-phase-2.md)               | Notes phase 2: layout and accent fields; chart (JSON), callout, aside, output and demo fences; demos load only where used       |
+| [0037](docs/decisions/0037-hide-promotional-pull-requests.md)    | Proposed: awesome lists, listings and other promotional PRs or issues are hidden from contributions (`hidden*` lists)           |
 
 ## Conventions
 

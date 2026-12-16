@@ -1,4 +1,5 @@
 import { openSource } from "@/content/open-source";
+import { hiddenItem, hiddenRepo } from "./hidden";
 
 // Fetches the open-source page's live data (docs/design/13-open-source.md). Plain fetches with no
 // Next.js APIs, so `bun run oss:snapshot` can run it outside Next.js too.
@@ -278,10 +279,6 @@ async function searchAll<T>(token: string, query: string, search: string) {
   return nodes;
 }
 
-const hiddenRepo = (repo: { nameWithOwner: string; owner: { login: string } }) =>
-  openSource.hiddenOwners.includes(repo.owner.login) ||
-  openSource.hiddenRepos.includes(repo.nameWithOwner);
-
 /** Published advisories on one repository that credit Karthik; none if the list can't be read. */
 async function repoAdvisories(token: string, repo: string): Promise<Advisory[]> {
   const list = (await getJson(
@@ -382,7 +379,7 @@ async function fetchGitHub(token: string, now: Date, today: string) {
   const pullRequests = new Map<string, PullRequest>();
   const when = (pr: PullRequestNode) => pr.mergedAt ?? pr.createdAt;
   for (const pr of [...merged, ...open].toSorted((a, b) => when(b).localeCompare(when(a)))) {
-    if (pr.state === "CLOSED" || hiddenRepo(pr.repository)) continue;
+    if (pr.state === "CLOSED" || hiddenItem(pr)) continue;
     const row: PullRequest = {
       title: plainTitle(pr.title),
       url: pr.url,
@@ -397,7 +394,7 @@ async function fetchGitHub(token: string, now: Date, today: string) {
   // Reports closed as not planned or as duplicates are left out, like unmerged pull requests.
   // One fixed by Karthik's own listed pull request goes on that row instead of its own.
   for (const issue of issues.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt))) {
-    if (hiddenRepo(issue.repository)) continue;
+    if (hiddenItem(issue)) continue;
     if (issue.state === "CLOSED" && issue.stateReason !== "COMPLETED") continue;
     const filed = bengaluruDate(new Date(issue.createdAt));
     const fixes = issue.closedByPullRequestsReferences.nodes.filter((pr) => pr !== null);
@@ -440,7 +437,7 @@ async function fetchGitHub(token: string, now: Date, today: string) {
     .filter(
       (pr) =>
         pr.mergedAt &&
-        !hiddenRepo(pr.repository) &&
+        !hiddenItem(pr) &&
         (coAuthor(pr.mergeCommit?.authors) ||
           pr.commits.nodes.some((node) => coAuthor(node?.commit.authors))),
     )

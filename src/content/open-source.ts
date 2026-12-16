@@ -24,8 +24,25 @@ export const openSource = {
   since: "2026-10-01",
   /** Pull requests to these owners aren't contributions to other projects. */
   hiddenOwners: ["Karthik-beta", "Pivotr"],
-  /** Repositories Karthik chose not to list (owner/name). */
-  hiddenRepos: ["g8r-b8/frontierLab"],
+  /**
+   * Repositories Karthik chose not to list (owner/name). Listings and directories where a pull
+   * request only adds Karthik's own projects are promotion, not contributions (Karthik,
+   * 2026-12-16).
+   */
+  hiddenRepos: [
+    "g8r-b8/frontierLab",
+    "YashMahajan2264/slaclock",
+    "up-for-grabs/up-for-grabs.net",
+    "thedaviddias/llms-txt-hub",
+    "conda-forge/staged-recipes",
+  ],
+  /** Repositories whose name matches one of these are hidden too: "awesome" lists. */
+  hiddenRepoPatterns: [/awesome/i],
+  /** Single pull requests or reports that promote Karthik's own projects in a repo that stays listed. */
+  hiddenItems: [
+    "https://github.com/PyO3/pyo3/pull/6665",
+    "https://github.com/seppemans/businesstimedelta/issues/13",
+  ],
   /** How a repository is named in running text, where its slug would read oddly. */
   projectNames: { "deepset-ai/haystack": "Haystack", "SigNoz/signoz": "SigNoz" } as Record<
     string,
