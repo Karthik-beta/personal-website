@@ -1,6 +1,7 @@
 # 03: Colour
 
 - Status: Approved (2026-10-27)
+- Updated 2026-12-25 by [15](15-product-pages.md) (ADR 0038): the paper is white, links and buttons are ink, and products have their own colours.
 - Decision record: [ADR 0009](../decisions/0009-visual-direction-working-hours.md)
 
 ## The idea

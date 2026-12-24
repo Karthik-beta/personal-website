@@ -1,6 +1,7 @@
 # 05: Layout, grid and spacing
 
 - Status: Approved (2026-10-27)
+- Updated 2026-12-25 by [15](15-product-pages.md) (ADR 0038): the page column is 75rem and home sections no longer use the time margin.
 
 ## The grid: a time margin plus a reading column
 

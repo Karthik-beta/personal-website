@@ -39,6 +39,8 @@ One short file per approved decision. See [decisions/README.md](decisions/README
 - [0029: The X pixel runs on karthik.nz; the LinkedIn tag is dropped](decisions/0029-x-pixel.md)
 - [0030: Karthik's own visits opt out with `?notrack`](decisions/0030-owner-opt-out.md)
 - [0031: Issue reports beside their fixes, and a Credits section](decisions/0031-reports-and-credits.md)
+- [0038: Lead with products and the decisions behind them](decisions/0038-product-direction.md)
+- [0039: A page where the visitor makes the decision](decisions/0039-decisions-page.md)
 
 ## Research (local only, gitignored)
 
@@ -67,3 +69,4 @@ Read in order; each builds on the previous ones.
 12. [Polish checklist](design/12-polish-checklist.md): before launch
 13. [Open source page](design/13-open-source.md): libraries, upstream pull requests, the timesheet
 14. [Access for AI agents and search](design/14-agent-access.md): Markdown pages and `llms.txt` (ADR 0021), discovery signals (ADR 0022), an MCP server (ADR 0023) and "Ask your AI" links (ADR 0025) built; proposed: mobile speed
+15. [Product pages](design/15-product-pages.md): product colours, stages, the replay, buttons and links (ADR 0038, 0039)

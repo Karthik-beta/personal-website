@@ -79,6 +79,8 @@ file fully before doing anything in this repo.
 | [0035](docs/decisions/0035-note-figures-and-media.md)            | Notes phase 1: tolerant frontmatter, hero and figures from `images/<slug>/`, media route for published notes only, hero OG card |
 | [0036](docs/decisions/0036-note-shapes-phase-2.md)               | Notes phase 2: layout and accent fields; chart (JSON), callout, aside, output and demo fences; demos load only where used       |
 | [0037](docs/decisions/0037-hide-promotional-pull-requests.md)    | Proposed: awesome lists, listings and other promotional PRs or issues are hidden from contributions (`hidden*` lists)           |
+| [0038](docs/decisions/0038-product-direction.md)                 | Products and their decisions lead the site; a colour per product, ink on white, normal-width headings; no deployment counts     |
+| [0039](docs/decisions/0039-decisions-page.md)                    | `/decisions`: four real product decisions put to the visitor, then what Karthik did and why                                     |
 
 ## Conventions
 
@@ -111,7 +113,12 @@ file fully before doing anything in this repo.
 ## Where things live
 
 - **Site facts** (name, email, links, description): `src/lib/site.ts`. Change facts there only.
-- **Home sections:** `src/components/home/` (hero, chapters, work, about, contact).
+- **Home sections:** `src/components/home/` (hero, products, invitation, experience, notes and
+  code, contact); words in `src/content/home.ts`, screenshots in `src/content/pictures.ts`.
+- **Product colours (ADR 0038):** `data-product` in `globals.css` sets `field` and `tint`; stages in
+  `src/components/site/stage.tsx`. The rules are in `docs/design/15-product-pages.md`.
+- **Decisions page (ADR 0039):** `src/content/decisions.ts`, `src/components/decisions/quiz.tsx`.
+  The Blinkql replay is `src/components/site/race.tsx`, its measured times `src/content/race.ts`.
 - **Structured data:** `src/lib/structured-data.ts`. Bump `site.updated` or a case study's
   `updated` when its content changes (sitemap and JSON-LD dates).
 - **Security headers and CSP:** `next.config.ts`. A new third-party host must be added to the CSP.
@@ -147,7 +154,7 @@ file fully before doing anything in this repo.
 - **Case-study reach (ADR 0027):** reading time in `src/lib/reading-time.ts`; "Keep reading" in
   `src/components/case-study/case-study-page.tsx`; the Aria recording is `ariaFlow` in
   `src/content/case-studies.ts`, files in `public/work/`, rendered by
-  `src/components/site/clip.tsx`. GA events: `data-track` + `data-track-placement` on links,
+  `src/components/site/clip.tsx` (case study) and `src/components/home/film.tsx` (home). GA events: `data-track` + `data-track-placement` on links,
   `src/components/site/track-view.tsx` for reads, `data-track-video` for plays. Re-record the clip
   only from Aria's production demo, with no customer names or factory screens in frame.
 - **MCP Registry (ADR 0024):** `server.json` at the root; publish with `bun run mcp:registry` after

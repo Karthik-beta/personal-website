@@ -1,6 +1,7 @@
 # 02: Typography
 
 - Status: Approved (2026-10-27)
+- Updated 2026-12-25 by [15](15-product-pages.md) (ADR 0038): headings are now set at the normal width, weight 500, and the width axis is not loaded.
 - Decision record: [ADR 0009](../decisions/0009-visual-direction-working-hours.md)
 
 ## The typeface: Instrument Sans

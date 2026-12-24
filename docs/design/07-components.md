@@ -1,6 +1,7 @@
 # 07: Components
 
 - Status: Approved (2026-10-27)
+- Updated 2026-12-25 by [15](15-product-pages.md) (ADR 0038): buttons are ink and round, links are ink; the facts row, proof strip, project entry and recommendation are gone.
 - Primitives: [Base UI](https://base-ui.com) (`@base-ui/react`) for interactive pieces that need
   focus management (ADR 0004). Everything else is plain semantic HTML styled with Tailwind.
 
