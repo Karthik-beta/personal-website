@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MarginGrid } from "@/components/home/margin-grid";
+import { MarginGrid } from "@/components/site/margin-grid";
 import { Contributions, Credits, LibraryEntry } from "@/components/open-source/sections";
 import { Timesheet } from "@/components/open-source/timesheet";
 import { JsonLd } from "@/components/site/json-ld";
@@ -40,25 +40,21 @@ export default async function OpenSourcePage() {
   const credited = creditTotals(data);
 
   return (
-    <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+    <main id="content" className="pt-6 pb-8 sm:pt-10">
       <JsonLd data={openSourceStructuredData({ description, updated: lastActivity(data) })} />
-      <Container className="grid gap-12 md:gap-16">
-        <MarginGrid>
-          <header className="grid max-w-[65ch] gap-3">
-            <h1 className="text-3xl font-semibold stretch-heading">Open source</h1>
-            <p className="text-lg">
-              Two libraries I maintain, the fixes and issue reports I&rsquo;ve sent to other
-              people&rsquo;s projects, and the days I&rsquo;ve shipped.
-            </p>
-          </header>
-        </MarginGrid>
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-14 lg:gap-24">
+        <header className="grid max-w-[65ch] gap-3">
+          <h1 className="text-display headline">Open source</h1>
+          <p className="text-lg">
+            Two libraries I maintain, the fixes and issue reports I&rsquo;ve sent to other
+            people&rsquo;s projects, and the days I&rsquo;ve shipped.
+          </p>
+        </header>
 
         <section aria-labelledby="libraries" className="grid gap-6">
-          <MarginGrid>
-            <h2 id="libraries" className="text-2xl font-semibold stretch-heading">
-              Libraries
-            </h2>
-          </MarginGrid>
+          <h2 id="libraries" className="text-2xl headline">
+            Libraries
+          </h2>
           <div className="grid gap-10">
             {openSource.libraries.map((library) => (
               <LibraryEntry key={library.name} library={library} data={data} />
@@ -67,45 +63,39 @@ export default async function OpenSourcePage() {
         </section>
 
         <section aria-labelledby="contributions" className="grid gap-6">
-          <MarginGrid>
-            <div className="grid max-w-[65ch] gap-2">
-              <h2 id="contributions" className="text-2xl font-semibold stretch-heading">
-                Contributions to other projects
-              </h2>
-              <p className="text-muted">
-                Pull requests I&rsquo;ve opened (squares) and issues I&rsquo;ve filed (circles) on
-                other people&rsquo;s projects, newest first, with their status on GitHub.
-              </p>
-              <p>{contributionTotals(data)}</p>
-            </div>
-          </MarginGrid>
+          <div className="grid max-w-[65ch] gap-2">
+            <h2 id="contributions" className="text-2xl headline">
+              Contributions to other projects
+            </h2>
+            <p className="text-muted">
+              Pull requests I&rsquo;ve opened (squares) and issues I&rsquo;ve filed (circles) on
+              other people&rsquo;s projects, newest first, with their status on GitHub.
+            </p>
+            <p>{contributionTotals(data)}</p>
+          </div>
           <Contributions data={data} />
         </section>
 
         {credited && (
           <section aria-labelledby="credits" className="grid gap-6">
-            <MarginGrid>
-              <div className="grid max-w-[65ch] gap-2">
-                <h2 id="credits" className="text-2xl font-semibold stretch-heading">
-                  Credits
-                </h2>
-                <p className="text-muted">
-                  Where other projects name me: security advisories that credit me, and other
-                  people&rsquo;s pull requests that list me as a co-author.
-                </p>
-                <p>{credited}</p>
-              </div>
-            </MarginGrid>
+            <div className="grid max-w-[65ch] gap-2">
+              <h2 id="credits" className="text-2xl headline">
+                Credits
+              </h2>
+              <p className="text-muted">
+                Where other projects name me: security advisories that credit me, and other
+                people&rsquo;s pull requests that list me as a co-author.
+              </p>
+              <p>{credited}</p>
+            </div>
             <Credits {...credits} today={data.today} />
           </section>
         )}
 
         <section aria-labelledby="activity" className="grid gap-6">
-          <MarginGrid>
-            <h2 id="activity" className="text-2xl font-semibold stretch-heading">
-              Activity
-            </h2>
-          </MarginGrid>
+          <h2 id="activity" className="text-2xl headline">
+            Activity
+          </h2>
           <MarginGrid>
             <div className="grid gap-4">
               {/* -ml-1 takes back the grid's 4 px edge spacing, so the labels line up. */}

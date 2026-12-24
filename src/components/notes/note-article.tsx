@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { MarginGrid } from "@/components/home/margin-grid";
+import { MarginGrid } from "@/components/site/margin-grid";
 import { JsonLd } from "@/components/site/json-ld";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
@@ -33,7 +33,7 @@ export function NoteArticle({
   return (
     <main
       id="content"
-      className="pt-8 pb-16 lg:pt-12 lg:pb-24"
+      className="pt-6 pb-8 sm:pt-10"
       // The note's accent (ADR 0035) colours only its rules, caption marks and callout bars.
       data-accent={note.accent}
     >
@@ -55,7 +55,7 @@ export function NoteArticle({
           <header
             className={cn("grid gap-4", note.layout === "essay" ? "max-w-[36rem]" : "max-w-[65ch]")}
           >
-            <h1 className="text-3xl font-semibold stretch-heading">{note.title}</h1>
+            <h1 className="text-3xl headline">{note.title}</h1>
             <p className="text-lg">{note.summary}</p>
             <NoteTags tags={note.tags} />
             {study && (
@@ -82,7 +82,7 @@ export function NoteArticle({
         {!draft && (
           <MarginGrid className="border-t border-rule pt-8">
             <section aria-labelledby="keep-reading" className="grid max-w-[65ch] gap-6">
-              <h2 id="keep-reading" className="text-xl font-semibold stretch-title">
+              <h2 id="keep-reading" className="text-xl headline-sm">
                 Keep reading
               </h2>
               {onward.length > 0 && (

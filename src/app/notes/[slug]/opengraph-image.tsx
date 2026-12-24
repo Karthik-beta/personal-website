@@ -3,7 +3,7 @@ import { mediaExtension } from "@/lib/notes/media";
 import { ogSize, renderOgHeroImage, renderOgImage } from "@/lib/og";
 import { site } from "@/lib/site";
 
-// Look v2. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
+// Look v3. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
 // cache by URL: bump this when og.tsx changes the picture.
 export const alt = `A note by ${site.name}: its title and summary.`;
 export const size = ogSize;

@@ -12,10 +12,10 @@ type TextLinkProps = Omit<React.ComponentProps<"a">, "href"> & {
 
 export function textLinkClasses(kind: "inline" | "action" = "inline", className?: string) {
   return cn(
-    "text-accent underline decoration-1 underline-offset-[0.2em] transition-[color,text-decoration-color] duration-120 ease-out",
-    "hover:text-accent-hover hover:decoration-2 data-[state=hover]:text-accent-hover data-[state=hover]:decoration-2",
+    "underline decoration-1 underline-offset-[0.2em] transition-[text-decoration-color] duration-120 ease-out",
+    "hover:decoration-2 data-[state=hover]:decoration-2",
     "data-[state=focus]:outline-2 data-[state=focus]:outline-offset-3 data-[state=focus]:outline-accent",
-    kind === "action" && "inline-flex items-center gap-1 font-semibold",
+    kind === "action" && "inline-flex items-center gap-1 font-medium",
     className,
   );
 }

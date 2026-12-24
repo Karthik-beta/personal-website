@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { About } from "@/components/home/about";
-import { Chapters } from "@/components/home/chapters";
 import { Contact } from "@/components/home/contact";
+import { Experience } from "@/components/home/experience";
 import { Hero } from "@/components/home/hero";
-import { OpenSource } from "@/components/home/open-source";
-import { Work } from "@/components/home/work";
+import { Invitation } from "@/components/home/invitation";
+import { NotesAndCode } from "@/components/home/notes-and-code";
+import { Products } from "@/components/home/products";
 import { JsonLd } from "@/components/site/json-ld";
 import { site } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
@@ -20,10 +20,10 @@ export default function Home() {
     <main id="content">
       <JsonLd data={homeStructuredData()} />
       <Hero />
-      <Chapters />
-      <Work />
-      <OpenSource />
-      <About />
+      <Products />
+      <Invitation />
+      <Experience />
+      <NotesAndCode />
       <Contact />
     </main>
   );

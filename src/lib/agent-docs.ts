@@ -1,7 +1,9 @@
 import { caseStudies, type CaseSection, type CaseStudy } from "@/content/case-studies";
-import { home, type Chapter, type ChapterBlock } from "@/content/home";
+import { decisionsPage } from "@/content/decisions";
+import { home, type Choice, type Job } from "@/content/home";
 import { openSource } from "@/content/open-source";
 import { notesPage } from "@/content/notes";
+import { race } from "@/content/race";
 import { resume, resumeDescription, type ResumeRow, type ResumeSection } from "@/content/resume";
 import { formatNoteDate, getNotes, type Note } from "@/lib/notes";
 import { feedPath } from "@/lib/notes/feed";
@@ -46,66 +48,88 @@ const links = (items: { label: string; href: string }[]) =>
 const md = (...blocks: (string | false | null | undefined)[]) =>
   `${blocks.filter(Boolean).join("\n\n")}\n`;
 
-const range = (chapter: Chapter) => `${chapter.from[1]} – ${chapter.to ? chapter.to[1] : "now"}`;
+const jobRange = (job: Job) => `${job.from[1]} – ${job.to[1]}`;
 
-function chapterBlock(block: ChapterBlock) {
-  if (typeof block === "string") return block;
-  if ("quote" in block) return `> ${block.quote}`;
-  const { paragraphs, name, role, href } = block.recommendation;
-  return [
-    ...paragraphs.map((paragraph, i) => `> “${paragraph}${i === paragraphs.length - 1 ? "”" : ""}`),
-    `> ${name}, ${role}. ${link("Read it on LinkedIn", href)}`,
-  ].join("\n>\n");
+function choiceMarkdown({ title, text, quotation }: Choice) {
+  return md(
+    `#### ${title}`,
+    text,
+    quotation &&
+      `> “${quotation.text}”\n>\n> ${quotation.name}, ${quotation.role}. ${link("Read it on LinkedIn", quotation.href)}`,
+  ).trimEnd();
+}
+
+function raceMarkdown() {
+  return md(
+    `#### ${race.title}`,
+    race.lead,
+    [race.all, race.view].map((side) => `- **${side.label}:** ${side.result}`).join("\n"),
+    race.note,
+  ).trimEnd();
 }
 
 async function homeMarkdown() {
-  const { hero, chapters, work, about, contact } = home;
-  const data = await getOpenSource();
+  const { hero, products, invitation, experience, contact } = home;
+  const [data, notes] = await Promise.all([getOpenSource(), getNotes()]);
   return md(
     `# ${site.name}`,
-    `${hero.tagline.before}${hero.tagline.nowrap}${hero.tagline.after}`,
-    hero.facts.map((fact) => `- **${fact.label}:** ${fact.value}`).join("\n"),
+    `**${hero.headline}**`,
+    hero.intro,
     links([
-      { label: hero.actions.resume, href: site.resume },
       { label: hero.actions.email, href: `mailto:${site.email}` },
+      { label: hero.actions.resume, href: site.resume },
       { label: hero.actions.github, href: site.links.github },
       { label: hero.actions.linkedin, href: site.links.linkedin },
     ]),
-    `## ${hero.highlightsTitle}`,
-    hero.highlights.map((item) => `- **${item.strong}**${item.rest}`).join("\n"),
-    `## ${chapters.title}`,
-    ...chapters.items.map((chapter) =>
+    `## ${products.title}`,
+    ...products.items.map((product) =>
       md(
-        `### ${chapter.title}`,
-        [chapter.role, range(chapter)].filter(Boolean).join(" · "),
-        ...chapter.blocks.map(chapterBlock),
+        `### ${product.name}`,
+        product.summary,
+        product.slug === "blinkql" && raceMarkdown(),
+        ...product.choices.map(choiceMarkdown),
+        links(product.links),
       ).trimEnd(),
     ),
-    `## ${work.title}`,
-    work.intro,
-    ...work.projects.map((project) =>
-      md(
-        `### ${project.href ? link(project.title, project.href) : project.title}`,
-        project.years,
-        project.summary,
-        project.stack.join(", "),
-        links(project.links),
-      ).trimEnd(),
-    ),
-    `## ${home.openSource.title}`,
+    `## ${invitation.title}`,
+    link(invitation.link, "/decisions"),
+    `## ${experience.title}`,
+    ...experience.jobs.map((job) => md(`### ${job.title}`, jobRange(job), job.text).trimEnd()),
+    `## ${home.notes.title}`,
+    ...notes
+      .slice(0, 3)
+      .map((note) => md(`### ${link(note.title, `/notes/${note.slug}`)}`, note.summary).trimEnd()),
+    `### ${home.openSource.title}`,
     homeTeaser(data),
     link(home.openSource.link, "/open-source"),
-    `## ${about.title}`,
-    about.story,
-    about.details.map((item) => `- **${item.label}:** ${item.value}`).join("\n"),
     `## ${contact.title}`,
     contact.lead,
     link(site.email, `mailto:${site.email}`),
+  );
+}
+
+/** Each question with both options, then what Karthik did and why. */
+async function decisionsMarkdown() {
+  const { title, lead, items, end } = decisionsPage;
+  return md(
+    `# ${title}`,
+    lead,
+    ...items.map((item) =>
+      md(
+        `## ${item.question}`,
+        item.about,
+        item.options.map((option) => `- ${option}`).join("\n"),
+        `### I ${item.did}.`,
+        item.why,
+        links(item.links),
+      ).trimEnd(),
+    ),
+    `## ${end.title}`,
+    end.lead,
     links([
-      { label: contact.actions.resume, href: site.resume },
-      { label: contact.actions.linkedin, href: site.links.linkedin },
-      { label: contact.actions.github, href: site.links.github },
-      { label: contact.actions.x, href: site.links.x },
+      { label: end.products, href: "/#work" },
+      { label: end.email, href: `mailto:${site.email}` },
+      { label: end.resume, href: site.resume },
     ]),
   );
 }
@@ -283,6 +307,7 @@ async function caseStudyMarkdown(study: CaseStudy) {
       `- **Stack:** ${study.stack.join(", ")}`,
       `- **Links:** ${links(study.links)}`,
     ].join("\n"),
+    study.cover && `_${study.cover.caption}_`,
     caseSection("The problem", study.problem),
     caseSection("What I did", study.work),
     caseSection("Outcome", study.outcome),
@@ -357,6 +382,12 @@ export function noteDoc(note: Note): AgentDoc {
 
 export const agentDocs: AgentDoc[] = [
   { path: "/", title: "Home", summary: site.description, markdown: homeMarkdown },
+  {
+    path: "/decisions",
+    title: "Product decisions",
+    summary: decisionsPage.description,
+    markdown: decisionsMarkdown,
+  },
   { path: "/resume", title: "Resume", summary: resumeDescription, markdown: resumeMarkdown },
   {
     path: "/open-source",
@@ -425,7 +456,7 @@ export function profileMarkdown() {
   return md(
     `# ${site.name}`,
     site.description,
-    home.hero.facts.map((fact) => `- **${fact.label}:** ${fact.value}`).join("\n"),
+    home.facts.map((fact) => `- **${fact.label}:** ${fact.value}`).join("\n"),
     "## Links",
     [
       `- ${link("Website", "/")}`,

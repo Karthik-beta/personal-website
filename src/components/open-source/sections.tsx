@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { MarginGrid } from "@/components/home/margin-grid";
+import { MarginGrid } from "@/components/site/margin-grid";
 import { MetaList } from "@/components/site/meta-list";
 import { TextLink } from "@/components/ui/text-link";
 import { type Library, openSource } from "@/content/open-source";
@@ -66,7 +66,7 @@ export function LibraryEntry({ library, data }: { library: Library; data: OpenSo
                 className="size-8 rounded-band border border-rule"
               />
             )}
-            <h3 className="text-xl font-semibold stretch-title">{library.name}</h3>
+            <h3 className="text-xl headline-sm">{library.name}</h3>
           </div>
           <p>{library.summary}</p>
         </div>
@@ -165,7 +165,7 @@ function More({
         )}
       >
         <span aria-hidden className="hidden md:block" />
-        <span className="pointer-events-auto inline-flex w-fit cursor-pointer items-center gap-0.5 text-sm font-semibold text-accent transition-colors duration-120 ease-out hover:text-accent-hover">
+        <span className="pointer-events-auto inline-flex w-fit cursor-pointer items-center gap-0.5 text-sm font-medium text-ink transition-colors duration-120 ease-out hover:underline">
           <ChevronRight
             aria-hidden
             size={16}

@@ -44,10 +44,11 @@ export const openSource = {
     "https://github.com/seppemans/businesstimedelta/issues/13",
   ],
   /** How a repository is named in running text, where its slug would read oddly. */
-  projectNames: { "deepset-ai/haystack": "Haystack", "SigNoz/signoz": "SigNoz" } as Record<
-    string,
-    string
-  >,
+  projectNames: {
+    "Arize-ai/phoenix": "Arize Phoenix",
+    "deepset-ai/haystack": "Haystack",
+    "SigNoz/signoz": "SigNoz",
+  } as Record<string, string>,
   libraries: [
     {
       name: "workclock",

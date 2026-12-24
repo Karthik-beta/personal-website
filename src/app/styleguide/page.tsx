@@ -2,13 +2,11 @@ import { FileText, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons/brand";
 import { CopyEmail } from "@/components/site/copy-email";
-import { FactsRow } from "@/components/site/facts-row";
 import { Figure } from "@/components/site/figure";
+import { Ledger, LedgerRow } from "@/components/site/ledger";
 import { LocalTime } from "@/components/site/local-time";
 import { MetaList } from "@/components/site/meta-list";
 import { Monogram } from "@/components/site/monogram";
-import { ProjectEntry } from "@/components/site/project-entry";
-import { ProofStrip } from "@/components/site/proof-strip";
 import { Quote } from "@/components/site/quote";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { TimeRow } from "@/components/site/time-row";
@@ -43,11 +41,13 @@ const toc = [
   { id: "components", label: "Components" },
 ];
 
-const facts = [
-  { label: "Role", value: "Software engineer, full-stack, backend-leaning" },
-  { label: "Experience", value: "3+ years" },
-  { label: "Availability", value: "Available now" },
-  { label: "Where", value: "Bengaluru, or remote in India" },
+const productFields = [
+  "aria",
+  "blinkql",
+  "blinkql-deep",
+  "workclock",
+  "job-matcher",
+  "fiscalclock",
 ];
 
 const states = ["default", "hover", "active", "focus"] as const;
@@ -76,7 +76,7 @@ function Section({
       className="grid gap-8 border-t border-rule pt-12"
     >
       <div className="grid max-w-[65ch] gap-2">
-        <h2 id={`${id}-title`} className="text-2xl font-semibold stretch-heading">
+        <h2 id={`${id}-title`} className="text-2xl headline">
           {title}
         </h2>
         {intro && <p className="text-muted">{intro}</p>}
@@ -98,7 +98,7 @@ function Specimen({
   return (
     <div className="grid gap-4">
       <div className="grid gap-1">
-        <h3 className="text-xl font-semibold stretch-title">{title}</h3>
+        <h3 className="text-xl headline-sm">{title}</h3>
         {note && <p className="max-w-[65ch] text-sm text-muted">{note}</p>}
       </div>
       {children}
@@ -183,7 +183,7 @@ export default function StyleguidePage() {
     <main id="content" className="py-16 lg:py-24">
       <Container className="grid gap-16">
         <header className="grid max-w-[65ch] gap-4">
-          <h1 className="text-3xl font-semibold stretch-heading">Styleguide</h1>
+          <h1 className="text-3xl headline">Styleguide</h1>
           <p className="text-lg">
             The design tokens and components of karthik.nz, rendered from the same code as the site.
             The reasoning behind each choice is in the{" "}
@@ -206,7 +206,7 @@ export default function StyleguidePage() {
         <Section
           id="colour"
           title="Colour"
-          intro="Ink on cool paper with one ultramarine accent. Swatches are drawn from the live CSS variables in both themes."
+          intro="Ink on white paper, with a colour for each product and ultramarine for focus and status marks. Swatches are drawn from the live CSS variables in both themes."
         >
           <div className="overflow-x-auto">
             <table className="w-full min-w-[36rem] border-collapse text-sm">
@@ -267,7 +267,7 @@ export default function StyleguidePage() {
         <Section
           id="type"
           title="Typography"
-          intro="Instrument Sans, one variable file. Width narrows for headings; size, weight and width carry the hierarchy."
+          intro="Instrument Sans at its normal width. Large headings are medium weight and tightly set; size and weight carry the hierarchy."
         >
           <div className="grid">
             {typeScale.map((step) => (
@@ -279,7 +279,7 @@ export default function StyleguidePage() {
                   <dt className="font-medium text-ink">text-{step.token}</dt>
                   <dd>{step.size}</dd>
                   <dd>
-                    Line height {step.leading}, weight {step.weight}, width {step.stretch}
+                    Line height {step.leading}, weight {step.weight}
                   </dd>
                 </dl>
                 <p
@@ -322,8 +322,8 @@ export default function StyleguidePage() {
           </ul>
           <p className="max-w-[65ch] text-sm text-muted">
             Radii: <span className="text-ink">band</span> 6 px (local-time band),{" "}
-            <span className="text-ink">control</span> 8 px (buttons, figures). Lines: 1 px{" "}
-            <span className="text-ink">rule</span> between content, 1 px{" "}
+            <span className="text-ink">control</span> 8 px (figures, cards); buttons are fully
+            round. Lines: 1 px <span className="text-ink">rule</span> between content, 1 px{" "}
             <span className="text-ink">rule-strong</span> around controls.
           </p>
         </Section>
@@ -456,7 +456,7 @@ export default function StyleguidePage() {
               <span className="text-sm text-muted">
                 The monogram, outlined from Instrument Sans. Generated by <code>bun run brand</code>
                 . The accent version is the favicon; the nav and link previews use the text-colour
-                version, so the Resume button is the only accent in the nav.
+                version.
               </span>
             </div>
           </Specimen>
@@ -468,15 +468,6 @@ export default function StyleguidePage() {
             <div>
               <ThemeToggle />
             </div>
-          </Specimen>
-
-          <Specimen
-            title="Facts row"
-            note="The skim layer: four labelled facts. 1, 2 or 4 columns depending on width."
-          >
-            <ThemePair>
-              <FactsRow items={facts} />
-            </ThemePair>
           </Specimen>
 
           <Specimen
@@ -496,7 +487,7 @@ export default function StyleguidePage() {
           >
             <div className="grid gap-10">
               <TimeRow when="2017 – 2023">
-                <h4 className="mb-2 text-xl font-semibold stretch-title">Customers first</h4>
+                <h4 className="mb-2 text-xl headline-sm">Customers first</h4>
                 <p>
                   Talking to customers got me interested in the problems behind what they were
                   asking for. I wanted to understand how a solution worked and learn to build it
@@ -504,64 +495,41 @@ export default function StyleguidePage() {
                 </p>
               </TimeRow>
               <TimeRow when="June 2023 – May 2025">
-                <h4 className="mb-2 text-xl font-semibold stretch-title">
-                  Learning to ship at Getin Solutions
-                </h4>
-                <p>
-                  Two enterprise products, more than 20 customer deployments, and scheduling
-                  problems that cross midnight.
-                </p>
+                <h4 className="mb-2 text-xl headline-sm">Learning to ship at Getin Solutions</h4>
+                <p>Two enterprise products, and scheduling problems that cross midnight.</p>
               </TimeRow>
             </div>
           </Specimen>
 
           <Specimen
-            title="Proof strip"
-            note="Three verifiable statements under the hero. Sentences, not number tiles."
+            title="Product stage"
+            note="Each product has a saturated field for its pictures and a pale tint for its words, set by data-product. Screenshots run off the edge; diagrams sit whole on a card."
           >
-            <ProofStrip
-              items={[
-                <>
-                  <strong className="font-semibold">30+ customer deployments</strong> across two
-                  companies
-                </>,
-                <>
-                  <strong className="font-semibold">Co-founded Pivotr</strong> and built core
-                  modules of its ERP, Aria
-                </>,
-                <>
-                  <strong className="font-semibold">An open-source library</strong> published for
-                  Rust, Python and JavaScript
-                </>,
-              ]}
-            />
+            <div className="grid gap-6">
+              {productFields.map((name) => (
+                <div key={name} data-product={name} className="grid gap-3 bg-tint p-5">
+                  <p className="text-lg headline-sm">{name}</p>
+                  <p className="on-field bg-field p-5 text-on-field">White text on the field</p>
+                </div>
+              ))}
+            </div>
           </Specimen>
 
           <Specimen
-            title="Project entry"
-            note="A row in the Work list, separated by rules. Not a card."
+            title="Ledger"
+            note="Dated rows between hairlines: experience and notes on the home page, and /notes."
           >
-            <div>
-              <ProjectEntry
-                title="Aria (Pivotr)"
-                href="#components"
-                when="2025 – 2026"
-                summary="Built the asset and inventory modules of a modular B2B ERP. The Asset Management module went through 12 customer deployments."
-                stack={["TypeScript", "NestJS", "tRPC", "Prisma", "PostgreSQL", "Next.js"]}
-                links={[
-                  { href: "#components", label: "Read the case study" },
-                  { href: "https://github.com/Karthik-beta/Aria", label: "Code on GitHub" },
-                ]}
-              />
-              <ProjectEntry
-                title="workclock"
-                href="#components"
-                when="2026"
-                summary="Business-time arithmetic (working hours, SLAs, shifts, holidays, time zones) with a Rust core and Python and JavaScript bindings."
-                stack={["Rust", "Python (PyO3)", "WebAssembly", "TypeScript"]}
-                links={[{ href: "https://workclock.karthik.nz", label: "Read the docs" }]}
-              />
-            </div>
+            <Ledger>
+              <LedgerRow
+                label="2017 – 2023"
+                title={<h4 className="text-lg headline-sm">Marketing and sales</h4>}
+              >
+                <p>
+                  Talking to customers got me interested in the problems behind what they were
+                  asking for.
+                </p>
+              </LedgerRow>
+            </Ledger>
           </Specimen>
 
           <Specimen title="Case-study meta" note="At the top of each case study.">

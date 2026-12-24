@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MarginGrid } from "@/components/home/margin-grid";
+import { MarginGrid } from "@/components/site/margin-grid";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { site } from "@/lib/site";
@@ -14,18 +14,18 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <main id="content" className="py-16 lg:py-24">
+    <main id="content" className="pt-6 pb-8 sm:pt-10">
       <Container>
+        <h1 className="mb-8 text-display headline">Privacy</h1>
         <MarginGrid margin="Updated 5 Nov 2026">
           <div className="grid max-w-[65ch] gap-4">
-            <h1 className="text-3xl font-semibold stretch-heading">Privacy</h1>
             <p className="text-lg">
               I use three analytics tools to learn which pages and projects people find useful, and
               which posts and ads bring them here, so I can keep improving the site. I never sell
               this data.
             </p>
 
-            <h2 className="mt-6 text-xl font-semibold stretch-heading">Google Analytics</h2>
+            <h2 className="mt-6 text-xl headline">Google Analytics</h2>
             <p>
               Google Analytics uses a small cookie to count returning visits. It shows me things
               like which pages get read, which links get clicked and roughly where visitors are
@@ -42,7 +42,7 @@ export default function Privacy() {
               .
             </p>
 
-            <h2 className="mt-6 text-xl font-semibold stretch-heading">X (Twitter) pixel</h2>
+            <h2 className="mt-6 text-xl headline">X (Twitter) pixel</h2>
             <p>
               X&rsquo;s pixel uses cookies to tell me whether people who came from my posts or ads
               on X went on to read the site, open the resume or get in touch. X may also use it to
@@ -52,10 +52,10 @@ export default function Privacy() {
               <TextLink href="https://x.com/en/privacy">privacy policy</TextLink>.
             </p>
 
-            <h2 className="mt-6 text-xl font-semibold stretch-heading">Cloudflare Web Analytics</h2>
+            <h2 className="mt-6 text-xl headline">Cloudflare Web Analytics</h2>
             <p>Cloudflare only counts visits and checks how fast pages load. It uses no cookies.</p>
 
-            <h2 className="mt-6 text-xl font-semibold stretch-heading">Email</h2>
+            <h2 className="mt-6 text-xl headline">Email</h2>
             <p>
               If you email me at <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>,
               I&rsquo;ll only use your message to reply. Any questions about this page are welcome

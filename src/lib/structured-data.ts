@@ -1,5 +1,6 @@
 import photo from "../../assets/photo/karthik-parameshwara-square.jpg";
 import type { CaseStudy } from "@/content/case-studies";
+import { decisionsPage } from "@/content/decisions";
 import { openSource } from "@/content/open-source";
 import type { Note } from "@/lib/notes/parse";
 import { site } from "@/lib/site";
@@ -106,6 +107,35 @@ export function caseStudyStructuredData(study: CaseStudy) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: site.name, item: site.url },
           { "@type": "ListItem", position: 2, name: study.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** Decisions: a page by Karthik about four decisions in Karthik's own products. */
+export function decisionsStructuredData() {
+  const url = `${site.url}/decisions`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: decisionsPage.title,
+        description: decisionsPage.description,
+        datePublished: dateTime(decisionsPage.published),
+        dateModified: dateTime(decisionsPage.updated),
+        inLanguage: "en-GB",
+        author: personRef,
+        isPartOf: { "@id": websiteId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: site.url },
+          { "@type": "ListItem", position: 2, name: "Product decisions", item: url },
         ],
       },
     ],

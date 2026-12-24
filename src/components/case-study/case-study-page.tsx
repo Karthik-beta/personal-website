@@ -1,16 +1,15 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MarginGrid } from "@/components/home/margin-grid";
 import { Clip } from "@/components/site/clip";
 import { Figure, FigurePlaceholder } from "@/components/site/figure";
 import { JsonLd } from "@/components/site/json-ld";
 import { MetaList } from "@/components/site/meta-list";
+import { StageDiagrams, StageShot } from "@/components/site/stage";
 import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { caseStudies, getCaseStudy, type CaseSection, type Slug } from "@/content/case-studies";
-import { cn } from "@/lib/cn";
 import { ogSize, renderOgImage } from "@/lib/og";
 import { readingLabel, readingMinutes } from "@/lib/reading-time";
 import { site } from "@/lib/site";
@@ -57,13 +56,17 @@ export function caseStudyOgImage(slug: Slug) {
   return renderOgImage({ title: study.title, summary: study.summary, footer: "Case study" });
 }
 
+/** The heading on the left, the words and pictures on the right. */
+const sectionGrid =
+  "grid gap-x-14 gap-y-4 border-t border-rule pt-8 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]";
+
 function Section({ id, title, section }: { id: string; title: string; section: CaseSection }) {
   return (
-    <MarginGrid className="border-t border-rule pt-8">
-      <section aria-labelledby={id} className="grid max-w-[65ch] gap-4">
-        <h2 id={id} className="text-xl font-semibold stretch-title">
-          {title}
-        </h2>
+    <section aria-labelledby={id} className={sectionGrid}>
+      <h2 id={id} className="text-2xl headline">
+        {title}
+      </h2>
+      <div className="grid max-w-[70ch] gap-4">
         {section.paragraphs?.map((text) => (
           <p key={text}>{text}</p>
         ))}
@@ -94,16 +97,13 @@ function Section({ id, title, section }: { id: string; title: string; section: C
             )}
           </div>
         )}
-      </section>
-    </MarginGrid>
+      </div>
+    </section>
   );
 }
 
 export function CaseStudyPage({ slug }: { slug: Slug }) {
   const study = getCaseStudy(slug);
-  // "now" for ongoing work has no end date, so it gets no <time>.
-  const [start, end] = study.when.label.split(" – ");
-
   const index = caseStudies.indexOf(study);
   const onward = caseStudies
     .slice(1)
@@ -111,46 +111,23 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
   const minutes = readingMinutes(study);
 
   return (
-    <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+    <main id="content" data-product={study.slug} className="pb-8">
       <JsonLd data={caseStudyStructuredData(study)} />
-      <Container className="grid gap-10 md:gap-12">
-        <MarginGrid>
+      <header className="grid grid-cols-[minmax(0,1fr)] gap-8 bg-tint pt-6 pb-10 lg:gap-12 lg:pt-10 lg:pb-16">
+        <Container className="grid items-start gap-x-14 gap-y-7 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <TextLink
             href="/#work"
             kind="action"
+            className="justify-self-start text-sm md:col-span-full"
             icon={<ArrowLeft aria-hidden size={18} strokeWidth={1.75} />}
           >
-            All work
+            All products
           </TextLink>
-        </MarginGrid>
-
-        <MarginGrid
-          margin={
-            <>
-              <p>
-                <time dateTime={study.when.from}>{start}</time>
-                {end && (
-                  <>
-                    {" – "}
-                    {study.when.to ? (
-                      <time dateTime={study.when.to} className="whitespace-nowrap">
-                        {end}
-                      </time>
-                    ) : (
-                      <span className="whitespace-nowrap">{end}</span>
-                    )}
-                  </>
-                )}
-              </p>
-              <p>{readingLabel(minutes)}</p>
-            </>
-          }
-        >
-          <header className="grid max-w-[65ch] gap-6">
-            <div className="grid gap-3">
-              <h1 className="text-3xl font-semibold stretch-heading">{study.title}</h1>
-              <p className="text-lg">{study.summary}</p>
-            </div>
+          <div className="grid gap-4">
+            <h1 className="text-product headline">{study.title}</h1>
+            <p className="max-w-[48ch] text-lg">{study.summary}</p>
+          </div>
+          <div className="grid gap-3">
             <MetaList
               items={[
                 { label: "Role", value: study.role },
@@ -170,46 +147,61 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
                 },
               ]}
             />
-          </header>
-        </MarginGrid>
+            <p className="text-xs text-muted">{readingLabel(minutes)}</p>
+          </div>
+        </Container>
+        {study.cover && (
+          <figure className="grid gap-3">
+            {study.cover.diagram ? (
+              <StageDiagrams pictures={[study.cover.picture]} />
+            ) : (
+              <StageShot picture={study.cover.picture} />
+            )}
+            <figcaption className="px-edge text-xs text-muted">{study.cover.caption}</figcaption>
+          </figure>
+        )}
+      </header>
 
+      <Container className="grid gap-12 pt-12 lg:gap-16 lg:pt-20">
         <Section id="problem" title="The problem" section={study.problem} />
         <Section id="what-i-did" title="What I did" section={study.work} />
         <Section id="outcome" title="Outcome" section={study.outcome} />
 
-        <MarginGrid className="border-t border-rule pt-8">
-          <section aria-labelledby="keep-reading" className="grid max-w-[65ch] gap-6">
-            <h2 id="keep-reading" className="text-xl font-semibold stretch-title">
-              Keep reading
-              <TrackView
-                event="case_study_read"
-                params={{ case_study: study.slug, reading_minutes: minutes }}
-              />
-            </h2>
-            <ul>
-              {onward.map((other, i) => (
-                <li
-                  key={other.slug}
-                  className={cn("grid gap-1 py-4", i > 0 && "border-t border-rule")}
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <Link
-                      href={`/work/${other.slug}`}
-                      data-track="case_study_open"
-                      data-track-placement="case_study_onward"
-                      className="font-semibold text-ink decoration-2 underline-offset-[0.2em] hover:underline"
-                    >
-                      {other.title}
-                    </Link>
-                    <span className="text-xs text-muted tabular-nums">
-                      {readingLabel(readingMinutes(other))}
+        <section aria-labelledby="keep-reading" className={sectionGrid}>
+          <h2 id="keep-reading" className="text-2xl headline">
+            Keep reading
+            <TrackView
+              event="case_study_read"
+              params={{ case_study: study.slug, reading_minutes: minutes }}
+            />
+          </h2>
+          <div className="grid gap-6">
+            <ul className="grid gap-px sm:grid-cols-2">
+              {onward.map((other) => (
+                <li key={other.slug} data-product={other.slug} className="grid bg-tint">
+                  <Link
+                    href={`/work/${other.slug}`}
+                    data-track="case_study_open"
+                    data-track-placement="case_study_onward"
+                    className="group grid content-start gap-2 border-l-8 border-field p-5 -outline-offset-4"
+                  >
+                    <span className="flex flex-wrap items-baseline justify-between gap-x-6">
+                      <span className="text-lg headline-sm decoration-1 underline-offset-[0.2em] group-hover:underline">
+                        {other.title}
+                      </span>
+                      <span className="text-xs text-muted tabular-nums">
+                        {readingLabel(readingMinutes(other))}
+                      </span>
                     </span>
-                  </div>
-                  <p className="text-muted">{other.summary}</p>
+                    <span className="text-sm">{other.summary}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
             <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+              <TextLink href="/decisions" kind="action">
+                Answer four product decisions
+              </TextLink>
               <TextLink href="/resume" kind="action">
                 Read the resume
               </TextLink>
@@ -217,8 +209,8 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
                 Get in touch
               </TextLink>
             </div>
-          </section>
-        </MarginGrid>
+          </div>
+        </section>
       </Container>
     </main>
   );

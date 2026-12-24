@@ -108,8 +108,8 @@ export function LocalTime({ className, periods }: { className?: string; periods?
               target="_blank"
               rel="noopener noreferrer"
               data-track="workclock_open"
-              data-track-placement="hero_clock"
-              className="text-muted underline decoration-1 underline-offset-[0.2em] hover:text-accent hover:decoration-2"
+              data-track-placement="contact_clock"
+              className="text-muted underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
             >
               {workclockLink.label}
               <span className="sr-only"> (opens in a new tab)</span>

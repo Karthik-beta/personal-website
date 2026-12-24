@@ -1,17 +1,19 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/content/case-studies";
+import { decisionsPage } from "@/content/decisions";
 import { resume } from "@/content/resume";
 import { getNotes, noteUpdated, notesUpdated } from "@/lib/notes";
 import { getOpenSource, lastActivity } from "@/lib/open-source";
 import { site } from "@/lib/site";
 
 // Google ignores changefreq and priority, but uses lastModified when it is accurate, so these are
-// real content dates (site.updated, the resume's and each study's `updated`, the open-source
+// real content dates (site.updated, the decisions page's, the resume's and each study's `updated`, the open-source
 // page's latest activity, each note's updatedAt or publishedAt), never the build date.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [openSource, notes] = await Promise.all([getOpenSource(), getNotes()]);
   return [
     { url: site.url, lastModified: site.updated },
+    { url: `${site.url}/decisions`, lastModified: decisionsPage.updated },
     { url: `${site.url}/resume`, lastModified: resume.updated },
     { url: `${site.url}/open-source`, lastModified: lastActivity(openSource) },
     ...caseStudies.map((study) => ({

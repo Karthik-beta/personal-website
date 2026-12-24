@@ -54,7 +54,7 @@ export function SiteHeader() {
         hidden && "-translate-y-full",
       )}
     >
-      <div className="mx-auto flex h-14 w-full max-w-[64rem] items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 w-full max-w-page items-center gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           aria-label={`${site.name}, home`}

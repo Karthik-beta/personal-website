@@ -13,7 +13,7 @@ export function DraftBar({ branch }: { branch?: string }) {
         {/* A plain link, so Next never prefetches it: following it turns preview off. */}
         <a
           href="/api/notes/preview/exit"
-          className="font-semibold text-accent underline decoration-1 underline-offset-[0.2em] hover:text-accent-hover hover:decoration-2"
+          className="font-medium underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
         >
           Exit preview
         </a>

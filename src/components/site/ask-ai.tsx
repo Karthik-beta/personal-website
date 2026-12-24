@@ -5,7 +5,7 @@ import { askAi, type AskAiCopy } from "@/content/ask-ai";
 import { assistants, mcpServer } from "@/lib/ask-ai";
 
 const summaryClasses =
-  "inline-flex cursor-pointer list-none items-start gap-0.5 py-0.5 font-semibold text-accent [&::-webkit-details-marker]:hidden";
+  "inline-flex cursor-pointer list-none items-start gap-0.5 py-0.5 font-medium [&::-webkit-details-marker]:hidden";
 
 function separator(index: number) {
   if (index === 0) return null;

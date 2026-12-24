@@ -46,7 +46,7 @@ export function EvidenceMargin({ notes }: { notes: EvidenceNote[] }) {
 export function EvidenceDetails({ notes }: { notes: EvidenceNote[] }) {
   return (
     <details className="group/evidence mt-0.5 lg:hidden print:hidden">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-0.5 py-0.5 text-xs font-semibold text-accent [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-0.5 py-0.5 text-xs font-semibold text-ink [&::-webkit-details-marker]:hidden">
         <ChevronRight
           aria-hidden
           size={14}

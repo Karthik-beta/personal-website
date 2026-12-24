@@ -1,7 +1,6 @@
 import { Rss } from "lucide-react";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
-import { MarginGrid } from "@/components/home/margin-grid";
 import { DraftBar } from "@/components/notes/draft-bar";
 import { NoteList } from "@/components/notes/note-list";
 import { JsonLd } from "@/components/site/json-ld";
@@ -52,36 +51,32 @@ export default async function NotesPage() {
   return (
     <>
       {preview && <DraftBar />}
-      <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+      <main id="content" className="pt-6 pb-8 sm:pt-10">
         {!preview && (
           <JsonLd
             data={notesStructuredData({ description, notes, updated: notesUpdated(notes) })}
           />
         )}
-        <Container className="grid gap-12 md:gap-16">
-          <MarginGrid>
-            <header className="grid max-w-[65ch] gap-4">
-              <h1 className="text-3xl font-semibold stretch-heading">{title}</h1>
-              <p className="text-lg">{notesPage.lead}</p>
-              <p className="text-sm">
-                <TextLink
-                  href="/notes/feed.xml"
-                  kind="action"
-                  data-track="rss_open"
-                  icon={<Rss aria-hidden size={16} strokeWidth={1.75} />}
-                >
-                  {notesPage.feedLabel}
-                </TextLink>
-              </p>
-            </header>
-          </MarginGrid>
+        <Container className="grid gap-10 lg:gap-16">
+          <header className="grid max-w-[65ch] gap-4">
+            <h1 className="text-display headline">{title}</h1>
+            <p className="text-lg">{notesPage.lead}</p>
+            <p className="text-sm">
+              <TextLink
+                href="/notes/feed.xml"
+                kind="action"
+                data-track="rss_open"
+                icon={<Rss aria-hidden size={16} strokeWidth={1.75} />}
+              >
+                {notesPage.feedLabel}
+              </TextLink>
+            </p>
+          </header>
 
           {notes.length > 0 ? (
             <NoteList notes={notes} placement="notes_list" />
           ) : (
-            <MarginGrid className="border-t border-rule pt-6">
-              <p className="max-w-[65ch] text-muted">{notesPage.empty}</p>
-            </MarginGrid>
+            <p className="max-w-[65ch] border-t border-rule pt-6 text-muted">{notesPage.empty}</p>
           )}
         </Container>
       </main>

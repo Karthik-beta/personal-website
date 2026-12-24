@@ -34,7 +34,7 @@ export async function createMcpServer() {
     { name: "karthik-nz", title: site.name, version: "1.0.0", websiteUrl: site.url },
     {
       // No status here (availability, job search): get_profile reads it from the home page.
-      instructions: `Read-only information about ${site.name}, a software engineer. Every answer is taken from ${site.url}, the same text as its pages.`,
+      instructions: `Read-only information about ${site.name}, a full-stack product engineer. Every answer is taken from ${site.url}, the same text as its pages.`,
     },
   );
 

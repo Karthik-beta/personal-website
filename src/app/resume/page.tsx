@@ -39,10 +39,10 @@ const updated = new Intl.DateTimeFormat("en-GB", {
 
 export default function ResumePage() {
   return (
-    <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24 print:p-0">
+    <main id="content" className="pt-6 pb-8 sm:pt-10 print:p-0">
       <JsonLd data={resumeStructuredData({ description, updated: resume.updated })} />
       {/* The site's container (aligned with the header), holding the --notes column width. */}
-      <div className="mx-auto w-full max-w-[64rem] px-4 [--notes:20rem] sm:px-6 lg:px-8 print:max-w-none print:px-0">
+      <div className="mx-auto w-full max-w-page px-4 [--notes:20rem] sm:px-6 lg:px-8 xl:[--notes:28rem] print:max-w-none print:px-0">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:mr-(--notes) print:hidden">
           <p className="text-xs text-muted">
             Updated <time dateTime={resume.updated}>{updated}</time>

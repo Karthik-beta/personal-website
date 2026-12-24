@@ -45,7 +45,7 @@ export function CopyEmail({ email }: { email: string }) {
         <a
           ref={addressRef}
           href={`mailto:${email}`}
-          className={textLinkClasses("action", "text-lg")}
+          className={textLinkClasses("action", "text-xl headline md:text-3xl")}
         >
           {email}
         </a>

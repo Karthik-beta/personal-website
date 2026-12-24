@@ -150,7 +150,7 @@ export function ResumeSheet({ resume }: { resume: Resume }) {
       <div
         aria-hidden
         data-theme="light"
-        className="absolute inset-0 -z-10 rounded-band border border-rule bg-surface lg:right-(--notes) print:hidden"
+        className="absolute inset-0 -z-10 rounded-band border border-rule bg-paper lg:right-(--notes) print:hidden"
       />
       <Paper as="header" className="text-center">
         <h1 id="resume-name" className="text-xl font-semibold">

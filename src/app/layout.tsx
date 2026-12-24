@@ -9,7 +9,6 @@ import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
   variable: "--font-instrument",
 });
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f6f8" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#14171c" },
   ],
 };
@@ -68,7 +67,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         <SiteHeader />
-        <div className="flex-1">{children}</div>
+        {/* A size container, so fields of colour can measure the page (globals.css, --edge). */}
+        <div className="@container flex-1">{children}</div>
         <SiteFooter />
         <Analytics />
       </body>

@@ -34,11 +34,11 @@ ACCENT = "#2c3fb8"
 INK = "#15191f"
 WHITE = "#ffffff"
 
-# Static instances: name -> (width %, weight). W78 matches the site's headline width.
+# Static instances: name -> (width %, weight). Medium is the headline weight; W78 is the monogram's.
 INSTANCES = {
     "InstrumentSans-W78-Bold": (78, 700),
-    "InstrumentSans-W78-SemiBold": (78, 600),
     "InstrumentSans-Regular": (100, 400),
+    "InstrumentSans-Medium": (100, 500),
     "InstrumentSans-SemiBold": (100, 600),
 }
 

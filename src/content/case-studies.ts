@@ -1,14 +1,8 @@
 import type { StaticImageData } from "next/image";
+import type { Picture } from "@/components/site/themed-image";
+import { pictures } from "@/content/pictures";
 import ariaInventoryDark from "../../assets/screenshots/aria/inventory-management-dark.png";
 import ariaInventoryLight from "../../assets/screenshots/aria/inventory-management.png";
-import blinkqlDark from "../../assets/screenshots/blinkql/workbench-dark.png";
-import blinkqlLight from "../../assets/screenshots/blinkql/workbench.png";
-import jmAnalyze from "../../assets/screenshots/job-matcher/analyze.png";
-import jmMatches from "../../assets/screenshots/job-matcher/matches.png";
-import overnightDark from "../../assets/screenshots/workclock/overnight-shift-dark.svg";
-import overnightLight from "../../assets/screenshots/workclock/overnight-shift-light.svg";
-import weekDark from "../../assets/screenshots/workclock/week-strip-dark.svg";
-import weekLight from "../../assets/screenshots/workclock/week-strip-light.svg";
 import type { ClipSource } from "@/components/site/clip";
 
 // Every statement here comes from Karthik's answers (Phase 1–5), the resume, or the
@@ -52,6 +46,8 @@ export type CaseStudy = {
   published: string;
   updated: string;
   stack: string[];
+  /** The picture on the product's colour under the title; `diagram` is shown whole, on a card. */
+  cover?: { picture: Picture; caption: string; diagram?: boolean };
   links: { href: string; label: string }[];
   problem: CaseSection;
   work: CaseSection;
@@ -85,11 +81,11 @@ export const caseStudies: CaseStudy[] = [
     title: "Aria",
     searchTitle: "Aria: asset and inventory ERP modules",
     summary:
-      "Core asset and inventory modules, and the platform beneath them, for Pivotr’s modular B2B ERP. Built as the company’s only engineer and taken through 12 customer deployments.",
+      "Core asset and inventory modules, and the platform beneath them, for Pivotr’s modular B2B ERP. Built as the company’s only engineer.",
     role: "Co-founder and the only engineer, Pivotr",
     when: { label: "June 2025 – September 2026", from: "2025-06", to: "2026-09" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-25",
     stack: [
       "TypeScript",
       "NestJS",
@@ -101,6 +97,11 @@ export const caseStudies: CaseStudy[] = [
       "Docker",
       "Caddy",
     ],
+    cover: {
+      picture: pictures.aria,
+      caption:
+        "The Asset Management dashboard: asset value, maintenance due and depreciation. Demo data.",
+    },
     links: [{ href: gh("Aria"), label: "Code on GitHub" }],
     problem: {
       paragraphs: [
@@ -130,7 +131,7 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       paragraphs: [
-        "The Asset Management module went through 12 customer deployments, which I handled from configuration and rollout to troubleshooting and support afterwards.",
+        "I took the Asset Management module to its customers myself, from configuration and rollout to troubleshooting and support afterwards.",
         "Pivotr continues, and Aria is still in use by its customers.",
       ],
     },
@@ -144,7 +145,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Sole developer",
     when: { label: "October 2026", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-25",
     stack: [
       "TypeScript",
       "Bun",
@@ -157,6 +158,11 @@ export const caseStudies: CaseStudy[] = [
       "Docker",
       "Playwright",
     ],
+    cover: {
+      picture: pictures.jobMatcher,
+      caption:
+        "A completed run: listings found, checked and matched, with the reason for each. Demo data.",
+    },
     links: [
       { href: gh("AI-Job-Resume-Matcher"), label: "Code on GitHub" },
       { href: "https://karthik-beta.github.io/AI-Job-Resume-Matcher/", label: "Project website" },
@@ -180,15 +186,7 @@ export const caseStudies: CaseStudy[] = [
       figures: [
         {
           kind: "image",
-          src: jmAnalyze,
-          alt: "Job Matcher's Analyze page: a completed run that found three listings, checked two, and marked both as matches, each with a one-line reason.",
-          caption:
-            "A completed run: listings found, checked and matched, with the reason for each. Demo data.",
-        },
-        {
-          kind: "image",
-          src: jmMatches,
-          alt: "Job Matcher's Matches page listing two pending matches, each with a Mark applied button.",
+          ...pictures.jobMatcherMatches,
           caption: "Matches wait here until I mark them as applied. Demo data.",
         },
       ],
@@ -208,8 +206,13 @@ export const caseStudies: CaseStudy[] = [
     role: "Author and maintainer",
     when: { label: "October 2026", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-25",
     stack: ["Rust", "jiff", "Python (PyO3)", "WebAssembly", "TypeScript"],
+    cover: {
+      picture: pictures.overnightShift,
+      caption: "The same overnight shift, measured by both libraries.",
+      diagram: true,
+    },
     links: [
       { href: "https://workclock.karthik.nz/docs/", label: "Read the docs" },
       { href: "https://workclock.karthik.nz/playground/", label: "Try the playground" },
@@ -219,16 +222,6 @@ export const caseStudies: CaseStudy[] = [
       paragraphs: [
         "Business-time arithmetic sounds simple: when is a ticket with an 8-hour SLA due, or how many contracted hours fell inside a shift? It gets hard with overnight shifts, holidays and time zones. At Getin Solutions I worked on exactly this kind of problem, with shifts that run past midnight.",
         "The usual Python library for it, businesstimedelta, has had no release since 2019, and its bugs are still open: overnight shifts count as zero hours, queries past the last holiday crash, and holidays in a different time zone can loop forever.",
-      ],
-      figures: [
-        {
-          kind: "image",
-          src: overnightLight,
-          darkSrc: overnightDark,
-          unoptimized: true,
-          alt: "A 22:00 to 06:00 shift measured from Monday 22:00 to Tuesday 06:00: businesstimedelta 1.0.1 counts 0 hours, workclock counts 8.",
-          caption: "The same overnight shift, measured by both libraries.",
-        },
       ],
     },
     work: {
@@ -242,10 +235,7 @@ export const caseStudies: CaseStudy[] = [
       figures: [
         {
           kind: "image",
-          src: weekLight,
-          darkSrc: weekDark,
-          unoptimized: true,
-          alt: "Week strip in London time: a ticket opened at 16:30 on Thursday 24 December 2026 with an 8-hour SLA. With the holidays on 25 and 28 December and the weekend closed, it is due at 09:30 on Wednesday 30 December.",
+          ...pictures.weekStrip,
           caption: "An 8-hour SLA counted across a weekend and two holidays.",
         },
       ],
@@ -268,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Creator and maintainer",
     when: { label: "October 2026 – now", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-25",
     stack: [
       "TypeScript",
       "React",
@@ -279,6 +269,11 @@ export const caseStudies: CaseStudy[] = [
       "ECharts",
       "OPFS",
     ],
+    cover: {
+      picture: pictures.blinkql,
+      caption:
+        "A GROUP BY over a million-row CSV of online-shop orders, run entirely in the browser. Sample data.",
+    },
     links: [
       { href: "https://blinkql.karthik.nz", label: "Try Blinkql" },
       { href: "https://github.com/Karthik-beta/Blinkql/wiki", label: "Read the wiki" },
@@ -297,16 +292,6 @@ export const caseStudies: CaseStudy[] = [
         "Ran 13 experiments, each with a hypothesis and a published before-and-after write-up: reading cells straight from Arrow instead of building row objects, virtualising the grid, streaming the first rows, cancelling superseded queries, caching the engine, and loading the editor and charts on demand.",
         "Rejected two ideas the numbers didn’t support: a multithreaded engine, faster on some aggregations but blocked by extension, file-access and crash issues; and a canvas-rendered grid, which didn’t fix the drag scrolling it was meant to fix and cost memory and accessibility.",
         "Shipped the workbench around the engine: schema-aware SQL autocomplete, one-click data profiling, charts with downsampling done in SQL, remote Parquet over HTTP range requests, files kept in the browser’s private storage between visits, exports, and offline support.",
-      ],
-      figures: [
-        {
-          kind: "image",
-          src: blinkqlLight,
-          darkSrc: blinkqlDark,
-          alt: "The Blinkql workbench: an imported file, orders_2026 (CSV, 6 columns, 37.2 MB), a SQL query that totals orders and revenue by region and category, and its result of 30 rows in under a second, led by North and Electronics.",
-          caption:
-            "A GROUP BY over a million-row CSV of online-shop orders, run entirely in the browser. Sample data.",
-        },
       ],
     },
     outcome: {
