@@ -24,15 +24,15 @@ export type Job = { from: When; to: When; title: string; text: string };
 
 export const home = {
   hero: {
-    headline: "I build software products, and I think hard about what to leave out.",
+    headline: "I’m a full-stack software engineer who builds products end to end.",
     intro:
-      "I’m Karthik, a full-stack product engineer with a backend focus and 3+ years of experience. I work in TypeScript, NestJS, Next.js and PostgreSQL, and I’m available now for a product company in Bengaluru, or remote in India.",
+      "I’m Karthik. I have 3+ years of experience and a backend focus, and I think hard about what to leave out. I work in TypeScript, NestJS, Next.js and PostgreSQL, and I’m available now for a product company in Bengaluru, or remote in India.",
     actions: { email: "Email me", resume: "View resume", github: "GitHub", linkedin: "LinkedIn" },
   },
 
   /** The same facts as the intro, as labelled pairs for the MCP server's get_profile. */
   facts: [
-    { label: "Role", value: "Full-stack product engineer with a backend focus" },
+    { label: "Role", value: "Full-stack software engineer with a backend focus" },
     { label: "Experience", value: "3+ years" },
     { label: "Availability", value: "Available now" },
     { label: "Location", value: "Bengaluru, or remote in India" },

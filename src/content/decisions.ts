@@ -20,7 +20,7 @@ export type Decision = {
 
 export const decisionsPage = {
   title: "Four product decisions I had to make. What would you do?",
-  lead: "I’m Karthik, a full-stack product engineer. Pick an answer and I’ll show you mine, with the reason.",
+  lead: "I’m Karthik, a full-stack software engineer. Pick an answer and I’ll show you mine, with the reason.",
   showAll: "Show all four answers",
   description:
     "Four real product decisions from Blinkql, workclock and Job Matcher. Pick an answer, then see what Karthik Parameshwara did and why.",

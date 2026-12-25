@@ -55,7 +55,7 @@ export const typeScale = [
     leading: "1.08",
     weight: 500,
     className: "text-display headline",
-    sample: "I build software products, and I think hard about what to leave out.",
+    sample: "I’m a full-stack software engineer who builds products end to end.",
   },
   {
     token: "3xl",

@@ -23,7 +23,10 @@ deployments, which reads like services work.
 
 ## Decision
 
-- **Home page:** a headline about leaving things out, two sentences on who Karthik is, a wall of
+- **Title:** the site leads with "full-stack software engineer who builds products end to end".
+  "Product engineer" was used in the mock-ups and dropped: far more openings use the full-stack
+  title, and the product decisions are the proof behind it, not the job being asked for.
+- **Home page:** that headline, a short introduction, a wall of
   the four products, then one section per product: what it is, a large picture on its own colour,
   and three decisions with reasons. After them: the way into `/decisions`, experience in one line
   each (newest first), notes and open source from live data, and contact.

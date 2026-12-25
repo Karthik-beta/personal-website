@@ -21,7 +21,7 @@ const person = {
   alternateName: "Karthik P",
   url: site.url,
   image: `${site.url}${photo.src}`,
-  jobTitle: "Software Engineer",
+  jobTitle: "Full-stack software engineer",
   description: site.description,
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "MVJ College of Engineering" },
