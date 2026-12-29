@@ -16,7 +16,7 @@ export default function Privacy() {
   return (
     <main id="content" className="py-16 lg:py-24">
       <Container>
-        <MarginGrid margin="Updated 5 Nov 2026">
+        <MarginGrid margin="Updated 29 Dec 2026">
           <div className="grid max-w-[65ch] gap-4">
             <h1 className="text-3xl font-medium tight-heading">Privacy</h1>
             <p className="text-lg">
@@ -28,9 +28,9 @@ export default function Privacy() {
             <h2 className="mt-6 text-xl font-medium tight-heading">Google Analytics</h2>
             <p>
               Google Analytics uses a small cookie to count returning visits. It shows me things
-              like which pages get read, which links get clicked and roughly where visitors are
-              (country or city). It doesn&rsquo;t tell me who you are. Google doesn&rsquo;t keep IP
-              addresses, and the data is deleted after two months.
+              like which pages and parts of pages get read, which links and buttons get pressed, and
+              roughly where visitors are (country or city). It doesn&rsquo;t tell me who you are.
+              Google doesn&rsquo;t keep IP addresses, and the data is deleted after two months.
             </p>
             <p>
               If you&rsquo;d rather not be counted, a content blocker or Google&rsquo;s{" "}

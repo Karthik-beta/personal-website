@@ -1,3 +1,4 @@
+import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { home } from "@/content/home";
 import { DatabaseDemo } from "./demos/database";
@@ -6,10 +7,10 @@ import { PagerDemo } from "./demos/pager";
 import { RaceDemo } from "./demos/race";
 
 const demos = [
-  { ...home.proof.pager, Demo: PagerDemo },
-  { ...home.proof.database, Demo: DatabaseDemo },
-  { ...home.proof.hours, Demo: HoursDemo },
-  { ...home.proof.race, Demo: RaceDemo },
+  { id: "pager", ...home.proof.pager, Demo: PagerDemo },
+  { id: "database", ...home.proof.database, Demo: DatabaseDemo },
+  { id: "hours", ...home.proof.hours, Demo: HoursDemo },
+  { id: "race", ...home.proof.race, Demo: RaceDemo },
 ];
 
 /** Four things that go wrong in real software, each shown by a small demo. */
@@ -23,10 +24,11 @@ export function Proof() {
               {line}{" "}
             </span>
           ))}
+          <TrackView event="section_view" params={{ placement: "home_demos" }} />
         </h2>
         <div className="grid gap-x-16 gap-y-16 md:grid-cols-2 lg:gap-x-32 lg:gap-y-24">
-          {demos.map(({ title, text, Demo }) => (
-            <article key={title}>
+          {demos.map(({ id, title, text, Demo }) => (
+            <article key={id} data-track-placement={`demo_${id}`}>
               <h3 className="text-xl font-medium tight-title lg:text-[2rem] lg:leading-tight">
                 {title}
               </h3>

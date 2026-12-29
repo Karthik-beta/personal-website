@@ -12,6 +12,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
+      data-track-placement="home_hero"
       className="relative overflow-hidden md:min-h-[calc(100svh-4rem)]"
     >
       <Globe />

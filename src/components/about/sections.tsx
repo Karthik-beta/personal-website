@@ -1,4 +1,5 @@
 import { FactsRow } from "@/components/site/facts-row";
+import { TrackView } from "@/components/site/track-view";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { home } from "@/content/home";
@@ -20,7 +21,11 @@ const captionClasses = "mt-2 text-xs text-muted";
 
 export function Hello() {
   return (
-    <section data-at="dawn" className="grid md:grid-cols-[5fr_6fr]">
+    <section
+      data-at="dawn"
+      data-track-placement="about_hello"
+      className="grid md:grid-cols-[5fr_6fr]"
+    >
       <Picture
         photo={helloImage.src}
         poster={helloPoster}
@@ -44,7 +49,7 @@ export function Hello() {
 
 export function Story() {
   return (
-    <section data-at="day" className="py-14 lg:py-20">
+    <section data-at="day" data-track-placement="about_story" className="py-14 lg:py-20">
       <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
         <figure className="md:w-[min(100%,53svh)]">
           <Picture
@@ -56,7 +61,10 @@ export function Story() {
             labels={pictures}
             className="aspect-[1250/1984]"
           />
-          <figcaption className={captionClasses}>{pictures.morningCaption}</figcaption>
+          <figcaption className={captionClasses}>
+            {pictures.morningCaption}
+            <TrackView event="section_view" params={{ placement: "about_story" }} />
+          </figcaption>
         </figure>
         <div className="grid gap-5 text-lg lg:text-xl lg:leading-normal">
           {story.map((paragraph) => (
@@ -72,6 +80,7 @@ export function Company() {
   return (
     <section
       data-at="night"
+      data-track-placement="about_company"
       className="grid items-center gap-8 py-14 md:grid-cols-[1fr_2fr] lg:py-32"
     >
       <figure className="md:order-1">
@@ -87,7 +96,10 @@ export function Company() {
         <figcaption className={`${captionClasses} px-5 md:px-0`}>{pictures.deskCaption}</figcaption>
       </figure>
       <div className="grid gap-4 px-5 sm:px-8 md:pr-0 lg:pl-[max(4rem,calc(50vw-38rem))]">
-        <h2 className="text-2xl font-medium tight-heading">{company.title}</h2>
+        <h2 className="text-2xl font-medium tight-heading">
+          {company.title}
+          <TrackView event="section_view" params={{ placement: "about_company" }} />
+        </h2>
         {company.text.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -106,7 +118,7 @@ export function Facts() {
 
 export function Next() {
   return (
-    <section data-at="sunrise" className="py-14 lg:py-32">
+    <section data-at="sunrise" data-track-placement="about_end" className="py-14 lg:py-32">
       <Container className="grid items-center gap-8 md:grid-cols-[5fr_7fr] md:gap-16">
         <Picture
           photo={sunrise}
@@ -118,7 +130,10 @@ export function Next() {
           className="aspect-[1500/1840]"
         />
         <div className="grid justify-items-start gap-6">
-          <h2 className="text-3xl font-medium tight-heading">{next.title}</h2>
+          <h2 className="text-3xl font-medium tight-heading">
+            {next.title}
+            <TrackView event="section_view" params={{ placement: "about_end" }} />
+          </h2>
           <p className="max-w-[33rem]">{next.text}</p>
           <Daylight words={next.daylight} />
           <ButtonLink href={email}>{next.action}</ButtonLink>

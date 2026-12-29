@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useSyncExternalStore } from "react";
 import { site } from "@/lib/site";
+import { startTagManager } from "@/lib/tag-manager";
 import { track } from "@/lib/track";
 
 // Two analytics tools, both production only, both only on the real domain: Vercel's
@@ -10,7 +11,8 @@ import { track } from "@/lib/track";
 // extra hosts in the dashboards. A browser that has visited `?notrack` loads neither (ADR 0030).
 // - Cloudflare Web Analytics (ADR 0011): cookie-free visit counts and real-visitor speed data.
 // - Google Tag Manager (ADR 0028), which loads Google Analytics 4 (ADR 0015) and the X pixel
-//   (ADR 0029). Enhanced measurement (set in the GA property) records page views on client-side
+//   (ADR 0029). It loads a few seconds after the page (ADR 0044). Enhanced
+//   measurement (set in the GA property) records page views on client-side
 //   navigation, outbound clicks, scrolling and PDF opens; the listeners below add the events it
 //   can't see: clicks on email links, the resume and anything marked `data-track` (with
 //   `data-track-placement` for where on the page), and plays of any `<video data-track-video>`.
@@ -50,7 +52,8 @@ function trackClick(event: MouseEvent) {
 
   const named = target.getAttribute("data-track");
   const href = target.getAttribute("href") ?? "";
-  const placement = target.getAttribute("data-track-placement");
+  // The link's own, or that of the part of the page it is in.
+  const placement = target.closest("[data-track-placement]")?.getAttribute("data-track-placement");
   const name =
     named ??
     (href.startsWith("mailto:") ? "email_click" : href === site.resume ? "resume_open" : null);
@@ -80,6 +83,7 @@ export function Analytics() {
 
   useEffect(() => {
     if (!enabled || !gtmId) return;
+    startTagManager(gtmId);
     document.addEventListener("click", trackClick);
     document.addEventListener("play", trackPlay, true);
     return () => {
@@ -88,21 +92,12 @@ export function Analytics() {
     };
   }, [enabled]);
 
-  if (!enabled) return null;
+  if (!enabled || !cfToken) return null;
   return (
-    <>
-      {cfToken && (
-        <Script
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          strategy="afterInteractive"
-          data-cf-beacon={JSON.stringify({ token: cfToken })}
-        />
-      )}
-      {gtmId && (
-        <Script id="gtm" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+${JSON.stringify(encodeURIComponent(gtmId))};document.head.appendChild(s);`}
-        </Script>
-      )}
-    </>
+    <Script
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      strategy="afterInteractive"
+      data-cf-beacon={JSON.stringify({ token: cfToken })}
+    />
   );
 }

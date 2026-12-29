@@ -17,7 +17,8 @@ const params = [
 ] as const;
 export type TrackParams = Partial<Record<(typeof params)[number], string | number>>;
 
-/** Sends an event to Google Tag Manager (ADR 0028). A no-op until the container has loaded. */
+/** Sends an event to Google Tag Manager (ADR 0028). Kept in a queue until the
+ *  container has loaded; does nothing where analytics is off. */
 export function track(event: string, values: TrackParams = {}) {
   if (!window.dataLayer) return;
   const reset = Object.fromEntries(params.map((key) => [key, undefined]));

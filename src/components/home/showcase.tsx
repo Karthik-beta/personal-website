@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Container } from "@/components/ui/container";
+import { TrackView } from "@/components/site/track-view";
 import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
 import { cn } from "@/lib/cn";
@@ -30,7 +31,12 @@ export function Showcase() {
   );
 
   return (
-    <section id="work" aria-labelledby="work-title" className="pb-16 lg:pb-28">
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      data-track-placement="home_projects"
+      className="pb-16 lg:pb-28"
+    >
       <Container className="grid items-center gap-x-16 gap-y-8 md:grid-cols-[1.15fr_1fr] lg:gap-x-24">
         <canvas
           ref={canvas}
@@ -41,6 +47,7 @@ export function Showcase() {
         <div>
           <h2 id="work-title" className="max-w-[9em] text-3xl font-medium tight-heading">
             {title}
+            <TrackView event="section_view" params={{ placement: "home_projects" }} />
           </h2>
           <ul className="mt-8 grid justify-items-start">
             {projects.map((project, i) => (
@@ -48,6 +55,7 @@ export function Showcase() {
                 <button
                   type="button"
                   aria-pressed={i === current}
+                  data-track="demo_use"
                   onClick={() => player.current?.show(i)}
                   className="group flex min-h-10 cursor-pointer items-center gap-3 text-xl font-medium tight-title text-muted transition-colors duration-300 hover:text-ink aria-pressed:text-ink"
                 >
@@ -74,7 +82,14 @@ export function Showcase() {
                 )}
               >
                 <p className="text-muted">{project.text}</p>
-                <TextLink href={project.link.href}>{project.link.label}</TextLink>
+                <TextLink
+                  href={project.link.href}
+                  data-track={
+                    project.link.href.startsWith("/work/") ? "case_study_open" : undefined
+                  }
+                >
+                  {project.link.label}
+                </TextLink>
               </div>
             ))}
           </div>

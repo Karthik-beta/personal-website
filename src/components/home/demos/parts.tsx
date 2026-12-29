@@ -3,6 +3,7 @@ import { cn } from "@/lib/cn";
 export function DemoButton({ className, ...props }: React.ComponentProps<"button">) {
   return (
     <button
+      data-track="demo_use"
       type="button"
       className={cn(
         "min-h-11 cursor-pointer rounded-control border-[1.5px] border-ink px-4.5 text-sm font-medium hover:bg-band",

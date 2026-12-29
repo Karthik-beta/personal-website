@@ -1,3 +1,4 @@
+import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
@@ -24,11 +25,17 @@ export async function OpenSource() {
     when: when.get(url) ?? "",
   }));
   return (
-    <section id="open-source" aria-labelledby="open-source-title" className="pb-20 lg:pb-32">
+    <section
+      id="open-source"
+      aria-labelledby="open-source-title"
+      data-track-placement="home_open_source"
+      className="pb-20 lg:pb-32"
+    >
       <Container className="grid items-center gap-x-24 gap-y-10 md:grid-cols-2">
         <div className="grid justify-items-start gap-5">
           <h2 id="open-source-title" className="text-3xl font-medium tight-heading">
             {title}
+            <TrackView event="section_view" params={{ placement: "home_open_source" }} />
           </h2>
           <p className="max-w-[30rem] text-muted">{sentence}</p>
           <div className="grid max-w-[30rem] gap-1">

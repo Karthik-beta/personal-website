@@ -4,6 +4,7 @@ import { ResumeSheet } from "@/components/resume/resume-sheet";
 import { AskAi } from "@/components/site/ask-ai";
 import { JsonLd } from "@/components/site/json-ld";
 import { TextLink } from "@/components/ui/text-link";
+import { TrackView } from "@/components/site/track-view";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { askAi } from "@/content/ask-ai";
 import { resume, resumeDescription as description, resumeTitle } from "@/content/resume";
@@ -40,7 +41,11 @@ const updated = new Intl.DateTimeFormat("en-GB", {
 
 export default function ResumePage() {
   return (
-    <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24 print:p-0">
+    <main
+      id="content"
+      data-track-placement="resume"
+      className="pt-8 pb-16 lg:pt-12 lg:pb-24 print:p-0"
+    >
       <JsonLd data={resumeStructuredData({ description, updated: resume.updated })} />
       {/* The site's container (aligned with the header), holding the --notes column width. */}
       <div className="mx-auto w-full max-w-[84rem] px-5 [--notes:20rem] sm:px-8 lg:px-16 print:max-w-none print:px-0">
@@ -74,6 +79,7 @@ export default function ResumePage() {
           <AskAi copy={askAi.resume} />
         </div>
         <ResumeSheet resume={resume} />
+        <TrackView event="section_view" params={{ placement: "resume_end" }} />
       </div>
     </main>
   );

@@ -70,6 +70,7 @@ export function Picture({
     <button
       ref={ref}
       type="button"
+      data-track="demo_use"
       data-poster={on ? "on" : "off"}
       onClick={() => {
         pressed.current = true;

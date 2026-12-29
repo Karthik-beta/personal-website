@@ -4,6 +4,7 @@ import { LightBoard } from "@/components/open-source/light-board";
 import { Contributions, Credits, OwnProjectEntry } from "@/components/open-source/sections";
 import { Timesheet } from "@/components/open-source/timesheet";
 import { JsonLd } from "@/components/site/json-ld";
+import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { openSource } from "@/content/open-source";
 import { activitySummary, getOpenSource, lastActivity, timesheetWeeks } from "@/lib/open-source";
@@ -99,6 +100,10 @@ export default async function OpenSourcePage() {
             <div className="grid max-w-[65ch] gap-2">
               <h2 id="contributions" className="text-2xl font-medium tight-heading">
                 Contributions to other projects
+                <TrackView
+                  event="section_view"
+                  params={{ placement: "open_source_contributions" }}
+                />
               </h2>
               <p className="text-muted">
                 Pull requests I&rsquo;ve opened (round) and issues I&rsquo;ve filed (square) on
@@ -132,6 +137,7 @@ export default async function OpenSourcePage() {
           <MarginGrid>
             <h2 id="activity" className="text-2xl font-medium tight-heading">
               Activity
+              <TrackView event="section_view" params={{ placement: "open_source_end" }} />
             </h2>
           </MarginGrid>
           <MarginGrid>

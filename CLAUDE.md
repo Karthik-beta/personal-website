@@ -85,6 +85,7 @@ file fully before doing anything in this repo.
 | [0041](docs/decisions/0041-versions-from-github.md)              | workclock and fiscalclock versions come from their latest stable GitHub release, on Open source and both case studies           |
 | [0042](docs/decisions/0042-favicon.md)                           | The mark: a K whose raised arm is one yellow light, as favicon and in the header; replaces the "KP" monogram                    |
 | [0043](docs/decisions/0043-no-waiting.md)                        | The hero is drawn from the HTML before React and opens on the whole Earth; main pages fetched ahead; picture placeholders       |
+| [0044](docs/decisions/0044-later-tags-more-events.md)            | Tag Manager loads about 3 s after the page, with earlier clicks queued; new `section_view` and `demo_use` events                |
 
 ## Conventions
 
@@ -134,7 +135,8 @@ file fully before doing anything in this repo.
 - **Security headers and CSP:** `next.config.ts`. A new third-party host must be added to the CSP.
 - **Analytics (ADR 0028):** Google Tag Manager loads GA4 and the X pixel (ADR 0029); the
   container ID is `NEXT_PUBLIC_GTM_ID` in Vercel. Events go through `track()` in
-  `src/lib/track.ts`. A new `data-track` name must also be added to the GA4 Event trigger's regex
+  `src/lib/track.ts`; the container loads about 3 s after the page (`src/lib/tag-manager.ts`,
+  ADR 0044). `data-track-placement` on a section covers every link in it. A new `data-track` name must also be added to the GA4 Event trigger's regex
   in GTM, and a new GTM tag's hosts to the CSP. Karthik's browsers opt out with `?notrack`
   (ADR 0030).
 - **Case studies:** content in `src/content/case-studies.ts`; one static route per study in

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CopyEmail } from "@/components/site/copy-email";
 import { LocalTime } from "@/components/site/local-time";
+import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
@@ -12,11 +13,17 @@ export async function Contact() {
   const { contact, about } = home;
   const periods = await getWorkingPeriods();
   return (
-    <section id="contact" aria-labelledby="contact-title" className="pb-16 lg:pb-24">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      data-track-placement="home_contact"
+      className="pb-16 lg:pb-24"
+    >
       <Container className="grid items-end gap-x-16 gap-y-8 md:grid-cols-[minmax(0,1fr)_auto]">
         <div className="order-1 grid gap-6 md:order-none">
           <h2 id="contact-title" className="max-w-[12em] text-3xl font-medium tight-heading">
             {contact.title}
+            <TrackView event="section_view" params={{ placement: "home_contact" }} />
           </h2>
           <p className="max-w-[33rem]">{contact.lead}</p>
           <p className="max-w-[33rem] text-muted">{contact.role}</p>

@@ -1,5 +1,6 @@
 import { Clip } from "@/components/site/clip";
 import { ProjectEntry } from "@/components/site/project-entry";
+import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { caseStudyAt } from "@/content/case-studies";
 import { home } from "@/content/home";
@@ -15,6 +16,7 @@ export function Work() {
           <div className="grid max-w-[65ch] gap-2">
             <h2 id="work-title" className="text-2xl font-medium tight-heading">
               {work.title}
+              <TrackView event="section_view" params={{ placement: "about_work" }} />
             </h2>
             <p className="text-muted">{work.intro}</p>
           </div>
