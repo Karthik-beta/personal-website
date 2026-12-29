@@ -12,6 +12,7 @@ export async function GET(request: Request) {
 
   const [pages, notes] = await Promise.all([sitemap(), getNotes()]);
   const paths = new Set([
+    "/privacy",
     ...pages.map((page) => new URL(page.url).pathname),
     ...notes.map((note) => `/notes/${note.slug}`),
   ]);

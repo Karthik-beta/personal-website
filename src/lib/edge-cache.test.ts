@@ -22,7 +22,7 @@ test("finds each file of a page once", () => {
   expect(filesIn(html)).toEqual(["/_next/static/chunks/a-1.js", "/_next/static/chunks/b~2.css"]);
 });
 
-test("fetches pages and files, and reports the cities and the failures", async () => {
+test("fetches pages and files, and reports how many and which ones failed", async () => {
   const seen: string[] = [];
   globalThis.fetch = (async (url: string) => {
     const { pathname } = new URL(url);
@@ -30,12 +30,12 @@ test("fetches pages and files, and reports the cities and the failures", async (
     if (pathname === "/broken") throw new Error("network");
     return new Response('<script src="/_next/static/a.js"></script>', {
       status: pathname === "/gone" ? 404 : 200,
-      headers: { "content-type": "text/html; charset=utf-8", "x-vercel-id": "bom1::x" },
+      headers: { "content-type": "text/html; charset=utf-8" },
     });
   }) as unknown as typeof fetch;
 
   const result = await fillEdgeCache(["/", "/gone", "/broken"]);
   expect(seen.filter((path) => path === "/_next/static/a.js")).toHaveLength(1);
-  expect(result.cities).toEqual({ bom1: 7 });
+  expect(result.asked).toBe(10);
   expect(new Set(result.failed)).toEqual(new Set(["/gone", "/broken"]));
 });

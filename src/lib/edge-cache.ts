@@ -20,14 +20,15 @@ export const filesIn = (html: string) => [
   ...new Set(html.match(/\/_next\/static\/[\w./~%-]+\.(?:js|css|woff2)/g)),
 ];
 
-/** Fetches the pages and their files as a visitor would. Returns how many requests each city
- *  answered, and which ones failed. */
+/** Fetches the pages and their files as a visitor would. Returns how many requests it made,
+ *  and which ones failed. */
 export async function fillEdgeCache(paths: string[]) {
-  const cities: Record<string, number> = {};
+  let asked = 0;
   const failed: string[] = [];
   const files = new Set<string>();
 
   const get = async (path: string, headers: Record<string, string> = {}) => {
+    asked++;
     try {
       const res = await fetch(site.url + path, {
         headers: {
@@ -38,8 +39,6 @@ export async function fillEdgeCache(paths: string[]) {
         signal: AbortSignal.timeout(15_000),
       });
       const body = await res.text();
-      const city = res.headers.get("x-vercel-id")?.split(":")[0] ?? "unknown";
-      cities[city] = (cities[city] ?? 0) + 1;
       if (!res.ok) failed.push(path);
       else if (res.headers.get("content-type")?.startsWith("text/html"))
         filesIn(body).forEach((file) => files.add(file));
@@ -57,5 +56,5 @@ export async function fillEdgeCache(paths: string[]) {
 
   await all(paths.flatMap((path) => asks(path).map((headers) => () => get(path, headers))));
   await all([...files].map((file) => () => get(file)));
-  return { cities, failed };
+  return { asked, failed };
 }

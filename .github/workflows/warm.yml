@@ -23,10 +23,12 @@ jobs:
           SHA: ${{ github.event.sha }}
         run: |
           for try in $(seq 20); do
-            answer=$(curl -s --max-time 90 https://karthik.nz/api/warm || true)
+            answer=$(curl -s --max-time 90 -D headers.txt https://karthik.nz/api/warm || true)
+            # x-vercel-id is <city that took the call>::<city the function ran in>::<id>
+            grep -i '^x-vercel-id' headers.txt || true
             echo "$answer"
-            if jq -e --arg sha "$SHA" \
-              '.commit == $sha and .failed == [] and .cities.bom1 > 0' <<< "$answer"; then
+            if grep -qiE '^x-vercel-id: [a-z0-9:]+::bom1::' headers.txt &&
+              jq -e --arg sha "$SHA" '.commit == $sha and .failed == []' <<< "$answer"; then
               exit 0
             fi
             sleep 15
