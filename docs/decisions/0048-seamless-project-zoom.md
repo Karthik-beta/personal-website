@@ -1,6 +1,6 @@
 # 0048: The project zoom never stops
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Changes: [0038](0038-one-light.md) (the zoom on the home page)
 

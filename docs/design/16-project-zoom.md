@@ -1,6 +1,6 @@
 # 16: The project zoom
 
-- Status: Proposed (2026-12-29)
+- Status: Approved (2026-12-29)
 - Decision records: [ADR 0038](../decisions/0038-one-light.md),
   [ADR 0048](../decisions/0048-seamless-project-zoom.md)
 - The version before ADR 0048 is in this file's last section, and in the code at commit `7cfd167`.

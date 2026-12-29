@@ -89,7 +89,7 @@ file fully before doing anything in this repo.
 | [0045](docs/decisions/0045-six-more-easter-eggs.md)              | Six more easter eggs (break, backup, your light, torch, SQL box, `page_karthik`); each loads only when found                    |
 | [0046](docs/decisions/0046-product-films.md)                     | Six product films, streamed with hls.js from the site, in About's Work section and on the case studies                          |
 | [0047](docs/decisions/0047-pictures-and-fetching-ahead.md)       | AVIF first, six sizes, pictures come into focus from a tiny blurred copy; case studies fetched ahead too                        |
-| [0048](docs/decisions/0048-seamless-project-zoom.md)             | Proposed: the project zoom never stops: pictures close up tile by tile, picks go on from what is on screen                      |
+| [0048](docs/decisions/0048-seamless-project-zoom.md)             | The project zoom never stops: pictures close up tile by tile, picks go on from what is on screen                                |
 
 ## Conventions
 
