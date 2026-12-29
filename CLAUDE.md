@@ -84,6 +84,7 @@ file fully before doing anything in this repo.
 | [0040](docs/decisions/0040-search-and-link-previews.md)          | Proposed: search words from real job posts (both city spellings), fuller Person schema, bold link-preview images per page       |
 | [0041](docs/decisions/0041-versions-from-github.md)              | workclock and fiscalclock versions come from their latest stable GitHub release, on Open source and both case studies           |
 | [0042](docs/decisions/0042-favicon.md)                           | The mark: a K whose raised arm is one yellow light, as favicon and in the header; replaces the "KP" monogram                    |
+| [0043](docs/decisions/0043-no-waiting.md)                        | The hero is drawn from the HTML before React and opens on the whole Earth; main pages fetched ahead; picture placeholders       |
 
 ## Conventions
 
@@ -121,6 +122,9 @@ file fully before doing anything in this repo.
   `tiles.ts` draw), its colours repeated from `globals.css` in `palette.ts`. A page with `data-night`
   on its `<main>` is night in both themes. Tile pictures in `tiles.ts` follow the order of
   `home.showcase.projects`.
+- **Hero (ADR 0043):** described in `docs/design/15-hero.md`. A script in the page starts it
+  (`src/lib/motion/hero-inline.json`); run `bun run hero:build` after changing `globe.ts`,
+  `player.ts`, `hero.ts` or `palette.ts`. Pages fetched ahead: `src/components/site/warm-up.tsx`.
 - **About pictures (ADR 0039):** sections in `src/components/about/`, photos and posters in
   `assets/photo/about/`. A photo and its poster must share the same crop. `data-at` on a section sets
   the page's colours (`main[data-hour]` in `globals.css`). The time-of-day line is

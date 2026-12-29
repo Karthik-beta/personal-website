@@ -37,7 +37,7 @@ rather than from the simulated score.
 | CSS (total)                       | ≤ 20 KB                                                    |
 | JavaScript (first load, per page) | ≤ 165 KB, of which ~140 KB is the React + Next.js baseline |
 | Font                              | 1 file, ≤ 60 KB                                            |
-| Images above the fold (home)      | 0 (the hero is text)                                       |
+| Images above the fold (home)      | 0 (the hero is drawn)                                      |
 | Each case-study image             | ≤ 120 KB                                                   |
 
 **Why the JavaScript budget changed (2026-10-27):** the original 90 KB assumed a lighter
@@ -87,7 +87,10 @@ figures come from Lighthouse's simulated slow phone.
 - **Little client JavaScript.** Only four small interactive pieces run in the browser: the nav
   (scroll behaviour + phone menu), the theme toggle, the local time, and copy email. Everything else
   is a server component, with zero JavaScript.
-- **The hero is text**, so the LCP element is the headline: fast by nature.
+- **The hero's words are in the HTML**, and its Earth is drawn by a small script beside them, before
+  React ([15](15-hero.md)).
+- **Pages are fetched ahead** and pictures have placeholders
+  ([ADR 0043](../decisions/0043-no-waiting.md)).
 - **Fonts:** one self-hosted variable file, preloaded, with matched fallback metrics (no layout
   shift). See [02](02-typography.md).
 - **Images:** `next/image` with explicit sizes, AVIF/WebP, lazy-loaded below the fold. Source

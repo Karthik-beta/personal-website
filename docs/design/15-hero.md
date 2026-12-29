@@ -1,8 +1,9 @@
 # 15: The hero section
 
-- Status: describes the hero as built on the `redesign-one-light` branch on 2026-12-29 (commit
-  `aa974a8`)
-- Decision record: [ADR 0038](../decisions/0038-one-light.md)
+- Status: Approved (2026-12-29)
+- Decision records: [ADR 0038](../decisions/0038-one-light.md),
+  [ADR 0043](../decisions/0043-no-waiting.md)
+- The version before ADR 0043 is in this file's history, at commit `7a8ac7a`.
 
 The hero is the first screen of the home page. This document says what it shows, how it works and
 how fast it is.
@@ -15,8 +16,8 @@ how fast it is.
 | Lead         | "I'm an AI-native full-stack engineer. I was the only engineer at two companies, and took their software to 30+ customer deployments." |
 | Button       | "Email me", which opens the visitor's email app                                                                                        |
 | Availability | "Available now, in Bengaluru or remote in India"                                                                                       |
-| Picture      | One light that becomes the lights of the whole Earth, then one light again, without end                                                |
-| Count        | A line at the bottom left: "It starts with one person.", then a number that grows to "8 billion people"                                |
+| Picture      | The whole Earth, which turns, becomes one light, then grows into the whole Earth again, without end                                    |
+| Count        | A line at the bottom left: "8 billion people", then "It starts with one person." and a number that grows back                          |
 | Pause button | Small, at the bottom right                                                                                                             |
 
 From 768 px wide, the words are on the left and the Earth on the right, in a section at least as
@@ -25,7 +26,8 @@ dark, in both themes.
 
 ## The animation
 
-One loop lasts 14 seconds. These are the times within it:
+One loop lasts 14 seconds. A visit begins at 5.7 seconds, on the whole Earth. These are the times
+within the loop:
 
 | Time    | Picture                                                                   | Count                      |
 | ------- | ------------------------------------------------------------------------- | -------------------------- |
@@ -76,12 +78,16 @@ A new version of the hero must keep these, unless a decision record changes one.
 - It draws only while the hero is on screen and the tab is in front. After a gap, it goes on from the
   same picture.
 - Pausing keeps the picture. Playing goes on from there.
+- It stops while a page the visitor chose is opening.
+- On a slow device it draws less often, at the same speed, so it uses at most a third of the time.
 - It draws at the screen's sharpness, up to 2 pixels per CSS pixel.
 
 **Tests that hold this in place**
 
 - `src/lib/motion/globe.test.ts` compares every dot, colour and caption with a saved copy, at nine
   moments of the loop on two screen sizes.
+- `src/lib/motion/hero.test.ts` checks that the loop opens on the whole Earth, that React doesn't
+  start a second one, and that the built script is up to date.
 - `src/lib/motion/player.test.ts` checks playing, pausing, the still frame and the drawing size.
 
 If one of these fails, the hero looks or behaves differently. Update the saved copy
@@ -89,27 +95,30 @@ If one of these fails, the hero looks or behaves differently. Update the saved c
 
 ## How it works
 
-| File                                | Job                                                                                   |
-| ----------------------------------- | ------------------------------------------------------------------------------------- |
-| `src/content/home.ts` (`hero`)      | All the words                                                                         |
-| `src/components/home/hero.tsx`      | Layout and text. Rendered on the server, so the words are in the page's HTML          |
-| `src/components/home/globe.tsx`     | The canvas, the count and the pause button. Runs in the browser                       |
-| `src/components/home/use-player.ts` | Starts the loop when React is ready, and stops it when the visitor leaves the page    |
-| `src/lib/motion/player.ts`          | The clock: one drawing per screen refresh, only while the hero is on screen           |
-| `src/lib/motion/globe.ts`           | The drawing: camera, dots, daylight and count                                         |
-| `src/lib/motion/world.ts`           | Which grid points are land, from `src/content/world-map.json`                         |
-| `src/lib/motion/palette.ts`         | The colours, repeated from `globals.css` because a canvas can't read Tailwind classes |
+| File                                | Job                                                                                     |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `src/content/home.ts` (`hero`)      | All the words                                                                           |
+| `src/components/home/hero.tsx`      | Layout and text. Rendered on the server, so the words are in the page's HTML            |
+| `src/components/home/globe.tsx`     | The canvas, the count and the pause button. Runs in the browser                         |
+| `src/components/home/use-player.ts` | Hands the loop to React, and stops it when the visitor leaves the page                  |
+| `src/lib/motion/hero.ts`            | Starts the loop, and lets React take over one that is already running                   |
+| `src/lib/motion/hero-inline.ts`     | What the script in the HTML runs. `bun run hero:build` turns it into `hero-inline.json` |
+| `src/lib/motion/player.ts`          | The clock: one drawing per screen refresh, only while the hero is on screen             |
+| `src/lib/motion/globe.ts`           | The drawing: camera, dots, daylight and count                                           |
+| `src/lib/motion/world.ts`           | Which grid points are land, from `src/content/world-map.json`                           |
+| `src/lib/motion/palette.ts`         | The colours, repeated from `globals.css` because a canvas can't read Tailwind classes   |
 
 There is no video, image or animation library. The drawing code and its map are 3.3 KB compressed.
 
+After changing anything the hero draws with, run `bun run hero:build`.
+
 **What happens on a visit:**
 
-1. The HTML arrives with all the words. The browser shows them as soon as the page's styles load.
-2. The canvas is empty: there is nothing to see where the Earth will be.
-3. The page's JavaScript (about 190 KB compressed, nearly all of it React and Next.js) downloads and
-   starts.
-4. React takes over the page, and only then does the hero's code run and draw the first frame.
-5. The loop begins at 0 s, with one light.
+1. The HTML arrives with all the words and the hero's script.
+2. As soon as the styles load, the script draws the whole Earth, together with the first words.
+3. The rest of the JavaScript loads, and React takes over the running loop. Nothing on screen changes.
+
+After a page change inside the site, the script doesn't run: React starts the loop itself.
 
 ## Accessibility
 
@@ -118,22 +127,18 @@ There is no video, image or animation library. The drawing code and its map are 
 - With "reduce motion" on, the loop doesn't run. One still frame shows the whole Earth.
 - The pause button stops the loop (WCAG 2.2.2).
 
-## Speed today
+## Speed
 
-Measured on the branch's Vercel preview in headless Chromium on 2026-12-29, with an empty cache. The
+Measured on the branch's Vercel previews in headless Chromium on 2026-12-29, with an empty cache. The
 phone is simulated: a 390 × 844 screen, a processor slowed 4 times, and a slow 4G connection
-(1.6 Mbps, 150 ms delay). It was run five times; the desktop, on a normal connection, once.
+(1.6 Mbps, 150 ms delay). Times vary by a few tenths of a second between runs. A real phone hasn't
+been tested.
 
-| Moment after opening the page     | Desktop | Slow phone   |
-| --------------------------------- | ------- | ------------ |
-| Words appear                      | 0.4 s   | 1.4 to 1.6 s |
-| First light appears               | 0.5 s   | 3.2 to 3.6 s |
-| Whole Earth appears (5.7 s later) | 6.2 s   | 8.9 to 9.3 s |
+| Moment after opening the page | Before       | Now          |
+| ----------------------------- | ------------ | ------------ |
+| Slow phone: words             | 1.4 to 1.6 s | 1.3 to 2.0 s |
+| Slow phone: whole Earth       | about 9 s    | 1.1 to 1.8 s |
+| Desktop: whole Earth          | about 6 s    | 0.2 to 0.3 s |
 
-| Cost of one frame (16.7 ms available at 60 per second) | Desktop | Slow phone |
-| ------------------------------------------------------ | ------- | ---------- |
-| Typical                                                | 1.2 ms  | 4.7 ms     |
-| Slowest 1 in 20                                        | 2.3 ms  | 20.2 ms    |
-
-These are the times spent in the page's code. They leave out the graphics work the browser does
-afterwards. A real phone hasn't been tested.
+Before the change, one frame typically took 1.2 ms of the page's code on the desktop and 4.7 ms on the
+slow phone, out of 16.7 ms available at 60 frames per second.
