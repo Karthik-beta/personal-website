@@ -87,8 +87,8 @@ file fully before doing anything in this repo.
 | [0043](docs/decisions/0043-no-waiting.md)                        | The hero is drawn from the HTML before React and opens on the whole Earth; main pages fetched ahead; picture placeholders       |
 | [0044](docs/decisions/0044-later-tags-more-events.md)            | Tag Manager loads about 3 s after the page, with earlier clicks queued; new `section_view` and `demo_use` events                |
 | [0045](docs/decisions/0045-six-more-easter-eggs.md)              | Six more easter eggs (break, backup, your light, torch, SQL box, `page_karthik`); each loads only when found                    |
-| [0046](docs/decisions/0046-product-films.md)                     | Proposed: six product films, streamed with hls.js from the site, on the home page (replacing the tiles) and case studies        |
-| [0047](docs/decisions/0047-pictures-and-fetching-ahead.md)       | Proposed: AVIF first, six sizes, pictures come into focus from a tiny blurred copy; case studies fetched ahead too              |
+| [0046](docs/decisions/0046-product-films.md)                     | Six product films, streamed with hls.js from the site, on the home page (replacing the tiles) and case studies                  |
+| [0047](docs/decisions/0047-pictures-and-fetching-ahead.md)       | AVIF first, six sizes, pictures come into focus from a tiny blurred copy; case studies fetched ahead too                        |
 
 ## Conventions
 

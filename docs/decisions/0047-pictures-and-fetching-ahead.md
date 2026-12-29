@@ -1,6 +1,6 @@
 # 0047: How pictures load, and more fetched ahead
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Adds to: [0043](0043-no-waiting.md)
 

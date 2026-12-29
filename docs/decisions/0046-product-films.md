@@ -1,6 +1,6 @@
 # 0046: A short film for each product, streamed from the site
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Changes: [0038](0038-one-light.md) (the home page's zooming tiles)
 
