@@ -13,7 +13,7 @@ export function Work() {
       <Container className="grid gap-10 md:gap-14">
         <MarginGrid>
           <div className="grid max-w-[65ch] gap-2">
-            <h2 id="work-title" className="text-2xl font-semibold stretch-heading">
+            <h2 id="work-title" className="text-2xl font-medium tight-heading">
               {work.title}
             </h2>
             <p className="text-muted">{work.intro}</p>

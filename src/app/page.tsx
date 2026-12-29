@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { About } from "@/components/home/about";
-import { Chapters } from "@/components/home/chapters";
 import { Contact } from "@/components/home/contact";
+import { Dawn } from "@/components/home/dawn";
 import { Hero } from "@/components/home/hero";
 import { OpenSource } from "@/components/home/open-source";
-import { Work } from "@/components/home/work";
+import { Proof } from "@/components/home/proof";
+import { Showcase } from "@/components/home/showcase";
 import { JsonLd } from "@/components/site/json-ld";
 import { site } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
@@ -17,13 +17,17 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main id="content">
+    // Night, then day, then night again: the page follows the light (ADR 0038).
+    <main id="content" data-night>
       <JsonLd data={homeStructuredData()} />
       <Hero />
-      <Chapters />
-      <Work />
+      <Dawn />
+      <div data-theme="light" className="bg-paper text-ink">
+        <Showcase />
+        <Proof />
+      </div>
+      <Dawn dusk />
       <OpenSource />
-      <About />
       <Contact />
     </main>
   );

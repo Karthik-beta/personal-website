@@ -48,6 +48,7 @@ const securityHeaders = [
 // Pages that also have a Markdown version (src/lib/agent-docs.ts), and where it is served from.
 const markdownPages = [
   { source: "/", destination: "/md/index", markdown: "/index.md" },
+  { source: "/about", destination: "/md/about", markdown: "/about.md" },
   { source: "/resume", destination: "/md/resume", markdown: "/resume.md" },
   { source: "/open-source", destination: "/md/open-source", markdown: "/open-source.md" },
   { source: "/work/:slug([^/.]+)", destination: "/md/work/:slug", markdown: "/work/:slug.md" },

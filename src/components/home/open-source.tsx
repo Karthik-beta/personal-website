@@ -1,36 +1,57 @@
-import { Timesheet } from "@/components/open-source/timesheet";
+import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
-import { getOpenSource, timesheetWeeks } from "@/lib/open-source";
-import { homeTeaser } from "@/lib/open-source/words";
-import { MarginGrid } from "./margin-grid";
+import { cn } from "@/lib/cn";
+import { formatDay, getOpenSource } from "@/lib/open-source";
+import { homeTeaser, lights } from "@/lib/open-source/words";
 
-/** Home teaser for /open-source: one sentence built from the data, and the activity grid. */
+/**
+ * The way to /open-source: one light per contribution, coming on as the reader scrolls. Every
+ * number, name and light comes from the live data, so it grows by itself.
+ */
 export async function OpenSource() {
   const data = await getOpenSource();
+  const all = lights(data);
+  const { title, sentence, latest } = homeTeaser(data);
   return (
-    <section id="open-source" aria-labelledby="open-source-title" className="pb-16 lg:pb-24">
-      <Container className="grid gap-6">
-        <MarginGrid>
-          <div className="grid max-w-[65ch] gap-2">
-            <h2 id="open-source-title" className="text-2xl font-semibold stretch-heading">
-              {home.openSource.title}
-            </h2>
-            <p>{homeTeaser(data)}</p>
-          </div>
-        </MarginGrid>
-        <MarginGrid>
-          {/* -ml-1 takes back the grid's 4 px edge spacing, so the labels line up. */}
-          <div className="-ml-1">
-            <Timesheet weeks={timesheetWeeks(data)} today={data.today} />
-          </div>
-        </MarginGrid>
-        <MarginGrid>
-          <TextLink href="/open-source" kind="action">
+    <section id="open-source" aria-labelledby="open-source-title" className="pb-20 lg:pb-32">
+      <Container className="grid items-center gap-x-24 gap-y-10 md:grid-cols-2">
+        <div className="grid justify-items-start gap-5">
+          <h2 id="open-source-title" className="text-3xl font-medium tight-heading">
+            {title}
+          </h2>
+          <p className="max-w-[30rem] text-muted">{sentence}</p>
+          {latest && (
+            <p className="max-w-[30rem]">
+              {home.openSource.latest} {latest.title}{" "}
+              <span className="text-muted">
+                ({latest.project}, {formatDay(latest.date, data.today)})
+              </span>
+            </p>
+          )}
+          <TextLink href="/open-source" kind="action" data-track="open_source_open">
             {home.openSource.link}
           </TextLink>
-        </MarginGrid>
+        </div>
+        {/* A shortcut for the mouse. Keyboards and screen readers get the link above, and every
+            contribution by name on the page itself. */}
+        <div aria-hidden className="lights-on flex flex-wrap gap-2 md:gap-3">
+          {all.map((light, i) => (
+            <Link
+              key={light.id}
+              href={`/open-source#${light.id}`}
+              tabIndex={-1}
+              prefetch={false}
+              title={`${light.project}: ${light.title}`}
+              style={{ "--i": i / all.length } as React.CSSProperties}
+              className={cn(
+                "size-7 rounded-full transition-[scale] duration-150 hover:scale-115 md:size-9",
+                light.merged ? "bg-lit" : "border-2 border-lit",
+              )}
+            />
+          ))}
+        </div>
       </Container>
     </section>
   );

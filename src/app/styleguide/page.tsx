@@ -76,7 +76,7 @@ function Section({
       className="grid gap-8 border-t border-rule pt-12"
     >
       <div className="grid max-w-[65ch] gap-2">
-        <h2 id={`${id}-title`} className="text-2xl font-semibold stretch-heading">
+        <h2 id={`${id}-title`} className="text-2xl font-medium tight-heading">
           {title}
         </h2>
         {intro && <p className="text-muted">{intro}</p>}
@@ -98,7 +98,7 @@ function Specimen({
   return (
     <div className="grid gap-4">
       <div className="grid gap-1">
-        <h3 className="text-xl font-semibold stretch-title">{title}</h3>
+        <h3 className="text-xl font-medium tight-title">{title}</h3>
         {note && <p className="max-w-[65ch] text-sm text-muted">{note}</p>}
       </div>
       {children}
@@ -114,7 +114,7 @@ function ThemePair({ children }: { children: React.ReactNode }) {
         <div
           key={theme}
           data-theme={theme}
-          className="grid min-w-0 content-start gap-4 rounded-control border border-rule bg-paper p-5 text-ink sm:p-6"
+          className="grid min-w-0 content-start gap-4 rounded-media border border-rule bg-paper p-5 text-ink sm:p-6"
         >
           <p className="text-xs text-muted">{theme === "light" ? "Light" : "Dark"}</p>
           {children}
@@ -183,7 +183,7 @@ export default function StyleguidePage() {
     <main id="content" className="py-16 lg:py-24">
       <Container className="grid gap-16">
         <header className="grid max-w-[65ch] gap-4">
-          <h1 className="text-3xl font-semibold stretch-heading">Styleguide</h1>
+          <h1 className="text-3xl font-medium tight-heading">Styleguide</h1>
           <p className="text-lg">
             The design tokens and components of karthik.nz, rendered from the same code as the site.
             The reasoning behind each choice is in the{" "}
@@ -496,7 +496,7 @@ export default function StyleguidePage() {
           >
             <div className="grid gap-10">
               <TimeRow when="2017 – 2023">
-                <h4 className="mb-2 text-xl font-semibold stretch-title">Customers first</h4>
+                <h4 className="mb-2 text-xl font-medium tight-title">Customers first</h4>
                 <p>
                   Talking to customers got me interested in the problems behind what they were
                   asking for. I wanted to understand how a solution worked and learn to build it
@@ -504,7 +504,7 @@ export default function StyleguidePage() {
                 </p>
               </TimeRow>
               <TimeRow when="June 2023 – May 2025">
-                <h4 className="mb-2 text-xl font-semibold stretch-title">
+                <h4 className="mb-2 text-xl font-medium tight-title">
                   Learning to ship at Getin Solutions
                 </h4>
                 <p>

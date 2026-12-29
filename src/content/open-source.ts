@@ -16,6 +16,9 @@ export type Library = {
 };
 
 export const openSource = {
+  title: (merged: number) =>
+    `${merged} ${merged === 1 ? "light" : "lights"} I switched on in other people’s software`,
+  lead: "Each full light is a change that a project’s own team read and accepted. The hollow ones are waiting for an answer. Pick one. This page updates from GitHub every hour.",
   /** The page's meta description, and its summary in llms.txt. */
   description:
     "Libraries Karthik Parameshwara maintains, pull requests and issue reports to other projects, security credits, and daily activity, live from GitHub and the package registries.",
@@ -44,10 +47,17 @@ export const openSource = {
     "https://github.com/seppemans/businesstimedelta/issues/13",
   ],
   /** How a repository is named in running text, where its slug would read oddly. */
-  projectNames: { "deepset-ai/haystack": "Haystack", "SigNoz/signoz": "SigNoz" } as Record<
-    string,
-    string
-  >,
+  projectNames: {
+    "Arize-ai/phoenix": "Phoenix",
+    "BurntSushi/jiff": "Jiff",
+    "SigNoz/signoz": "SigNoz",
+    "deepset-ai/haystack": "Haystack",
+    "juspay/superposition": "Superposition",
+    "libracoder/kiri": "Kiri",
+    "maximhq/bifrost": "Bifrost",
+    "pingdotgg/t3code": "T3 Code",
+    "zed-industries/zed": "Zed",
+  } as Record<string, string>,
   libraries: [
     {
       name: "workclock",

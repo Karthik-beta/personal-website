@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [openSource, notes] = await Promise.all([getOpenSource(), getNotes()]);
   return [
     { url: site.url, lastModified: site.updated },
+    { url: `${site.url}/about`, lastModified: site.updated },
     { url: `${site.url}/resume`, lastModified: resume.updated },
     { url: `${site.url}/open-source`, lastModified: lastActivity(openSource) },
     ...caseStudies.map((study) => ({

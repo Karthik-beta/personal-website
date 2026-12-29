@@ -1,9 +1,7 @@
-// The home page's words. Facts only from the approved story and the projects' own READMEs. The
-// components in src/components/home render them, and /index.md is built from them.
+// The words on the home and About pages (ADR 0038). Facts only from the approved story, the founder
+// resume and the projects' own READMEs. src/components/home renders them, and /index.md and
+// /about.md are built from them.
 import { ariaFlow } from "@/content/case-studies";
-
-/** A sentence that opens with a bold run: "**30+ customer deployments** across two companies". */
-export type Lead = { strong: string; rest: string };
 
 /** [ISO date, label] for a <time> element. */
 export type When = [string, string];
@@ -38,35 +36,93 @@ const gh = (repo: string) => `https://github.com/Karthik-beta/${repo}`;
 
 export const home = {
   hero: {
-    margin: "Now",
-    tagline: {
-      before: "I build ",
-      nowrap: "backend-heavy",
-      after: " products and see them through to production.",
-    },
-    facts: [
-      { label: "Role", value: "Software engineer, full-stack, backend-leaning" },
-      { label: "Experience", value: "3+ years" },
-      { label: "Availability", value: "Available now" },
-      { label: "Location", value: "Bengaluru, or remote in India" },
+    /** Two lines, broken where a reader would pause. */
+    headline: ["It’s always daytime for someone.", "I want to build for all of them."],
+    lead: "I’m a full-stack engineer. I was the only engineer at two companies, and took their software to 30+ customer deployments.",
+    action: "Email me",
+    availability: "Available now, in Bengaluru or remote in India",
+    /** Under the headline while the Earth is a single light, before the count begins. */
+    firstLight: "It starts with one person.",
+    picture:
+      "One point of light grows into the lights of the whole Earth, then the Earth becomes one point of light again.",
+  },
+
+  showcase: {
+    title: "I build one thing. Then a bigger one.",
+    picture:
+      "Small tiles build a picture of each project. Each finished picture becomes one tile of the next.",
+    /** In the order of the pictures in src/lib/motion/tiles.ts. */
+    projects: [
       {
-        label: "Stack",
-        value:
-          "TypeScript, Node.js, NestJS, Next.js, React, PostgreSQL, Docker. Also Python and Rust.",
-        wide: true,
+        name: "Aria",
+        text: "A business system I built from an empty repo. Customers still use it.",
+        link: { href: "/work/aria", label: "See how I built it" },
+      },
+      {
+        name: "workclock",
+        text: "Counts working hours in any time zone. Free for any developer to use.",
+        link: { href: "/work/workclock", label: "See how I built it" },
+      },
+      {
+        name: "Blinkql",
+        text: "Opens a data file in your browser and answers questions about it.",
+        link: { href: "/work/blinkql", label: "See how I built it" },
+      },
+      {
+        name: "Bellrope",
+        text: "A pager that keeps messaging people until someone answers. Not released yet.",
+        link: { href: gh("bellrope"), label: "See the code" },
+      },
+      {
+        name: "Next",
+        text: "I haven’t built for 8 billion people yet. That’s the job I want.",
+        link: { href: "/#contact", label: "Get in touch" },
       },
     ],
-    actions: { resume: "View resume", email: "Email me", github: "GitHub", linkedin: "LinkedIn" },
-    highlightsTitle: "Highlights",
-    highlights: [
-      { strong: "30+ customer deployments", rest: " across two companies" },
-      { strong: "Co-founded Pivotr", rest: " and built core modules of its ERP, Aria" },
-      {
-        strong: "An open-source library",
-        rest: ", workclock, published for Rust, Python and JavaScript",
-      },
-    ] satisfies Lead[],
   },
+
+  proof: {
+    title: ["Building it is half the job.", "Keeping it alive is the other half."],
+    pager: {
+      title: "It will break while you sleep",
+      text: "So I’m building Bellrope, a free pager for any team in the world. It isn’t released yet.",
+    },
+    database: {
+      title: "Someone will delete the database",
+      text: "A client’s IT team once did, by accident. This is a simulation of that day.",
+    },
+    hours: {
+      title: "Your customers are in other time zones",
+      text: "That makes simple questions hard. Try this one.",
+    },
+    race: {
+      title: "The faster option isn’t always better",
+      text: "I had to choose one of these. This is the real gap in speed.",
+    },
+  },
+
+  openSource: {
+    /** All filled from the live data (src/lib/open-source/words.ts). */
+    title: (merged: number) => `${merged} of my changes are in software other people built`,
+    sentence: (projects: string, waiting: number) =>
+      `Teams behind projects like ${projects} read my code and said yes.` +
+      `${waiting ? ` ${waiting} more ${waiting === 1 ? "is" : "are"} waiting for an answer.` : ""}`,
+    latest: "Latest:",
+    link: "Pick a light, or see them all",
+  },
+
+  facts: [
+    { label: "Role", value: "Full-stack software engineer, AI-native" },
+    { label: "Experience", value: "3+ years" },
+    { label: "Availability", value: "Available now" },
+    { label: "Location", value: "Bengaluru, or remote in India" },
+    {
+      label: "Stack",
+      value:
+        "TypeScript, Node.js, NestJS, React, Next.js, PostgreSQL, Docker. Also Python and Rust.",
+      wide: true,
+    },
+  ],
 
   chapters: {
     title: "How I got here",
@@ -124,7 +180,7 @@ export const home = {
         from: ["2026-09", "September 2026"],
         blocks: [
           "Since leaving Pivotr I’ve been building in public: workclock, a library for business-time calculations in Rust, Python and JavaScript; Job Matcher, a self-hosted tool that reads job boards and scores each listing against my resume; and Blinkql, an in-browser SQL workbench, still early, with its first outside contributors.",
-          "Next, I’m looking for a full-stack role with a backend focus at a product company or scale-up, where I can own features end to end and learn from engineers better than me.",
+          "Next, I want a full-stack role on a team building something ambitious, with real ownership from day one: from the data model to the customer’s support call.",
         ],
       },
     ] satisfies Chapter[],
@@ -208,17 +264,11 @@ export const home = {
     ] satisfies Project[],
   },
 
-  openSource: {
-    title: "Open source",
-    /** Filled from the live data (src/lib/open-source/words.ts). */
-    sentence: (libraries: string, projects: string | null) =>
-      `I maintain ${libraries}, published on npm, PyPI and crates.io` +
-      `${projects ? `, and send fixes to projects such as ${projects}` : ""}.`,
-    link: "See open-source work",
-  },
-
   about: {
     title: "About",
+    /** The page's meta description, and its summary in llms.txt. */
+    description:
+      "How Karthik Parameshwara got here: two companies, 30+ customer deployments, and the projects built along the way.",
     photoAlt: "Karthik Parameshwara",
     story:
       "I started building in college, around 2020, because I wanted to earn some money: first Fiesta Styles, a fashion dropshipping store on Wix, then a movies and shows website on WordPress. That’s when I found I liked building software, and my marketing jobs had given me ideas I needed deeper technical knowledge to build. Now I talk to users before I write code, keep designs simple, make them hard to break, and stay with what I ship after launch. Outside work, I build side projects, still play football and go running regularly.",
@@ -236,8 +286,14 @@ export const home = {
   },
 
   contact: {
-    title: "Contact",
-    lead: "I’m available now. The fastest way to reach me is email.",
-    actions: { resume: "View resume", linkedin: "LinkedIn", github: "GitHub", x: "X" },
+    title: "The sun is up somewhere. Let’s build.",
+    lead: "I love taking an idea from nothing to something people use every day. I want the next one to reach the whole world.",
+    actions: {
+      email: "Email me",
+      resume: "Resume",
+      github: "GitHub",
+      linkedin: "LinkedIn",
+      x: "X",
+    },
   },
 };

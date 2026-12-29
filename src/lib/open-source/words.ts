@@ -14,13 +14,51 @@ export const registries = [
 const list = (items: string[]) =>
   new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(items);
 
-/** The home page's sentence: the libraries, and the first few projects sent fixes. */
+/** How a repository is named in running text: "Haystack", "zed". */
+export const projectName = (repo: string) =>
+  openSource.projectNames[repo] ?? repo.split("/")[1] ?? repo;
+
+export type Light = {
+  /** Its anchor on /open-source. */
+  id: string;
+  project: string;
+  title: string;
+  url: string;
+  merged: boolean;
+  /** YYYY-MM-DD: when it was merged, or opened. */
+  date: string;
+};
+
+/** One light per pull request, oldest first: the order they came on. */
+export function lights(data: OpenSourceData): Light[] {
+  return data.contributions
+    .flatMap((repo) =>
+      repo.pullRequests.map((pr) => ({
+        id: `pr-${repo.repo.replace("/", "-")}-${pr.url.split("/").at(-1)}`,
+        project: projectName(repo.repo),
+        title: pr.title,
+        url: pr.url,
+        merged: pr.state === "merged",
+        date: pr.date,
+      })),
+    )
+    .toSorted((a, b) => a.date.localeCompare(b.date));
+}
+
+/** The home page's words about the lights, all counted from the data. */
 export function homeTeaser(data: OpenSourceData) {
-  const libraries = list(openSource.libraries.map((library) => library.name));
-  const projects = data.contributions
+  const all = lights(data);
+  const merged = all.filter((light) => light.merged);
+  const known = data.contributions
+    .filter((repo) => repo.pullRequests.some((pr) => pr.state === "merged"))
+    .toSorted((a, b) => b.stars - a.stars)
     .slice(0, 3)
-    .map((repo) => openSource.projectNames[repo.repo] ?? repo.repo.split("/")[1]);
-  return home.openSource.sentence(libraries, projects.length > 0 ? list(projects) : null);
+    .map((repo) => projectName(repo.repo));
+  return {
+    title: home.openSource.title(merged.length),
+    sentence: home.openSource.sentence(list(known), all.length - merged.length),
+    latest: merged.at(-1) ?? null,
+  };
 }
 
 /** Days between two YYYY-MM-DD dates. */

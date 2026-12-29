@@ -61,7 +61,7 @@ function Section({ id, title, section }: { id: string; title: string; section: C
   return (
     <MarginGrid className="border-t border-rule pt-8">
       <section aria-labelledby={id} className="grid max-w-[65ch] gap-4">
-        <h2 id={id} className="text-xl font-semibold stretch-title">
+        <h2 id={id} className="text-xl font-medium tight-title">
           {title}
         </h2>
         {section.paragraphs?.map((text) => (
@@ -116,7 +116,7 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
       <Container className="grid gap-10 md:gap-12">
         <MarginGrid>
           <TextLink
-            href="/#work"
+            href="/about#work"
             kind="action"
             icon={<ArrowLeft aria-hidden size={18} strokeWidth={1.75} />}
           >
@@ -148,7 +148,7 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
         >
           <header className="grid max-w-[65ch] gap-6">
             <div className="grid gap-3">
-              <h1 className="text-3xl font-semibold stretch-heading">{study.title}</h1>
+              <h1 className="text-3xl font-medium tight-heading">{study.title}</h1>
               <p className="text-lg">{study.summary}</p>
             </div>
             <MetaList
@@ -179,7 +179,7 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
 
         <MarginGrid className="border-t border-rule pt-8">
           <section aria-labelledby="keep-reading" className="grid max-w-[65ch] gap-6">
-            <h2 id="keep-reading" className="text-xl font-semibold stretch-title">
+            <h2 id="keep-reading" className="text-xl font-medium tight-title">
               Keep reading
               <TrackView
                 event="case_study_read"

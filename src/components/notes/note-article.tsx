@@ -55,7 +55,7 @@ export function NoteArticle({
           <header
             className={cn("grid gap-4", note.layout === "essay" ? "max-w-[36rem]" : "max-w-[65ch]")}
           >
-            <h1 className="text-3xl font-semibold stretch-heading">{note.title}</h1>
+            <h1 className="text-3xl font-medium tight-heading">{note.title}</h1>
             <p className="text-lg">{note.summary}</p>
             <NoteTags tags={note.tags} />
             {study && (
@@ -82,7 +82,7 @@ export function NoteArticle({
         {!draft && (
           <MarginGrid className="border-t border-rule pt-8">
             <section aria-labelledby="keep-reading" className="grid max-w-[65ch] gap-6">
-              <h2 id="keep-reading" className="text-xl font-semibold stretch-title">
+              <h2 id="keep-reading" className="text-xl font-medium tight-title">
                 Keep reading
               </h2>
               {onward.length > 0 && (

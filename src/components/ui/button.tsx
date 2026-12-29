@@ -20,7 +20,7 @@ export function buttonClasses(
     "transition-[color,background-color,border-color] duration-120 ease-out active:translate-y-px data-[state=active]:translate-y-px",
     "data-[state=focus]:outline-2 data-[state=focus]:outline-offset-3 data-[state=focus]:outline-accent",
     variant === "primary" &&
-      "bg-accent text-on-accent hover:bg-accent-hover data-[state=active]:bg-accent-hover data-[state=hover]:bg-accent-hover",
+      "bg-lit text-on-lit hover:bg-lit-hover data-[state=active]:bg-lit-hover data-[state=hover]:bg-lit-hover",
     variant === "quiet" &&
       "border border-rule-strong text-ink hover:bg-band data-[state=active]:bg-band data-[state=hover]:bg-band",
     className,

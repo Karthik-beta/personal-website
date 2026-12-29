@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { MarginGrid } from "@/components/home/margin-grid";
+import { LightBoard } from "@/components/open-source/light-board";
 import { Contributions, Credits, LibraryEntry } from "@/components/open-source/sections";
 import { Timesheet } from "@/components/open-source/timesheet";
 import { JsonLd } from "@/components/site/json-ld";
 import { Container } from "@/components/ui/container";
 import { openSource } from "@/content/open-source";
 import { activitySummary, getOpenSource, lastActivity, timesheetWeeks } from "@/lib/open-source";
-import { contributionTotals, creditTotals, fetchedAt } from "@/lib/open-source/words";
+import {
+  contributionTotals,
+  creditTotals,
+  fetchedAt,
+  lights,
+  projectName,
+  reviewTime,
+  stars,
+} from "@/lib/open-source/words";
 import { site } from "@/lib/site";
 import { openSourceStructuredData } from "@/lib/structured-data";
 
@@ -38,24 +47,38 @@ export default async function OpenSourcePage() {
   const at = fetchedAt(data.fetchedAt);
   const credits = data.credits ?? { advisories: [], coAuthored: [] };
   const credited = creditTotals(data);
+  const all = lights(data);
+  const merged = all.filter((light) => light.merged);
+  const board = data.contributions
+    .filter((repo) => repo.pullRequests.length > 0)
+    .map((repo) => {
+      const when = new Map(repo.pullRequests.map((pr) => [pr.url, reviewTime(pr, data.today)]));
+      return {
+        name: projectName(repo.repo),
+        stars: stars(repo.stars),
+        lights: all.flatMap((light) => {
+          const words = when.get(light.url);
+          return words ? [{ ...light, when: words }] : [];
+        }),
+      };
+    })
+    .toSorted((a, b) => b.lights.length - a.lights.length);
 
   return (
-    <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+    <main id="content" data-night className="pt-8 pb-16 lg:pt-12 lg:pb-24">
       <JsonLd data={openSourceStructuredData({ description, updated: lastActivity(data) })} />
       <Container className="grid gap-12 md:gap-16">
-        <MarginGrid>
-          <header className="grid max-w-[65ch] gap-3">
-            <h1 className="text-3xl font-semibold stretch-heading">Open source</h1>
-            <p className="text-lg">
-              Two libraries I maintain, the fixes and issue reports I&rsquo;ve sent to other
-              people&rsquo;s projects, and the days I&rsquo;ve shipped.
-            </p>
-          </header>
-        </MarginGrid>
+        <header className="grid gap-4">
+          <h1 className="max-w-[15em] text-3xl font-medium tight-heading">
+            {openSource.title(merged.length)}
+          </h1>
+          <p className="max-w-[60ch] text-lg text-muted">{openSource.lead}</p>
+        </header>
+        <LightBoard projects={board} latest={merged.at(-1)?.id ?? ""} />
 
         <section aria-labelledby="libraries" className="grid gap-6">
           <MarginGrid>
-            <h2 id="libraries" className="text-2xl font-semibold stretch-heading">
+            <h2 id="libraries" className="text-2xl font-medium tight-heading">
               Libraries
             </h2>
           </MarginGrid>
@@ -69,11 +92,11 @@ export default async function OpenSourcePage() {
         <section aria-labelledby="contributions" className="grid gap-6">
           <MarginGrid>
             <div className="grid max-w-[65ch] gap-2">
-              <h2 id="contributions" className="text-2xl font-semibold stretch-heading">
+              <h2 id="contributions" className="text-2xl font-medium tight-heading">
                 Contributions to other projects
               </h2>
               <p className="text-muted">
-                Pull requests I&rsquo;ve opened (squares) and issues I&rsquo;ve filed (circles) on
+                Pull requests I&rsquo;ve opened (round) and issues I&rsquo;ve filed (square) on
                 other people&rsquo;s projects, newest first, with their status on GitHub.
               </p>
               <p>{contributionTotals(data)}</p>
@@ -86,7 +109,7 @@ export default async function OpenSourcePage() {
           <section aria-labelledby="credits" className="grid gap-6">
             <MarginGrid>
               <div className="grid max-w-[65ch] gap-2">
-                <h2 id="credits" className="text-2xl font-semibold stretch-heading">
+                <h2 id="credits" className="text-2xl font-medium tight-heading">
                   Credits
                 </h2>
                 <p className="text-muted">
@@ -102,7 +125,7 @@ export default async function OpenSourcePage() {
 
         <section aria-labelledby="activity" className="grid gap-6">
           <MarginGrid>
-            <h2 id="activity" className="text-2xl font-semibold stretch-heading">
+            <h2 id="activity" className="text-2xl font-medium tight-heading">
               Activity
             </h2>
           </MarginGrid>

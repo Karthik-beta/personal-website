@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { TimeRow } from "@/components/site/time-row";
+import { cn } from "@/lib/cn";
 import type { Note } from "@/lib/notes";
 import { NoteTags, NoteWhen } from "./note-meta";
 
 /**
- * Notes as entries in the time margin (ADR 0033, layout A): the date and reading time on the
- * left, the title, summary and tags on the right, newest first.
+ * Notes newest first (ADR 0033): the date and reading time on the left, the title, summary and
+ * tags on the right. On the Notes page the newest one is set larger.
  */
 export function NoteList({
   notes,
@@ -19,28 +19,37 @@ export function NoteList({
 }) {
   const Heading = `h${headingLevel}` as const;
   return (
-    <ol className="grid gap-8">
-      {notes.map((note) => (
-        <li key={note.slug}>
-          <TimeRow when={<NoteWhen note={note} />}>
-            <article className="grid gap-2">
-              <Heading className="text-xl font-semibold stretch-title">
-                <Link
-                  href={`/notes/${note.slug}`}
-                  data-track="note_open"
-                  data-track-placement={placement}
-                  className="text-ink decoration-2 underline-offset-[0.2em] hover:underline"
-                >
-                  {note.title}
-                </Link>
-                {note.status === "draft" && (
-                  <span className="ml-3 align-middle text-xs font-normal text-muted">Draft</span>
-                )}
-              </Heading>
-              <p className="text-muted">{note.summary}</p>
-              <NoteTags tags={note.tags} />
-            </article>
-          </TimeRow>
+    <ol>
+      {notes.map((note, i) => (
+        <li
+          key={note.slug}
+          className="grid gap-x-10 gap-y-2 border-t border-rule py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]"
+        >
+          <div className="pt-1 text-sm text-muted">
+            <NoteWhen note={note} />
+          </div>
+          <article className="grid max-w-[46rem] gap-2">
+            <Heading
+              className={cn(
+                "font-medium tight-title",
+                headingLevel === 2 && i === 0 ? "text-2xl" : "text-xl",
+              )}
+            >
+              <Link
+                href={`/notes/${note.slug}`}
+                data-track="note_open"
+                data-track-placement={placement}
+                className="text-ink decoration-2 underline-offset-[0.2em] hover:underline"
+              >
+                {note.title}
+              </Link>
+              {note.status === "draft" && (
+                <span className="ml-3 align-middle text-xs font-normal text-muted">Draft</span>
+              )}
+            </Heading>
+            <p className="text-muted">{note.summary}</p>
+            <NoteTags tags={note.tags} />
+          </article>
         </li>
       ))}
     </ol>

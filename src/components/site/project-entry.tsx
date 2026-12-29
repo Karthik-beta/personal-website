@@ -41,7 +41,7 @@ export function ProjectEntry({
   return (
     <article className={cn("grid gap-2", framed && "border-t border-rule py-6")}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="text-xl font-semibold stretch-title">
+        <h3 className="text-xl font-medium tight-title">
           {href ? (
             <Link
               href={href}

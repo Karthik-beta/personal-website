@@ -64,7 +64,7 @@ const call = async (name: string, args?: Record<string, unknown>) => {
 };
 
 const profile = await call("get_profile");
-for (const value of [site.name, site.email, ...home.hero.facts.map((fact) => fact.value)]) {
+for (const value of [site.name, site.email, ...home.facts.map((fact) => fact.value)]) {
   check(profile.includes(value), `get_profile lacks "${value}"`);
 }
 

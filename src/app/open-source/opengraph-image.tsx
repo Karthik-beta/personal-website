@@ -1,7 +1,7 @@
 import { ogSize, renderOgImage } from "@/lib/og";
 import { site } from "@/lib/site";
 
-// Look v1. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
+// Look v2. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
 // cache by URL: bump this when og.tsx or this picture's text changes.
 export const alt = `Open source work by ${site.name}: workclock and fiscalclock, and fixes sent to other projects.`;
 export const size = ogSize;

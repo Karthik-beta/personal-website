@@ -1,50 +1,48 @@
-import { FileText } from "lucide-react";
-import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons/brand";
-import { AskAi, McpConnect } from "@/components/site/ask-ai";
+import Image from "next/image";
 import { CopyEmail } from "@/components/site/copy-email";
-import { ButtonLink } from "@/components/ui/button";
+import { LocalTime } from "@/components/site/local-time";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
-import { askAi } from "@/content/ask-ai";
 import { home } from "@/content/home";
 import { site } from "@/lib/site";
-import { MarginGrid } from "./margin-grid";
+import { getWorkingPeriods } from "@/lib/working-hours";
+import photo from "../../../assets/photo/karthik-parameshwara-square.jpg";
 
-export function Contact() {
-  const { contact } = home;
+export async function Contact() {
+  const { contact, about } = home;
+  const periods = await getWorkingPeriods();
   return (
-    <section id="contact" aria-labelledby="contact-title" className="pb-8">
-      <Container>
-        <MarginGrid className="border-t border-rule pt-10">
-          <div className="grid max-w-[60ch] gap-6">
-            <div className="grid gap-2">
-              <h2 id="contact-title" className="text-2xl font-semibold stretch-heading">
-                {contact.title}
-              </h2>
-              <p className="text-lg">{contact.lead}</p>
-            </div>
-            <CopyEmail email={site.email} />
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <ButtonLink href={site.resume}>
-                <FileText aria-hidden size={18} strokeWidth={1.75} />
-                {contact.actions.resume}
-              </ButtonLink>
-              <TextLink href={site.links.linkedin} kind="action" icon={<LinkedInIcon />}>
-                {contact.actions.linkedin}
-              </TextLink>
-              <TextLink href={site.links.github} kind="action" icon={<GitHubIcon />}>
-                {contact.actions.github}
-              </TextLink>
-              <TextLink href={site.links.x} kind="action" icon={<XIcon />}>
-                {contact.actions.x}
-              </TextLink>
-            </div>
-            <div className="grid gap-3">
-              <AskAi copy={askAi.home} />
-              <McpConnect />
-            </div>
+    <section id="contact" aria-labelledby="contact-title" className="pb-16 lg:pb-24">
+      <Container className="grid items-end gap-x-16 gap-y-8 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="order-1 grid gap-6 md:order-none">
+          <h2 id="contact-title" className="max-w-[12em] text-3xl font-medium tight-heading">
+            {contact.title}
+          </h2>
+          <p className="max-w-[33rem]">{contact.lead}</p>
+          <CopyEmail email={site.email} />
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
+            {[
+              { label: contact.actions.resume, href: site.resume },
+              { label: contact.actions.github, href: site.links.github },
+              { label: contact.actions.linkedin, href: site.links.linkedin },
+              { label: contact.actions.x, href: site.links.x },
+            ].map((link) => (
+              <li key={link.label}>
+                <TextLink href={link.href}>{link.label}</TextLink>
+              </li>
+            ))}
+          </ul>
+          <div>
+            <LocalTime periods={periods} />
           </div>
-        </MarginGrid>
+        </div>
+        <Image
+          src={photo}
+          alt={about.photoAlt}
+          sizes="(min-width: 768px) 220px, 130px"
+          placeholder="blur"
+          className="size-32 rounded-full md:size-55"
+        />
       </Container>
     </section>
   );

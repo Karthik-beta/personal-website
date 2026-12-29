@@ -35,7 +35,7 @@ function Chapter({
   return (
     <article className="grid gap-4">
       <header className="grid gap-1">
-        <h3 className="text-xl font-semibold stretch-title">{title}</h3>
+        <h3 className="text-xl font-medium tight-title">{title}</h3>
         {role && <p className="text-sm text-muted">{role}</p>}
       </header>
       {children}
@@ -50,7 +50,7 @@ export function Chapters() {
     <section aria-labelledby="story-title" className="pb-16 lg:pb-24">
       <Container className="grid gap-10 md:gap-14">
         <MarginGrid>
-          <h2 id="story-title" className="text-2xl font-semibold stretch-heading">
+          <h2 id="story-title" className="text-2xl font-medium tight-heading">
             {chapters.title}
           </h2>
         </MarginGrid>

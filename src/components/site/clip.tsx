@@ -14,7 +14,7 @@ type ClipProps = {
   height: number;
 };
 
-const videoClasses = "h-auto w-full rounded-control border border-rule bg-surface";
+const videoClasses = "h-auto w-full rounded-media border border-rule bg-surface";
 
 // Nothing downloads until play: preload="none" with a poster, so the page weight stays the same.
 function Video({

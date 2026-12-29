@@ -54,7 +54,7 @@ export function SiteHeader() {
         hidden && "-translate-y-full",
       )}
     >
-      <div className="mx-auto flex h-14 w-full max-w-[64rem] items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-[84rem] items-center gap-3 px-5 sm:px-8 lg:px-16">
         <Link
           href="/"
           aria-label={`${site.name}, home`}
@@ -82,7 +82,11 @@ export function SiteHeader() {
           </ul>
         </nav>
         <ThemeToggle />
-        <ButtonLink href={site.resume} aria-current={pathname === site.resume ? "page" : undefined}>
+        <ButtonLink
+          variant="quiet"
+          href={site.resume}
+          aria-current={pathname === site.resume ? "page" : undefined}
+        >
           <FileText aria-hidden size={18} strokeWidth={1.75} />
           Resume
         </ButtonLink>
