@@ -4,6 +4,7 @@ import { LightBoard } from "@/components/open-source/light-board";
 import { Contributions, Credits, OwnProjectEntry } from "@/components/open-source/sections";
 import { Timesheet } from "@/components/open-source/timesheet";
 import { JsonLd } from "@/components/site/json-ld";
+import { NightPage } from "@/components/site/night-page";
 import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { openSource } from "@/content/open-source";
@@ -66,7 +67,8 @@ export default async function OpenSourcePage() {
     .toSorted((a, b) => b.lights.length - a.lights.length);
 
   return (
-    <main id="content" data-night className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+    <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+      <NightPage />
       <JsonLd data={openSourceStructuredData({ description, updated: lastActivity(data) })} />
       <Container className="grid gap-12 md:gap-16">
         <header className="grid gap-4">

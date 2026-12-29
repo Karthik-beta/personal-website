@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SkipLink } from "@/components/site/skip-link";
 import { WarmUp } from "@/components/site/warm-up";
+import { pageLightScript } from "@/lib/page-light";
 import { nav, site } from "@/lib/site";
 import "./globals.css";
 
@@ -57,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${pageLightScript}` }} />
         {/* In the layout, not in metadata: each page's own `alternates` would replace it. */}
         <link
           rel="alternate"

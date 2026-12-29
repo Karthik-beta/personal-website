@@ -8,12 +8,6 @@ import { workLine, type Periods } from "@/lib/work-state";
 import { InlineScript } from "./inline-script";
 
 const FALLBACK = "Based in Bengaluru, India";
-const visitorTimeFormat = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-const visitorDayFormat = new Intl.DateTimeFormat("en-GB", { weekday: "long" });
 const bengaluruUtcOffsetMinutes = 5 * 60 + 30;
 
 function duration(minutes: number) {
@@ -23,7 +17,8 @@ function duration(minutes: number) {
 }
 
 function visitorTime(date: Date) {
-  const here = `It’s ${visitorTimeFormat.format(date)} on ${visitorDayFormat.format(date)} where you are`;
+  const time = date.toLocaleTimeString("en-GB", { timeStyle: "short" });
+  const here = `It’s ${time} on ${date.toLocaleDateString("en-GB", { weekday: "long" })} where you are`;
   const gap = bengaluruUtcOffsetMinutes + date.getTimezoneOffset();
   if (gap === 0) return `${here} too`;
   return `${here}, ${duration(Math.abs(gap))} ${gap > 0 ? "behind" : "ahead of"} Bengaluru`;
@@ -35,15 +30,15 @@ const formats: Record<Where, (date: Date) => string> = {
   visitor: visitorTime,
 };
 
-// Same output as bengaluruTime(), for the first paint before React hydrates. Keep the two in sync.
-const scriptFormat = `function(d){var z="Asia/Kolkata";return "It\\u2019s "+new Intl.DateTimeFormat("en-GB",{timeZone:z,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d)+" on "+new Intl.DateTimeFormat("en-GB",{timeZone:z,weekday:"long"}).format(d)+" in Bengaluru"}`;
-
 function subscribe(onChange: () => void) {
   const timer = window.setInterval(onChange, 30_000);
   return () => window.clearInterval(timer);
 }
 
-const zones: Record<Where, string | undefined> = { bengaluru: "Asia/Kolkata", visitor: undefined };
+const zones: Record<Where, "Asia/Kolkata" | undefined> = {
+  bengaluru: "Asia/Kolkata",
+  visitor: undefined,
+};
 
 /** "It's 14:20 on Tuesday in Bengaluru", or the visitor's own time once tapped. Shows a static
  *  fallback until the browser knows the time. With `periods` (ADR 0034), a line under it says
@@ -95,7 +90,7 @@ export function LocalTime({ className, periods }: { className?: string; periods?
         {announced}
       </span>
       <InlineScript
-        html={`(function(){var n=document.getElementById(${JSON.stringify(id)});if(n)n.textContent=(${scriptFormat})(new Date())})()`}
+        html={`(function(){var n=document.getElementById(${JSON.stringify(id)});if(n)n.textContent=(${bengaluruTime.toString()})(new Date())})()`}
       />
       {periods && (
         <div className="mt-2 grid gap-0.5 text-xs">

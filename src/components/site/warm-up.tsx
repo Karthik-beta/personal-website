@@ -23,9 +23,15 @@ export function WarmUp({
     if (connection?.saveData || speed.endsWith("2g")) return;
 
     let timer = 0;
+    // One page at a time, so a tap never waits behind all of them.
+    const queue = [...pages];
     const warm = () => {
       timer = window.setTimeout(() => {
-        for (const page of pages) router.prefetch(page, { kind: "full" });
+        const page = queue.shift();
+        if (page) {
+          router.prefetch(page, { kind: "full" });
+          return warm();
+        }
         if (!image || speed !== "4g") return;
         const picture = new Image();
         picture.fetchPriority = "low";

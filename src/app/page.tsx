@@ -8,6 +8,7 @@ import { OpenSource } from "@/components/home/open-source";
 import { Proof } from "@/components/home/proof";
 import { Showcase } from "@/components/home/showcase";
 import { JsonLd } from "@/components/site/json-ld";
+import { NightPage } from "@/components/site/night-page";
 import { WarmUp } from "@/components/site/warm-up";
 import { site } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
@@ -22,7 +23,8 @@ export default function Home() {
   const { src, srcSet, sizes } = getImageProps({ ...helloImage, alt: "" }).props;
   return (
     // Night, then day, then night again: the page follows the light (ADR 0038).
-    <main id="content" data-night>
+    <main id="content">
+      <NightPage />
       <JsonLd data={homeStructuredData()} />
       <Hero />
       <Dawn />

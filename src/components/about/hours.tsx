@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type Hour = "dawn" | "day" | "night" | "sunrise";
 
@@ -9,6 +9,14 @@ export type Hour = "dawn" | "day" | "night" | "sunrise";
 export function Hours({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const [hour, setHour] = useState<Hour>("dawn");
+
+  useLayoutEffect(() => {
+    const { dataset } = document.documentElement;
+    dataset.hour = hour;
+    return () => {
+      delete dataset.hour;
+    };
+  }, [hour]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -23,7 +31,7 @@ export function Hours({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <main id="content" ref={ref} data-hour={hour}>
+    <main id="content" ref={ref}>
       {children}
     </main>
   );

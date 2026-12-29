@@ -56,7 +56,11 @@ function sunDirection(now: Date): [number, number, number] {
 }
 
 function people(n: number) {
-  if (n < 1e6) return `${Math.round(Number(n.toPrecision(2))).toLocaleString("en-US")} people`;
+  if (n < 1e6) {
+    // toLocaleString would load the browser's number formats in the middle of the first frames.
+    const digits = String(Math.round(Number(n.toPrecision(2))));
+    return `${digits.replace(/\B(?=(\d{3})+$)/g, ",")} people`;
+  }
   if (n < 1e9) return `${Math.round(n / 1e6)} million people`;
   return `${(n / 1e9).toFixed(n < 7.95e9 ? 1 : 0).replace(".0", "")} billion people`;
 }

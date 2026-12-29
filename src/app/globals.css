@@ -32,7 +32,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"], :has(main[data-hour]:not([style*="display: none"]))) {
+  :root:not([data-theme="light"], [data-hour]) {
     --paper: #07303a;
     --surface: #0c3b46;
     --band: #0c4250;
@@ -50,12 +50,11 @@
   }
 }
 
-/* A page with data-night on its <main> is night in both themes, header and footer included. Next
-   keeps the pages a visitor came from in the document, hidden with an inline style, so every rule
-   that looks at <main> skips hidden ones. */
-[data-theme="dark"]:not(:has(main[data-hour]:not([style*="display: none"]))),
-:root:has(main[data-night]:not([style*="display: none"])),
-:root:has(main[data-hour="night"]:not([style*="display: none"])) {
+/* data-night on <html>: a page that is night in both themes, header and footer included. It and
+   data-hour below are set by the page on screen (src/lib/page-light.ts). */
+[data-theme="dark"]:not([data-hour]),
+:root[data-night],
+:root[data-hour="night"] {
   --paper: #07303a;
   --surface: #0c3b46;
   --band: #0c4250;
@@ -77,7 +76,7 @@
    Its day is the light theme above and its night the dark one; the two sunrises are here. The dark
    rules skip the page instead of the light one naming it: the build merges a selector list into
    :is(), which would lift :root above the dark setting on every page. */
-:root:has(main[data-hour="dawn"]:not([style*="display: none"])) {
+:root[data-hour="dawn"] {
   --paper: #ffdf9f;
   --surface: #ffeac0;
   --band: #ffd27a;
@@ -85,7 +84,7 @@
   --rule: #e3bd70;
   --rule-strong: #86682a;
 }
-:root:has(main[data-hour="sunrise"]:not([style*="display: none"])) {
+:root[data-hour="sunrise"] {
   --paper: #ffc857;
   --surface: #ffd989;
   --band: #ffd989;
@@ -184,7 +183,7 @@
   initial-value: #07303a;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:has(main[data-hour]:not([style*="display: none"])) {
+  :root[data-hour] {
     transition-property:
       --paper, --surface, --band, --ink, --muted, --rule, --rule-strong, --accent, --accent-hover,
       --lit, --unlit, --on-accent, --accent-amber, --accent-green, --lit-hover, --on-lit;
@@ -193,7 +192,7 @@
   }
 }
 /* Their own colour fades (for hover) would trail behind that one. */
-:root:has(main[data-hour]:not([style*="display: none"])) :is(header, a, button) {
+:root[data-hour] :is(header, a, button) {
   transition-property: translate;
 }
 
@@ -624,7 +623,7 @@
 }
 
 /* These pages set their own colours, so the theme switch would do nothing there. */
-:root:has(main:is([data-night], [data-hour]):not([style*="display: none"])) [data-theme-toggle] {
+:root:is([data-night], [data-hour]) [data-theme-toggle] {
   display: none;
 }
 
