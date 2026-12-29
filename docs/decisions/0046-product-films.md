@@ -17,8 +17,9 @@ hosted with the lowest delay, streamed the way Netflix does it.
 3. **A film starts silently when it scrolls into view**, because people don't know to press. The
    light is the play button: pressing it starts the film again with sound. On the home page each
    film starts the next.
-4. **Thumbnails are drawn for the job**, from the films' scenes without their captions: one subject,
-   readable on a phone.
+4. **Thumbnails are drawn on their own, like a YouTube video's**, not taken from the films: one idea,
+   one large subject and at most a few large words, each in its own colour, so six of them can be
+   told apart at 120 px wide. The bottom-left corner stays quiet for the light.
 5. **Adaptive streaming.** Each film is cut into 2-second pieces in 480p, 720p and 1080p (HLS), and
    [hls.js](https://github.com/video-dev/hls.js) picks the quality piece by piece. Its light build is
    120 KB compressed and loads only when a film is near.
