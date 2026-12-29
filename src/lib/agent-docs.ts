@@ -109,9 +109,13 @@ async function homeMarkdown() {
 
 async function aboutMarkdown() {
   const { about, chapters, work } = home;
+  const { hello, company, next } = about;
   return md(
-    `# ${about.title}`,
-    about.story,
+    `# ${hello.title}`,
+    hello.lead,
+    ...about.story,
+    `## ${company.title}`,
+    ...company.text,
     factLines([...home.facts, ...about.details]),
     `## ${chapters.title}`,
     ...chapters.items.map((chapter) =>
@@ -132,6 +136,9 @@ async function aboutMarkdown() {
         links(project.links),
       ).trimEnd(),
     ),
+    `## ${next.title}`,
+    next.text,
+    next.daylight.unknown,
     link(site.email, `mailto:${site.email}`),
   );
 }

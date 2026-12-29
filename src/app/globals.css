@@ -9,7 +9,8 @@
  * Any element can force a theme for its subtree with data-theme="light|dark".
  */
 :root,
-[data-theme="light"] {
+[data-theme="light"],
+:root:has(main[data-hour]) {
   --paper: #e8f0ed;
   --surface: #f6faf8;
   --band: #d3e2dd;
@@ -52,7 +53,8 @@
 
 /* A page with data-night on its <main> is night in both themes, header and footer included. */
 [data-theme="dark"],
-:root:has(main[data-night]) {
+:root:has(main[data-night]),
+:root:has(main[data-hour="night"]) {
   --paper: #07303a;
   --surface: #0c3b46;
   --band: #0c4250;
@@ -67,6 +69,57 @@
   --accent-amber: #f0b35e;
   --accent-green: #7fd095;
   color-scheme: dark;
+}
+
+/* The About page (ADR 0039) moves from sunrise to day to night to the next sunrise as it scrolls.
+   Its day is the light theme above and its night the dark one; the two sunrises are here. */
+:root:has(main[data-hour="dawn"]) {
+  --paper: #ffdf9f;
+  --surface: #ffeac0;
+  --band: #ffd27a;
+  --muted: #5c4a24;
+  --rule: #e3bd70;
+  --rule-strong: #86682a;
+}
+:root:has(main[data-hour="sunrise"]) {
+  --paper: #ffc857;
+  --surface: #ffd989;
+  --band: #ffd989;
+  --muted: #4d390b;
+  --rule: #d9a63a;
+  --rule-strong: #6f5210;
+  --accent: #07303a;
+  --accent-hover: #0c4250;
+  /* The page itself is lit, so the button to press is the dark thing on it. */
+  --lit: #07303a;
+  --lit-hover: #0c4250;
+  --on-lit: #ffffff;
+}
+
+/* Registered as colours so the whole page, header included, can fade between hours. The text
+   swaps halfway instead of fading, or it would pass through the background's own colour. */
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e8f0ed;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #07303a;
+}
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #41626a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(main[data-hour]) {
+    transition:
+      --paper 400ms linear,
+      --ink 0s 200ms,
+      --muted 0s 200ms;
+  }
 }
 
 /* `dark:` matches an explicit dark choice, or the system preference when none is stored. */
@@ -495,8 +548,8 @@
   }
 }
 
-/* The night pages have no light version, so the theme switch would do nothing there. */
-:root:has(main[data-night]) [data-theme-toggle] {
+/* These pages set their own colours, so the theme switch would do nothing there. */
+:root:has(main:is([data-night], [data-hour])) [data-theme-toggle] {
   display: none;
 }
 
@@ -514,6 +567,14 @@
         animation-range: cover calc(12% + var(--i) * 30%) cover calc(15% + var(--i) * 30%);
       }
     }
+  }
+  /* About: a poster spreads over the real photo from the light in the picture, at --from. */
+  .poster {
+    clip-path: circle(0 at var(--from));
+    transition: clip-path 1.5s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  [data-poster="on"] .poster {
+    clip-path: circle(150% at var(--from));
   }
   /* A demo pressing its own button. */
   .tap {

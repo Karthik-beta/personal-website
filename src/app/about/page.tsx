@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { About } from "@/components/home/about";
+import { Hours } from "@/components/about/hours";
+import { Company, Facts, Hello, Next, Story } from "@/components/about/sections";
 import { Chapters } from "@/components/home/chapters";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { Work } from "@/components/home/work";
@@ -35,19 +36,26 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
-      <About />
-      <Chapters />
-      <Work />
-      <Container>
-        <MarginGrid className="border-t border-rule pt-10">
-          <div className="grid max-w-[65ch] gap-6">
-            <CopyEmail email={site.email} />
-            <AskAi copy={askAi.home} />
-            <McpConnect />
-          </div>
-        </MarginGrid>
-      </Container>
-    </main>
+    <Hours>
+      <Hello />
+      <Story />
+      <Company />
+      {/* Its own dark block, so the long read never changes colour under the reader. */}
+      <div data-theme="dark" data-at="night" className="bg-paper pb-16 text-ink lg:pb-24">
+        <Facts />
+        <Chapters />
+        <Work />
+        <Container>
+          <MarginGrid className="border-t border-rule pt-10">
+            <div className="grid max-w-[65ch] gap-6">
+              <CopyEmail email={site.email} />
+              <AskAi copy={askAi.home} />
+              <McpConnect />
+            </div>
+          </MarginGrid>
+        </Container>
+      </div>
+      <Next />
+    </Hours>
   );
 }

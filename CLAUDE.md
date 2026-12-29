@@ -80,6 +80,7 @@ file fully before doing anything in this repo.
 | [0036](docs/decisions/0036-note-shapes-phase-2.md)               | Notes phase 2: layout and accent fields; chart (JSON), callout, aside, output and demo fences; demos load only where used       |
 | [0037](docs/decisions/0037-hide-promotional-pull-requests.md)    | Proposed: awesome lists, listings and other promotional PRs or issues are hidden from contributions (`hidden*` lists)           |
 | [0038](docs/decisions/0038-one-light.md)                         | Proposed: "One light" look (night, day, night), short home page, `/about`, open-source lights, founder resume                   |
+| [0039](docs/decisions/0039-about-in-pictures.md)                 | Proposed: About told in four photos that turn into posters, from sunrise to sunrise; last line fits the visitor's time of day   |
 
 ## Conventions
 
@@ -117,6 +118,10 @@ file fully before doing anything in this repo.
   `tiles.ts` draw), its colours repeated from `globals.css` in `palette.ts`. A page with `data-night`
   on its `<main>` is night in both themes. Tile pictures in `tiles.ts` follow the order of
   `home.showcase.projects`.
+- **About pictures (ADR 0039):** sections in `src/components/about/`, photos and posters in
+  `assets/photo/about/`. A photo and its poster must share the same crop. `data-at` on a section sets
+  the page's colours (`main[data-hour]` in `globals.css`). The time-of-day line is
+  `src/lib/daylight.ts`, its words in `src/content/home.ts`.
 - **Structured data:** `src/lib/structured-data.ts`. Bump `site.updated` or a case study's
   `updated` when its content changes (sitemap and JSON-LD dates).
 - **Security headers and CSP:** `next.config.ts`. A new third-party host must be added to the CSP.

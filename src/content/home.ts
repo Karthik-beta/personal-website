@@ -270,8 +270,49 @@ export const home = {
     description:
       "How Karthik Parameshwara got here: two companies, 30+ customer deployments, and the projects built along the way.",
     photoAlt: "Karthik Parameshwara",
-    story:
-      "I started building in college, around 2020, because I wanted to earn some money: first Fiesta Styles, a fashion dropshipping store on Wix, then a movies and shows website on WordPress. That’s when I found I liked building software, and my marketing jobs had given me ideas I needed deeper technical knowledge to build. Now I talk to users before I write code, keep designs simple, make them hard to break, and stay with what I ship after launch. Outside work, I build side projects, still play football and go running regularly.",
+    hello: {
+      title: "Hi, I’m Karthik.",
+      lead: "I like taking an idea from nothing to something people use every day. I’m looking for the next one, with a team.",
+      action: "Say hello",
+    },
+    /** Each picture is a real photo that turns into a poster; a press switches between them. */
+    pictures: {
+      hello: "Karthik in a black cap, smiling at the camera",
+      morning: "Karthik in running clothes on a rock, with a lake and a valley behind",
+      desk: "Karthik typing on a laptop at a small desk by a window, with the Pivotr name on the wall",
+      sunrise: "Karthik in sunglasses, leaning on a wall and looking out over hills",
+      morningCaption: "On a hill before 8 in the morning. Tap any picture for the real photo.",
+      deskCaption: "My desk at Pivotr",
+      showPhoto: "Show the real photo",
+      showPoster: "Show the poster",
+    },
+    company: {
+      title: "Then I started a company.",
+      text: [
+        "I co-founded Pivotr and built two parts of our product, Aria. I sat in customer meetings, wrote the code, put it live and supported it.",
+        "I left in September 2026. Customers still use Aria.",
+      ],
+    },
+    next: {
+      title: "Now I’m looking at what’s next.",
+      text: "I want to build with a strong engineering team again, and be there from the first idea to the customer’s support call.",
+      action: "Email me",
+      /** The last line, chosen by the time of day where the visitor is and in Bengaluru
+       *  (src/lib/daylight.ts). `unknown` shows until the browser has told us the time. */
+      daylight: {
+        unknown: "It’s always daytime for someone. If that’s you, write to me.",
+        bothDay: "Daytime for both of us, so say hello.",
+        visitorDay: "The daylight is yours right now. Send me something to wake up to.",
+        karthikDay: "The daylight is mine right now. Leave me a note before you switch off.",
+        bothNight: "Night for both of us, but it’s always daytime for someone. Write to me anyway.",
+      },
+    },
+    /** One story in three paragraphs, word for word as Karthik wrote it. */
+    story: [
+      "I started building in college, around 2020, because I wanted to earn some money: first Fiesta Styles, a fashion dropshipping store on Wix, then a movies and shows website on WordPress. That’s when I found I liked building software, and my marketing jobs had given me ideas I needed deeper technical knowledge to build.",
+      "Now I talk to users before I write code, keep designs simple, make them hard to break, and stay with what I ship after launch.",
+      "Outside work, I build side projects, still play football and go running regularly.",
+    ],
     details: [
       {
         label: "Languages",

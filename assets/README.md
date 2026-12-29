@@ -20,7 +20,8 @@ assets/
 │   └── monogram-512.png                # Raster, for profile pictures
 └── photo/
     ├── karthik-parameshwara-portrait.jpg  # 864 × 1080 (4:5), master
-    └── karthik-parameshwara-square.jpg    # 640 × 640 head and shoulders, used in About
+    ├── karthik-parameshwara-square.jpg    # 640 × 640 head and shoulders, used in Contact
+    └── about/                             # The About page: each photo and its poster, same crop (ADR 0039)
 ```
 
 ## Generated files
