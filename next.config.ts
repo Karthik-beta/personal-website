@@ -21,7 +21,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline' https://tagmanager.google.com https://fonts.googleapis.com",
   "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com https://analytics.x.com https://analytics.twitter.com https://t.co",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://analytics.x.com https://analytics.twitter.com https://t.co",
+  "connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://analytics.x.com https://analytics.twitter.com https://t.co",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
