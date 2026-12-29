@@ -43,10 +43,10 @@ export default function YourLight({
   return (
     <div className="absolute inset-0 bg-paper transition-opacity duration-300 starting:opacity-0">
       <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
-      <div className="absolute right-5 bottom-5 left-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:right-8 sm:left-8 lg:right-16 lg:left-16">
+      <div className="absolute right-5 bottom-5 left-5 flex items-center justify-between gap-6 sm:right-8 sm:left-8 lg:right-16 lg:left-16">
         <div role="status">
           <p className="text-xl font-medium text-lit lg:text-2xl">{eggs.you.line}</p>
-          <p className="text-sm text-muted">{eggs.you.how}</p>
+          <p className="sr-only text-sm text-muted sm:not-sr-only">{eggs.you.how}</p>
         </div>
         <Button ref={close} variant="quiet" onClick={onClose}>
           {eggs.you.close}

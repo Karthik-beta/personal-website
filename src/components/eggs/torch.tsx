@@ -105,7 +105,7 @@ export default function Torch({ onClose }: EggProps) {
       </ul>
       <div
         ref={dark}
-        className="pointer-events-none fixed inset-0 z-50 bg-[radial-gradient(circle_at_var(--x)_var(--y),transparent_5rem,rgb(2_16_20/0.97)_13rem)] transition-opacity duration-300 starting:opacity-0"
+        className="pointer-events-none fixed inset-0 z-50 bg-[radial-gradient(circle_at_var(--x)_var(--y),transparent_9rem,rgb(2_16_20/0.97)_17rem)] transition-opacity duration-300 starting:opacity-0"
       />
       <div className="fixed bottom-5 left-1/2 z-50 flex w-max -translate-x-1/2 items-center gap-4">
         <p role="status" className="text-sm">

@@ -100,12 +100,23 @@
   --on-lit: #ffffff;
 }
 
-/* Registered as colours so the whole page, header included, can fade between hours. The text
-   swaps halfway instead of fading, or it would pass through the background's own colour. */
+/* Registered as colours so the page, header included, can fade between hours. Every colour an hour
+   sets is here, on one clock: text and background are always the same way through the change. It is
+   short because dark text turning light has to pass through the background's own colour. */
 @property --paper {
   syntax: "<color>";
   inherits: true;
   initial-value: #e8f0ed;
+}
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f6faf8;
+}
+@property --band {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d3e2dd;
 }
 @property --ink {
   syntax: "<color>";
@@ -117,13 +128,73 @@
   inherits: true;
   initial-value: #41626a;
 }
+@property --rule {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c6d7d3;
+}
+@property --rule-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5f7f86;
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a5568;
+}
+@property --accent-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #07303a;
+}
+@property --lit {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffc857;
+}
+@property --unlit {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a9c1be;
+}
+@property --on-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --accent-amber {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8f5300;
+}
+@property --accent-green {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2b6a3a;
+}
+@property --lit-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffd989;
+}
+@property --on-lit {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #07303a;
+}
 @media (prefers-reduced-motion: no-preference) {
   :root:has(main[data-hour]:not([style*="display: none"])) {
-    transition:
-      --paper 400ms linear,
-      --ink 1ms 200ms,
-      --muted 1ms 200ms;
+    transition-property:
+      --paper, --surface, --band, --ink, --muted, --rule, --rule-strong, --accent, --accent-hover,
+      --lit, --unlit, --on-accent, --accent-amber, --accent-green, --lit-hover, --on-lit;
+    transition-duration: 160ms;
+    transition-timing-function: linear;
   }
+}
+/* Their own colour fades (for hover) would trail behind that one. */
+:root:has(main[data-hour]:not([style*="display: none"])) :is(header, a, button) {
+  transition-property: translate;
 }
 
 /* `dark:` matches an explicit dark choice, or the system preference when none is stored. */

@@ -29,7 +29,7 @@ export default function Incident({ onClose }: EggProps) {
     <EggDialog
       onClose={onClose}
       aria-labelledby="egg-break"
-      className="top-auto right-auto bottom-5 left-5 m-0 w-[min(27rem,calc(100vw-2.5rem))]"
+      className="top-auto right-5 bottom-5 left-auto m-0 w-[min(27rem,calc(100vw-2.5rem))] backdrop:bg-transparent"
     >
       <h2 id="egg-break" className="text-xl font-medium tight-title">
         {report ? words.report.title : words.title}

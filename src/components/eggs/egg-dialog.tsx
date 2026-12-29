@@ -24,7 +24,7 @@ export function EggDialog({
         onClose();
       }}
       className={cn(
-        "fixed max-h-[calc(100dvh-2.5rem)] overflow-y-auto rounded-control bg-surface p-6 text-ink backdrop:bg-transparent",
+        "fixed max-h-[calc(100dvh-2.5rem)] overflow-y-auto rounded-control bg-surface p-6 text-ink",
         className,
       )}
       {...props}
