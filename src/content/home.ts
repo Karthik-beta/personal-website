@@ -38,7 +38,7 @@ export const home = {
   hero: {
     /** Two lines, broken where a reader would pause. */
     headline: ["It’s always daytime for someone.", "I want to build for all of them."],
-    lead: "I’m a full-stack engineer. I was the only engineer at two companies, and took their software to 30+ customer deployments.",
+    lead: "I’m an AI-native full-stack engineer. I was the only engineer at two companies, and took their software to 30+ customer deployments.",
     action: "Email me",
     availability: "Available now, in Bengaluru or remote in India",
     /** Under the headline while the Earth is a single light, before the count begins. */
