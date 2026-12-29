@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { Clip } from "@/components/site/clip";
+import { FilmPlayer } from "@/components/site/film-player";
 import { Figure, FigurePlaceholder } from "@/components/site/figure";
 import { JsonLd } from "@/components/site/json-ld";
 import { MetaList } from "@/components/site/meta-list";
 import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
+import { films } from "@/content/films";
 import { caseStudies, getCaseStudy, type CaseSection, type Slug } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
 import { tileRows } from "@/lib/motion/tiles";
@@ -180,6 +182,13 @@ export async function CaseStudyPage({ slug }: { slug: Slug }) {
             />
           </header>
         </MarginGrid>
+
+        <FilmPlayer
+          film={films[slug]}
+          name={study.title}
+          sizes="(min-width: 1280px) 76rem, 100vw"
+          className="max-sm:-mx-5 max-sm:rounded-none"
+        />
 
         <Section id="problem" title="The problem" section={study.problem} />
         <Section id="what-i-did" title="What I did" section={study.work} />

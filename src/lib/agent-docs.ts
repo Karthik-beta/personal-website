@@ -94,6 +94,8 @@ async function homeMarkdown() {
         link(project.link.label, project.link.href),
       ).trimEnd(),
     ),
+    showcase.next.text,
+    link(showcase.next.link.label, showcase.next.link.href),
     `## ${proof.title.join(" ")}`,
     ...[proof.pager, proof.database, proof.hours, proof.race].map((item) =>
       md(`### ${item.title}`, item.text).trimEnd(),
