@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
+import { eggs } from "@/content/eggs";
 import { site } from "@/lib/site";
 
 export function SiteFooter() {
@@ -29,6 +30,15 @@ export function SiteFooter() {
               </TextLink>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              data-egg="break"
+              className="inline-flex min-h-6 cursor-pointer items-center text-accent underline decoration-dotted underline-offset-[0.2em] hover:decoration-2"
+            >
+              {eggs.break.button}
+            </button>
+          </li>
         </ul>
       </Container>
     </footer>

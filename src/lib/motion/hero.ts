@@ -4,14 +4,25 @@ import { createPlayer, type Player } from "./player";
 type Running = { player: Player; running: boolean; onRunning?: (running: boolean) => void };
 type HeroCanvas = HTMLCanvasElement & { hero?: Running };
 
+const YOURS = "karthik.nz:light";
+
 /** Starts the hero's loop on its canvas, beginning with the whole Earth. The count is written to
  *  the element after the canvas. */
 export function startHero(canvas: HTMLCanvasElement): Running {
   const count = canvas.nextElementSibling as HTMLElement;
-  const draw = createGlobe((text, opacity) => {
-    if (count.textContent !== text) count.textContent = text;
-    count.style.opacity = String(opacity);
-  }, canvas.dataset.firstLine ?? "");
+  try {
+    canvas.dataset.yours = localStorage.getItem(YOURS) ?? "";
+  } catch {
+    // Storage blocked: the visitor's light lasts for this page view only.
+  }
+  const draw = createGlobe(
+    (text, opacity) => {
+      if (count.textContent !== text) count.textContent = text;
+      count.style.opacity = String(opacity);
+    },
+    canvas.dataset.firstLine ?? "",
+    () => canvas.dataset.yours,
+  );
   const hero = { running: true } as Running;
   hero.player = createPlayer({
     canvas,
@@ -42,4 +53,14 @@ export function takeHero(canvas: HeroCanvas, onRunning: (running: boolean) => vo
   hero.onRunning = onRunning;
   onRunning(hero.running);
   return hero.player;
+}
+
+/** Remembers the visitor's own light, as "latitude,longitude", and shows it on this Earth. */
+export function keepLight(canvas: HTMLCanvasElement | null, place: string) {
+  if (canvas) canvas.dataset.yours = place;
+  try {
+    localStorage.setItem(YOURS, place);
+  } catch {
+    // Storage blocked: see startHero.
+  }
 }

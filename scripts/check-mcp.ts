@@ -46,6 +46,7 @@ const expectedTools = [
   "get_resume",
   "list_notes",
   "list_projects",
+  "page_karthik",
 ];
 const { tools } = await client.listTools();
 const toolNames = tools.map((tool) => tool.name).sort();
@@ -86,6 +87,12 @@ for (const [name, path, args] of registryTools) {
     `${name} ${JSON.stringify(args ?? {})} differs from ${path}`,
   );
 }
+
+const paged = await call("page_karthik", { from: "Ana & co", message: "Hello?" });
+check(
+  paged.includes(`mailto:${site.email}?subject=Paged%20by%20Ana%20%26%20co&body=Hello%3F`),
+  `page_karthik has no ready email: ${paged}`,
+);
 
 const projects = await call("list_projects");
 for (const study of caseStudies) {
@@ -166,5 +173,5 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log(
-  `OK: ${tools.length} tools (${registryTools.length + 2} calls) and ${resources.length} resources match the site; invalid slug is an MCP error; GET and DELETE are 405`,
+  `OK: ${tools.length} tools (${registryTools.length + 3} calls) and ${resources.length} resources match the site; invalid slug is an MCP error; GET and DELETE are 405`,
 );

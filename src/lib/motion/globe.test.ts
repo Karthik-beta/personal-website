@@ -23,7 +23,7 @@ afterAll(() => {
 });
 
 /** Everything one frame puts on the canvas, in order, and the line under the headline. */
-function frame(time: number, width: number, height: number) {
+function frame(time: number, width: number, height: number, yours?: string) {
   const drawn: string[] = [];
   let caption = "";
   let current: Arc[] = [];
@@ -45,6 +45,7 @@ function frame(time: number, width: number, height: number) {
   const draw = createGlobe(
     (text, opacity) => (caption = `${text} @${opacity.toFixed(2)}`),
     "It starts with one person.",
+    () => yours,
   );
   draw(g as unknown as CanvasRenderingContext2D, { index: 0, time, zoomed: 0, width, height });
   return { caption, drawn };
@@ -65,3 +66,11 @@ for (const [name, width, height] of sizes) {
     });
   }
 }
+
+test("a visitor's own light is one white dot over the usual Earth, on the side facing us", () => {
+  const usual = frame(WHOLE, 1440, 836).drawn;
+  const added = frame(WHOLE, 1440, 836, "13,77").drawn.filter((line) => !usual.includes(line));
+  expect(added).toHaveLength(1);
+  expect(added[0]).toStartWith("1 x #ffffff");
+  expect(frame(WHOLE, 1440, 836, "-13,-103").drawn).toEqual(usual);
+});

@@ -91,8 +91,13 @@ function zoomAt(time: number) {
   return START - ((low + part) / SAMPLES) * STEP;
 }
 
-/** Draws the loop; `caption` gets the line under the headline and how visible it is. */
-export function createGlobe(caption: (text: string, opacity: number) => void, firstLine: string) {
+/** Draws the loop; `caption` gets the line under the headline and how visible it is. `yours` is the
+ *  visitor's own light as "latitude,longitude", once they have found it (ADR 0045). */
+export function createGlobe(
+  caption: (text: string, opacity: number) => void,
+  firstLine: string,
+  yours?: () => string | undefined,
+) {
   const landDots = dots((la, i) => isLand((78 - la) / 2, i), 78, -56);
   // Only needed once the Earth shrinks, so the first picture doesn't wait for them.
   let seaDots: Dot[] | undefined;
@@ -176,6 +181,23 @@ export function createGlobe(caption: (text: string, opacity: number) => void, fi
         g.fillStyle = colour;
         g.fill(paths[i]);
       });
+
+      const place = z < TURN && yours?.();
+      if (place) {
+        const [la, lo] = place.split(",").map((degrees) => Number(degrees) * RAD);
+        const u = Math.cos(la) * Math.cos(lo - longitude - turn);
+        const facing = u * ca + Math.sin(la) * sa;
+        const alpha = ramp(z, TURN, 0) * (1 - merge) * smooth(facing * 5);
+        if (alpha > 0) {
+          g.globalAlpha = alpha;
+          g.fillStyle = "#ffffff";
+          g.beginPath();
+          const x = Math.cos(la) * Math.sin(lo - longitude - turn) * r;
+          g.arc(X + x, Y - (Math.sin(la) * ca - u * sa) * r, r * 0.018, 0, 7);
+          g.fill();
+          g.globalAlpha = 1;
+        }
+      }
     }
 
     if (z < -1.75) {

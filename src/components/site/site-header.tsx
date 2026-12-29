@@ -61,7 +61,10 @@ export function SiteHeader() {
           aria-label={`${site.name}, home`}
           className="mr-auto flex min-h-11 items-center gap-2 text-sm font-semibold"
         >
-          <Monogram />
+          {/* Held, the logo is a switch (ADR 0045). */}
+          <span data-egg="torch" className="[-webkit-touch-callout:none]">
+            <Monogram />
+          </span>
           {/* Between md and lg the nav links need the room, so the mark stands alone. */}
           <span aria-hidden className="hidden sm:inline md:hidden lg:inline">
             {site.name}

@@ -557,6 +557,12 @@
   display: none;
 }
 
+/* Words a visitor "deleted": hidden, never removed (ADR 0045). */
+::highlight(erased) {
+  color: transparent;
+  background-color: transparent;
+}
+
 @layer components {
   /* Home: each contribution's light comes on as the reader scrolls to it. --i runs from 0 to 1.
      Browsers without scroll timelines show them all lit. */
