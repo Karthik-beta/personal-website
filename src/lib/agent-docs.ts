@@ -73,7 +73,7 @@ const factLines = (facts: { label: string; value: string }[]) =>
 
 async function homeMarkdown() {
   const { hero, showcase, proof, contact } = home;
-  const { title, sentence, latest } = homeTeaser(await getOpenSource());
+  const { title, sentence, pace, latest } = homeTeaser(await getOpenSource());
   return md(
     `# ${hero.headline.join(" ")}`,
     hero.lead,
@@ -93,7 +93,9 @@ async function homeMarkdown() {
     ),
     `## ${title}`,
     sentence,
-    latest && `${home.openSource.latest} ${latest.title}`,
+    pace,
+    home.openSource.live,
+    latest?.title,
     link(home.openSource.link, "/open-source"),
     `## ${contact.title}`,
     contact.lead,

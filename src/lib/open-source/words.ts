@@ -49,6 +49,7 @@ export function lights(data: OpenSourceData): Light[] {
 export function homeTeaser(data: OpenSourceData) {
   const all = lights(data);
   const merged = all.filter((light) => light.merged);
+  const recent = all.filter((light) => daysBetween(light.date, data.today) < 7).length;
   const known = data.contributions
     .filter((repo) => repo.pullRequests.some((pr) => pr.state === "merged"))
     .toSorted((a, b) => b.stars - a.stars)
@@ -57,6 +58,7 @@ export function homeTeaser(data: OpenSourceData) {
   return {
     title: home.openSource.title(merged.length),
     sentence: home.openSource.sentence(list(known), all.length - merged.length),
+    pace: recent > 0 ? home.openSource.pace(recent) : null,
     latest: merged.at(-1) ?? null,
   };
 }

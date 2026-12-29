@@ -25,7 +25,9 @@ with less to read and more to try.
 - **About** (`/about`) holds what home used to: the story, facts, every project, and the AI and MCP
   links.
 - **Open source** is a board of lights, one per pull request, above the full ledger. Home shows the
-  same lights and links to it. Every count, name and light comes from the hourly data (ADR 0017).
+  same lights and links to it. Every count, name and light comes from the hourly data (ADR 0017). On Home the
+  ten most recent take turns by themselves, each with its name and status, beside the pace of the
+  last 7 days and how long ago GitHub was checked.
 - **Resume** uses the founder resume. Evidence notes sit beside an entry instead of a bullet, each
   shown once, because several bullets now rest on the same fact.
 

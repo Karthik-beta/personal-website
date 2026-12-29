@@ -107,7 +107,10 @@ export const home = {
     sentence: (projects: string, waiting: number) =>
       `Teams behind projects like ${projects} read my code and said yes.` +
       `${waiting ? ` ${waiting} more ${waiting === 1 ? "is" : "are"} waiting for an answer.` : ""}`,
-    latest: "Latest:",
+    /** Left out in a week with none. */
+    pace: (recent: number) => `${recent} opened or merged in the last 7 days.`,
+    /** Until the browser can say how long ago GitHub was checked. */
+    live: "This updates from GitHub every hour.",
     link: "Pick a light, or see them all",
   },
 
