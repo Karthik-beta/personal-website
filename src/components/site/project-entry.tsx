@@ -11,8 +11,6 @@ type ProjectEntryProps = {
   summary: React.ReactNode;
   stack: string[];
   links?: { href: string; label: string }[];
-  /** A picture or recording between the stack and the links. */
-  media?: React.ReactNode;
   /** Added to the case-study link's label: "Read the case study, 2 min". */
   readingMinutes?: number;
   /** Where on the site this row sits, for GA's `case_study_open` event. */
@@ -29,7 +27,6 @@ export function ProjectEntry({
   summary,
   stack,
   links = [],
-  media,
   readingMinutes,
   placement,
   framed = true,
@@ -58,7 +55,6 @@ export function ProjectEntry({
       </div>
       <p className="max-w-[65ch]">{summary}</p>
       <p className="text-xs text-muted">{stack.join(", ")}</p>
-      {media && <div className="mt-3 mb-1 max-w-3xl">{media}</div>}
       {links.length > 0 && (
         <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {links.map((link) => {

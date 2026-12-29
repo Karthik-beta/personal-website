@@ -125,7 +125,17 @@ export function FilmPlayer({
       ref={frame}
       className={cn("relative aspect-video overflow-hidden rounded-media bg-band", className)}
     >
-      <Photo src={film.thumbnail} alt="" fill sizes={sizes} className="object-cover" />
+      {/* Hidden once the film has faded in over it, or a sliver shows below the film on phones. */}
+      <Photo
+        src={film.thumbnail}
+        alt=""
+        fill
+        sizes={sizes}
+        className={cn(
+          "object-cover",
+          state !== "still" && "opacity-0 transition-opacity delay-300 duration-0",
+        )}
+      />
       <video
         ref={video}
         playsInline

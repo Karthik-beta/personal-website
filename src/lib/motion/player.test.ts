@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { createPlayer } from "./player";
 
-// Pins how the hero plays (docs/design/15-hero.md).
+// Pins how the hero and the project tiles play (docs/design/15-hero.md).
 
 let now = 0;
 let next: ((time: number) => void) | null = null;

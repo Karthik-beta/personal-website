@@ -1,7 +1,6 @@
 // The words on the home and About pages (ADR 0038). Facts only from the approved story, the founder
 // resume and the projects' own READMEs. src/components/home renders them, and /index.md and
 // /about.md are built from them.
-import { ariaFlow } from "@/content/case-studies";
 
 /** [ISO date, label] for a <time> element. */
 export type When = [string, string];
@@ -28,8 +27,6 @@ export type Project = {
   summary: string;
   stack: string[];
   links: { href: string; label: string }[];
-  /** A recording shown under the row (Aria only, ADR 0027). */
-  clip?: typeof ariaFlow;
 };
 
 const gh = (repo: string) => `https://github.com/Karthik-beta/${repo}`;
@@ -54,49 +51,36 @@ export const home = {
 
   showcase: {
     title: "I build one thing. Then a bigger one.",
-    /** In playing order. `film` is a key of src/content/films.ts. */
+    picture:
+      "Small tiles build a picture of each project. Each finished picture becomes one tile of the next.",
+    /** In the order of the pictures in src/lib/motion/tiles.ts. */
     projects: [
       {
         name: "Aria",
-        film: "aria",
         text: "A business system I built from an empty repo. Customers still use it.",
         link: { href: "/work/aria", label: "See how I built it" },
       },
       {
-        name: "Job Matcher",
-        film: "job-matcher",
-        text: "Reads the job boards so I don’t have to. I use it in my own job hunt.",
-        link: { href: "/work/job-matcher", label: "See how I built it" },
-      },
-      {
-        name: "Blinkql",
-        film: "blinkql",
-        text: "Opens a data file in your browser and answers questions about it.",
-        link: { href: "/work/blinkql", label: "See how I built it" },
-      },
-      {
         name: "workclock",
-        film: "workclock",
         text: "Counts working hours in any time zone. Free for any developer to use.",
         link: { href: "/work/workclock", label: "See how I built it" },
       },
       {
-        name: "fiscalclock",
-        film: "fiscalclock",
-        text: "Knows when any company’s year starts and ends. Free for any developer to use.",
-        link: { href: "/work/fiscalclock", label: "See how I built it" },
+        name: "Blinkql",
+        text: "Opens a data file in your browser and answers questions about it.",
+        link: { href: "/work/blinkql", label: "See how I built it" },
       },
       {
         name: "Bellrope",
-        film: "bellrope",
         text: "A pager that keeps messaging people until someone answers. Not released yet.",
         link: { href: gh("bellrope"), label: "See the code" },
       },
-    ] as const,
-    next: {
-      text: "I haven’t built for 8 billion people yet. That’s the job I want.",
-      link: { href: "/#contact", label: "Get in touch" },
-    },
+      {
+        name: "Next",
+        text: "I haven’t built for 8 billion people yet. That’s the job I want.",
+        link: { href: "/#contact", label: "Get in touch" },
+      },
+    ],
   },
 
   proof: {
@@ -211,12 +195,50 @@ export const home = {
   work: {
     title: "Selected work",
     intro: "The first four have full case studies: the problem, what I did, and how it turned out.",
+    /** In playing order. `film` is a key of src/content/films.ts. */
+    films: [
+      {
+        name: "Aria",
+        film: "aria",
+        text: "A business system I built from an empty repo. Customers still use it.",
+        link: { href: "/work/aria", label: "See how I built it" },
+      },
+      {
+        name: "Job Matcher",
+        film: "job-matcher",
+        text: "Reads the job boards so I don’t have to. I use it in my own job hunt.",
+        link: { href: "/work/job-matcher", label: "See how I built it" },
+      },
+      {
+        name: "Blinkql",
+        film: "blinkql",
+        text: "Opens a data file in your browser and answers questions about it.",
+        link: { href: "/work/blinkql", label: "See how I built it" },
+      },
+      {
+        name: "workclock",
+        film: "workclock",
+        text: "Counts working hours in any time zone. Free for any developer to use.",
+        link: { href: "/work/workclock", label: "See how I built it" },
+      },
+      {
+        name: "fiscalclock",
+        film: "fiscalclock",
+        text: "Knows when any company’s year starts and ends. Free for any developer to use.",
+        link: { href: "/work/fiscalclock", label: "See how I built it" },
+      },
+      {
+        name: "Bellrope",
+        film: "bellrope",
+        text: "A pager that keeps messaging people until someone answers. Not released yet.",
+        link: { href: gh("bellrope"), label: "See the code" },
+      },
+    ] as const,
     projects: [
       {
         title: "Aria (Pivotr)",
         href: "/work/aria",
         years: "2025 – 2026",
-        clip: ariaFlow,
         summary:
           "The asset and inventory modules of a modular B2B ERP, built from data model to deployment. The Asset Management module went through 12 customer deployments.",
         stack: ["TypeScript", "NestJS", "tRPC", "Prisma", "PostgreSQL", "Next.js", "Docker"],

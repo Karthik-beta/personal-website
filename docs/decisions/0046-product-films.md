@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-29
-- Changes: [0038](0038-one-light.md) (the home page's zooming tiles)
+- Changes: [0038](0038-one-light.md) (the Work section on About)
 
 ## Context
 
@@ -13,10 +13,12 @@ hosted with the lowest delay, streamed the way Netflix does it.
 
 1. **Six films of 26 to 28 seconds**, one per product, each in its own style. One yellow light runs
    through all of them and becomes the dot of the K.
-2. **They replace the zooming tiles on the home page**, as a playlist, and open each case study.
+2. **They are a playlist in "Selected work" on About**, and open each case study. They first replaced
+   the home page's zooming tiles, but Karthik preferred the endless zoom there, so it came back the
+   same day. The playlist takes the place of the Aria recording in that section.
 3. **A film starts silently when it scrolls into view**, because people don't know to press. The
-   light is the play button: pressing it starts the film again with sound. On the home page each
-   film starts the next.
+   light is the play button: pressing it starts the film again with sound. In the playlist
+   each film starts the next.
 4. **Thumbnails are drawn on their own, like a YouTube video's**, not taken from the films: one idea,
    one large subject and at most a few large words, each in its own colour, so six of them can be
    told apart at 120 px wide. The bottom-left corner stays quiet for the light.
