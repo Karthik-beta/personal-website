@@ -79,6 +79,7 @@ file fully before doing anything in this repo.
 | [0035](docs/decisions/0035-note-figures-and-media.md)            | Notes phase 1: tolerant frontmatter, hero and figures from `images/<slug>/`, media route for published notes only, hero OG card |
 | [0036](docs/decisions/0036-note-shapes-phase-2.md)               | Notes phase 2: layout and accent fields; chart (JSON), callout, aside, output and demo fences; demos load only where used       |
 | [0037](docs/decisions/0037-hide-promotional-pull-requests.md)    | Proposed: awesome lists, listings and other promotional PRs or issues are hidden from contributions (`hidden*` lists)           |
+| [0038](docs/decisions/0038-one-light.md)                         | Proposed: "One light" look (night, day, night), short home page, `/about`, open-source lights, founder resume                   |
 
 ## Conventions
 
@@ -111,7 +112,11 @@ file fully before doing anything in this repo.
 ## Where things live
 
 - **Site facts** (name, email, links, description): `src/lib/site.ts`. Change facts there only.
-- **Home sections:** `src/components/home/` (hero, chapters, work, about, contact).
+- **Home and About (ADR 0038):** sections in `src/components/home/`, words in `src/content/home.ts`.
+  Canvas drawing is plain TypeScript in `src/lib/motion/` (`player.ts` runs a loop, `globe.ts` and
+  `tiles.ts` draw), its colours repeated from `globals.css` in `palette.ts`. A page with `data-night`
+  on its `<main>` is night in both themes. Tile pictures in `tiles.ts` follow the order of
+  `home.showcase.projects`.
 - **Structured data:** `src/lib/structured-data.ts`. Bump `site.updated` or a case study's
   `updated` when its content changes (sitemap and JSON-LD dates).
 - **Security headers and CSP:** `next.config.ts`. A new third-party host must be added to the CSP.
@@ -184,9 +189,9 @@ file fully before doing anything in this repo.
   `src/lib/work-state.ts` words the line for both React and the first-paint script.
 - **Brand assets:** `bun run brand` regenerates the monogram, favicons and font instances from
   `assets/fonts` (see `assets/README.md`). Never edit generated files by hand.
-- **Resume:** the source is the general resume in the Job Hunt app (`Job Hunt/App`). Render
-  the PDF (without the phone) and the page data together there with
-  `uv run jobhunt master --web <pdf> --json <json>`, then run
+- **Resume:** the source is the founder resume (`data/general/founder.yaml`) in the Job Hunt
+  app (`Job Hunt/App`). Render the PDF (without the phone) and the page data together with that app's `render_web_resume()`
+  (`uv run jobhunt master --web` still renders the retired general resume), then run
   `python -I scripts/prepare-resume.py <pdf> --json <json>`. That script writes
   `public/resume.pdf` and `src/content/resume.json`, cleans the PDF's metadata, and checks no
   phone number is left in either. Always run new resumes through it, and never edit
