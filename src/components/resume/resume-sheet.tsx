@@ -1,5 +1,12 @@
 import { EvidenceDetails, EvidenceMargin } from "@/components/resume/evidence-note";
-import type { Resume, ResumeBullet, ResumeRow, ResumeSection } from "@/content/resume";
+import {
+  entryNotes,
+  type Resume,
+  type ResumeBullet,
+  type ResumeEntry,
+  type ResumeRow,
+  type ResumeSection,
+} from "@/content/resume";
 import { cn } from "@/lib/cn";
 
 // The resume as a sheet of paper, laid out like the Harvard PDF it mirrors. The paper stays
@@ -7,9 +14,9 @@ import { cn } from "@/lib/cn";
 //
 // On wide screens one grid spans the paper and the notes column:
 //   [paper margin] [text] [paper margin] [notes, --notes wide]
-// Every element between the article and a bullet is a subgrid row, so each note sits level with
-// its bullet and two notes can never overlap. The paper is a single layer behind the first three
-// columns. On narrow screens there is no notes column: notes open under their bullet instead.
+// Each entry is a subgrid row with its notes beside it, so two entries' notes can never overlap.
+// The paper is a single layer behind the first three columns. On narrow screens there is no
+// notes column: an entry's notes open under its bullets instead.
 //
 // Sheet text sits in cells marked data-theme="light", which re-declares the light tokens for
 // that subtree (globals.css). Each cell sets its colour again because `color` is inherited as
@@ -82,21 +89,38 @@ function Row({
 }
 
 function Bullet({ bullet }: { bullet: ResumeBullet }) {
-  const { notes } = bullet;
   return (
-    <li id={bullet.id} className={cn("group", row)}>
-      <Paper className="relative pl-5">
-        <span
-          aria-hidden
-          className="absolute left-1 transition-colors duration-120 ease-out group-focus-within:text-accent group-hover:text-accent"
-        >
-          •
-        </span>
-        {bullet.text}
+    <li id={bullet.id} className="relative pl-5">
+      <span aria-hidden className="absolute left-1">
+        •
+      </span>
+      {bullet.text}
+    </li>
+  );
+}
+
+function Entry({ entry, className }: { entry: ResumeEntry; className?: string }) {
+  const notes = entryNotes(entry);
+  return (
+    <div className={cn("group", row, className)}>
+      <Paper>
+        <Row row={entry.head} as="h3" />
+        {entry.sub && <Row row={entry.sub} as="p" />}
+        {entry.lines.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+        {entry.bullets.length > 0 && (
+          // role="list": Safari drops list semantics from a list styled without markers.
+          <ul role="list" className="mt-1 grid gap-1">
+            {entry.bullets.map((bullet) => (
+              <Bullet key={bullet.id} bullet={bullet} />
+            ))}
+          </ul>
+        )}
         {notes.length > 0 && <EvidenceDetails notes={notes} />}
       </Paper>
       {notes.length > 0 && <EvidenceMargin notes={notes} />}
-    </li>
+    </div>
   );
 }
 
@@ -119,23 +143,7 @@ function Section({ section }: { section: ResumeSection }) {
       )}
       {section.kind === "entries" &&
         section.entries.map((entry, index) => (
-          <div key={entry.head.left} className={cn(index > 0 && "mt-4", row)}>
-            <Paper>
-              <Row row={entry.head} as="h3" />
-              {entry.sub && <Row row={entry.sub} as="p" />}
-              {entry.lines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </Paper>
-            {entry.bullets.length > 0 && (
-              // role="list": Safari drops list semantics from a list styled without markers.
-              <ul role="list" className={cn("mt-1 grid gap-1", row)}>
-                {entry.bullets.map((bullet) => (
-                  <Bullet key={bullet.id} bullet={bullet} />
-                ))}
-              </ul>
-            )}
-          </div>
+          <Entry key={entry.head.left} entry={entry} className={cn(index > 0 && "mt-4")} />
         ))}
     </section>
   );
