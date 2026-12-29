@@ -8,6 +8,7 @@ let next: ((time: number) => void) | null = null;
 let see: (visible: boolean) => void = () => {};
 let resized: () => void = () => {};
 let reduced = false;
+let later: (() => void) | null = null;
 let click: (link: object | null) => void = () => {};
 const saved = { ...globalThis };
 const realNow = performance.now;
@@ -15,6 +16,7 @@ const realNow = performance.now;
 beforeEach(() => {
   now = 0;
   next = null;
+  later = null;
   reduced = false;
   performance.now = () => now;
   Object.assign(globalThis, {
@@ -29,6 +31,8 @@ beforeEach(() => {
     matchMedia: () => ({ matches: reduced }),
     requestAnimationFrame: (f: (time: number) => void) => ((next = f), 1),
     cancelAnimationFrame: () => (next = null),
+    setTimeout: (f: () => void) => ((later = f), 1),
+    clearTimeout: () => (later = null),
     IntersectionObserver: class {
       constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
         see = (isIntersecting) => callback([{ isIntersecting }]);
@@ -54,6 +58,8 @@ afterEach(() => {
     "matchMedia",
     "requestAnimationFrame",
     "cancelAnimationFrame",
+    "setTimeout",
+    "clearTimeout",
     "IntersectionObserver",
     "ResizeObserver",
   ] as const) {
@@ -153,12 +159,14 @@ test("stands still while another page opens, so that page gets the processor", (
   step(16);
   expect(times).toEqual([16, 32]);
   click(link);
-  step(16);
-  step(1000);
-  expect(times).toEqual([16, 32]);
+  // Not even an empty frame: each one costs the browser work.
+  expect(next).toBeNull();
+  see(true);
+  expect(next).toBeNull();
   // Still here after a while: the page didn't change after all, so go on from the same picture.
-  step(4000);
-  expect(times).toEqual([16, 32, 82]);
+  later!();
+  step(16);
+  expect(times).toEqual([16, 32, 48]);
 });
 
 test("a slow device draws less often, at the same speed", () => {

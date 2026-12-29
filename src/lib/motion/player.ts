@@ -58,7 +58,7 @@ export function createPlayer({
   let named = -1;
   let cost = 0;
   let painted = 0;
-  let quietUntil = 0;
+  let leaving: ReturnType<typeof setTimeout> | undefined;
 
   function paint() {
     const width = canvas.clientWidth;
@@ -93,13 +93,8 @@ export function createPlayer({
     frame = 0;
     if (!running || !visible) return;
     // A long gap (a background tab) counts as one frame, so the picture never jumps.
-    const passed = Math.min(50, now - last);
+    time += Math.min(50, now - last);
     last = now;
-    if (now < quietUntil) {
-      frame = requestAnimationFrame(tick);
-      return;
-    }
-    time += passed;
     if (stopWhenShown && time >= zoom) {
       time = zoom;
       stopWhenShown = false;
@@ -120,7 +115,7 @@ export function createPlayer({
   }
 
   function wake() {
-    if (frame || !running || !visible) return;
+    if (frame || leaving || !running || !visible) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
@@ -128,7 +123,14 @@ export function createPlayer({
   function onClick(event: MouseEvent) {
     const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
     if (!link || link.target || link.origin !== location.origin) return;
-    if (link.pathname !== location.pathname) quietUntil = performance.now() + LEAVING;
+    if (link.pathname === location.pathname) return;
+    cancelAnimationFrame(frame);
+    clearTimeout(leaving);
+    frame = 0;
+    leaving = setTimeout(() => {
+      leaving = undefined;
+      wake();
+    }, LEAVING);
   }
   document.addEventListener("click", onClick);
 
@@ -161,6 +163,7 @@ export function createPlayer({
       resize.disconnect();
       document.removeEventListener("click", onClick);
       cancelAnimationFrame(frame);
+      clearTimeout(leaving);
     },
   };
 }
