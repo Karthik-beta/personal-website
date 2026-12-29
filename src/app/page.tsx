@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getImageProps } from "next/image";
+import { Suspense } from "react";
 import { helloImage } from "@/components/about/hello-image";
 import { Contact } from "@/components/home/contact";
 import { Dawn } from "@/components/home/dawn";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 export default function Home() {
   const { src, srcSet, sizes } = getImageProps({ ...helloImage, alt: "" }).props;
   return (
+    // Each section is in a Suspense so that React starts them one at a time, letting taps in between.
     // Night, then day, then night again: the page follows the light (ADR 0038).
     <main id="content">
       <NightPage />
@@ -29,12 +31,20 @@ export default function Home() {
       <Hero />
       <Dawn />
       <div data-theme="light" className="bg-paper text-ink">
-        <Showcase />
-        <Proof />
+        <Suspense>
+          <Showcase />
+        </Suspense>
+        <Suspense>
+          <Proof />
+        </Suspense>
       </div>
       <Dawn dusk />
-      <OpenSource />
-      <Contact />
+      <Suspense>
+        <OpenSource />
+      </Suspense>
+      <Suspense>
+        <Contact />
+      </Suspense>
       <WarmUp image={{ src, srcSet, sizes }} />
     </main>
   );

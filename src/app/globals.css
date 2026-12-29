@@ -622,6 +622,13 @@
   }
 }
 
+/* A long section far down a page: measured and painted only as the reader gets near. Its links are
+   still found by search and find-in-page. */
+@utility lay-out-late {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 60rem;
+}
+
 /* These pages set their own colours, so the theme switch would do nothing there. */
 :root:is([data-night], [data-hour]) [data-theme-toggle] {
   display: none;

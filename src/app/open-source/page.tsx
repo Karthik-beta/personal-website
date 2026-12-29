@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { LightBoard } from "@/components/open-source/light-board";
 import { Contributions, Credits, OwnProjectEntry } from "@/components/open-source/sections";
@@ -77,7 +78,9 @@ export default async function OpenSourcePage() {
           </h1>
           <p className="max-w-[60ch] text-lg text-muted">{openSource.lead}</p>
         </header>
-        <LightBoard projects={board} latest={merged.at(-1)?.id ?? ""} />
+        <Suspense>
+          <LightBoard projects={board} latest={merged.at(-1)?.id ?? ""} />
+        </Suspense>
 
         {[
           { id: "libraries", title: "Libraries", projects: openSource.libraries },
@@ -97,7 +100,7 @@ export default async function OpenSourcePage() {
           </section>
         ))}
 
-        <section aria-labelledby="contributions" className="grid gap-6">
+        <section aria-labelledby="contributions" className="grid gap-6 lay-out-late">
           <MarginGrid>
             <div className="grid max-w-[65ch] gap-2">
               <h2 id="contributions" className="text-2xl font-medium tight-heading">
@@ -118,7 +121,7 @@ export default async function OpenSourcePage() {
         </section>
 
         {credited && (
-          <section aria-labelledby="credits" className="grid gap-6">
+          <section aria-labelledby="credits" className="grid gap-6 lay-out-late">
             <MarginGrid>
               <div className="grid max-w-[65ch] gap-2">
                 <h2 id="credits" className="text-2xl font-medium tight-heading">
@@ -135,7 +138,7 @@ export default async function OpenSourcePage() {
           </section>
         )}
 
-        <section aria-labelledby="activity" className="grid gap-6">
+        <section aria-labelledby="activity" className="grid gap-6 lay-out-late">
           <MarginGrid>
             <h2 id="activity" className="text-2xl font-medium tight-heading">
               Activity
