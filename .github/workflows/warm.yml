@@ -1,0 +1,35 @@
+# After each production build, has the site fill Mumbai's cache (ADR 0049). No browser runs here, so
+# none of the analytics scripts do either, and nothing is counted as a visit.
+name: Warm Mumbai
+
+on: status
+
+permissions: {}
+
+concurrency:
+  group: warm
+  cancel-in-progress: true
+
+jobs:
+  warm:
+    if: >-
+      github.event.context == 'Vercel' && github.event.state == 'success' &&
+      contains(github.event.branches.*.name, 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wait for this build to be live, then warm it
+        env:
+          SHA: ${{ github.event.sha }}
+        run: |
+          for try in $(seq 20); do
+            answer=$(curl -s --max-time 90 https://karthik.nz/api/warm || true)
+            echo "$answer"
+            if jq -e --arg sha "$SHA" \
+              '.commit == $sha and .failed == [] and .cities.bom1 > 0' <<< "$answer"; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Mumbai was not warmed for $SHA"
+          exit 1

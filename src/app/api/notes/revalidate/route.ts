@@ -1,5 +1,6 @@
 import { revalidateTag } from "next/cache";
 import { after } from "next/server";
+import { fillEdgeCache } from "@/lib/edge-cache";
 import { pingIndexNow } from "@/lib/indexnow";
 import { getDraftNotes, getNotes, notesTag } from "@/lib/notes";
 import { notesRepo } from "@/lib/notes/github";
@@ -49,15 +50,9 @@ export async function POST(request: Request) {
         ...slugs.map((slug) => `${site.url}/notes/${slug}`),
       ];
       // Render the changed pages now, so the first reader after a merge gets a cached page
-      // instead of waiting for a cold render. Runs no client code, so it's never a visit.
-      await Promise.allSettled(
-        urls.map((url) =>
-          fetch(url, {
-            headers: { "User-Agent": "Mozilla/5.0 (compatible; karthik.nz cache warm-up)" },
-            signal: AbortSignal.timeout(15_000),
-          }).then((res) => res.arrayBuffer()),
-        ),
-      );
+      // instead of waiting for a cold render. Runs in Mumbai (vercel.json), so it fills the cache
+      // there. Runs no client code, so it's never a visit.
+      await fillEdgeCache(urls.map((url) => new URL(url).pathname));
       const status = await pingIndexNow(urls);
       console.log(`[notes] IndexNow answered ${status} for ${urls.length} URLs`);
     } catch (error) {

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/warm/route.ts": { "regions": ["bom1"], "maxDuration": 60 },
+    "src/app/api/notes/revalidate/route.ts": { "regions": ["bom1"], "maxDuration": 60 }
+  }
+}
