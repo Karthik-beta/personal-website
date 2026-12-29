@@ -622,8 +622,8 @@
   }
 }
 
-/* A long section far down a page: measured and painted only as the reader gets near. Its links are
-   still found by search and find-in-page. */
+/* A long section far down a page: measured and painted only as the reader gets near. Not for
+   a page with links to a section below: its height is a guess until then, so they land off. */
 @utility lay-out-late {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 60rem;

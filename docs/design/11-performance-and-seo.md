@@ -91,7 +91,24 @@ page (2026-12-29). Previews don't load Tag Manager, so the live scores can come 
 | `/open-source` | phone   | 92          | 97\*          | 1.3 s     | 350 ms     |
 | `/work/aria`   | phone   | 94          | 100           | 0.9 s     | 300 ms     |
 
-\* The panel that stays at the foot of the screen covers part of one light until the page scrolls.
+\* The panel stayed at the foot of the screen and covered part of one light. On phones it now sits
+above the lights, and the page scores 100.
+
+Later the same day, after the changes below, the page's own long tasks on a simulated phone (layout
+and painting on the home page, after the first words) fell from about 580 ms to about 190 ms. The
+performance score didn't follow: in three alternating runs home scored 86, 88 and 90, and the
+plain-text `/privacy` 82, 87 and 96. What remains is React and Next.js starting, on a computer busy
+with other programs. Judge the score on the live site with PageSpeed Insights.
+
+- **No `:has()` on the root.** Rules such as `:root:has(main[data-night])` made the browser recheck the
+  whole page for every change to the hero's count: 7 ms each on a desktop, now under 0.1 ms. A page's
+  light is an attribute on `<html>` instead (`src/lib/page-light.ts`).
+- **No date formats at startup.** The first `Intl.DateTimeFormat` cost a slow phone about 0.2 s.
+  Bengaluru's time is arithmetic, because India's clocks never change.
+- **Long lists wait.** The sections under Open source's lights are laid out as the reader nears them
+  (`lay-out-late`). Not used on the home page, where links to `#contact` then landed about 100 px off.
+- **Tried and dropped:** a `<Suspense>` around each home section. The server then sent them hidden, to
+  be swapped in by a script.
 
 ## How we get there
 

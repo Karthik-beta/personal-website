@@ -29,17 +29,11 @@ export default function Home() {
       <Hero />
       <Dawn />
       <div data-theme="light" className="bg-paper text-ink">
-        <div className="lay-out-late">
-          <Showcase />
-        </div>
-        <div className="lay-out-late">
-          <Proof />
-        </div>
+        <Showcase />
+        <Proof />
       </div>
       <Dawn dusk />
-      <div className="lay-out-late">
-        <OpenSource />
-      </div>
+      <OpenSource />
       <Contact />
       <WarmUp image={{ src, srcSet, sizes }} />
     </main>

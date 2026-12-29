@@ -121,15 +121,15 @@ file fully before doing anything in this repo.
 - **Site facts** (name, email, links, description): `src/lib/site.ts`. Change facts there only.
 - **Home and About (ADR 0038):** sections in `src/components/home/`, words in `src/content/home.ts`.
   Canvas drawing is plain TypeScript in `src/lib/motion/` (`player.ts` runs a loop, `globe.ts` and
-  `tiles.ts` draw), its colours repeated from `globals.css` in `palette.ts`. A page with `data-night`
-  on its `<main>` is night in both themes. Tile pictures in `tiles.ts` follow the order of
+  `tiles.ts` draw), its colours repeated from `globals.css` in `palette.ts`. `<NightPage />`
+  makes a page night in both themes; add its path to `src/lib/page-light.ts` too, for the first paint. Tile pictures in `tiles.ts` follow the order of
   `home.showcase.projects`.
 - **Hero (ADR 0043):** described in `docs/design/15-hero.md`. A script in the page starts it
   (`src/lib/motion/hero-inline.json`); run `bun run hero:build` after changing `globe.ts`,
   `player.ts`, `hero.ts` or `palette.ts`. Pages fetched ahead: `src/components/site/warm-up.tsx`.
 - **About pictures (ADR 0039):** sections in `src/components/about/`, photos and posters in
   `assets/photo/about/`. A photo and its poster must share the same crop. `data-at` on a section sets
-  the page's colours (`main[data-hour]` in `globals.css`). The time-of-day line is
+  the page's colours (`:root[data-hour]` in `globals.css`). The time-of-day line is
   `src/lib/daylight.ts`, its words in `src/content/home.ts`.
 - **Structured data:** `src/lib/structured-data.ts`. Bump `site.updated` or a case study's
   `updated` when its content changes (sitemap and JSON-LD dates).
