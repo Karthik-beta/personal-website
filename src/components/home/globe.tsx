@@ -1,40 +1,33 @@
 "use client";
 
-import { useRef } from "react";
 import { home } from "@/content/home";
-import { createGlobe, LOOP, WHOLE } from "@/lib/motion/globe";
+import { takeHero } from "@/lib/motion/hero";
 import { PauseButton } from "./pause-button";
 import { usePlayer } from "./use-player";
 
-/** The hero's moving Earth, filling the section behind the words, and the count under them. */
+/** The hero's moving Earth, filling the section behind the words, and the count under them. On a
+ *  full page load the script in Hero has already started both, hence the hydration notes. */
 export function Globe() {
-  const count = useRef<HTMLParagraphElement>(null);
-  const { canvas, player, running } = usePlayer(() => ({
-    count: 1,
-    zoom: WHOLE,
-    hold: LOOP - WHOLE,
-    start: 0,
-    // Written straight to the element: it changes every frame, too often for React state.
-    draw: createGlobe((text, opacity) => {
-      if (!count.current) return;
-      if (count.current.textContent !== text) count.current.textContent = text;
-      count.current.style.opacity = String(opacity);
-    }, home.hero.firstLight),
-  }));
+  const { canvas, player, running } = usePlayer(takeHero);
 
   return (
     <>
       <canvas
         ref={canvas}
+        id="hero-earth"
         role="img"
         aria-label={home.hero.picture}
+        data-first-line={home.hero.firstLight}
+        suppressHydrationWarning
         className="absolute inset-0 size-full"
       />
       <p
-        ref={count}
         aria-hidden
+        suppressHydrationWarning
         className="absolute bottom-5 left-5 text-xl font-medium text-lit tabular-nums sm:left-8 lg:left-16 lg:text-2xl"
-      />
+      >
+        {home.hero.everyone}
+      </p>
       <PauseButton
         running={running}
         onClick={() => player.current?.toggle()}

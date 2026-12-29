@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
 import { cn } from "@/lib/cn";
+import { createPlayer } from "@/lib/motion/player";
 import { createTiles } from "@/lib/motion/tiles";
 import { PauseButton } from "./pause-button";
 import { usePlayer } from "./use-player";
@@ -15,14 +16,18 @@ const ZOOM = 3600;
 export function Showcase() {
   const { title, picture, projects } = home.showcase;
   const [current, setCurrent] = useState(0);
-  const { canvas, player, running } = usePlayer(() => ({
-    count: projects.length,
-    zoom: ZOOM,
-    hold: 2600,
-    start: ZOOM * 0.45,
-    draw: createTiles(),
-    onPicture: setCurrent,
-  }));
+  const { canvas, player, running } = usePlayer((canvas, onRunning) =>
+    createPlayer({
+      canvas,
+      count: projects.length,
+      zoom: ZOOM,
+      hold: 2600,
+      start: ZOOM * 0.45,
+      draw: createTiles(),
+      onPicture: setCurrent,
+      onRunning,
+    }),
+  );
 
   return (
     <section id="work" aria-labelledby="work-title" className="pb-16 lg:pb-28">

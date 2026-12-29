@@ -46,6 +46,8 @@ export const home = {
     availability: "Available now, in Bengaluru or remote in India",
     /** Under the headline while the Earth is a single light, before the count begins. */
     firstLight: "It starts with one person.",
+    /** Under the whole Earth, where the loop opens: the count's last value (globe.ts). */
+    everyone: "8 billion people",
     picture:
       "One point of light grows into the lights of the whole Earth, then the Earth becomes one point of light again.",
   },

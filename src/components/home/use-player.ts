@@ -1,22 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { createPlayer, type Player } from "@/lib/motion/player";
+import type { Player } from "@/lib/motion/player";
 
-type Setup = Omit<Parameters<typeof createPlayer>[0], "canvas" | "onRunning">;
+type Create = (canvas: HTMLCanvasElement, onRunning: (running: boolean) => void) => Player;
 
-/** Runs a canvas loop for as long as the component is on the page. `setup` is read once. */
-export function usePlayer(setup: () => Setup) {
+/** Runs a canvas loop for as long as the component is on the page. `create` is read once. */
+export function usePlayer(create: Create) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const player = useRef<Player>(null);
-  const first = useRef(setup);
+  const first = useRef(create);
   const [running, setRunning] = useState(true);
 
   useEffect(() => {
     if (!canvas.current) return;
-    const created = createPlayer({
-      ...first.current(),
-      canvas: canvas.current,
-      onRunning: setRunning,
-    });
+    const created = first.current(canvas.current, setRunning);
     player.current = created;
     return () => created.destroy();
   }, []);

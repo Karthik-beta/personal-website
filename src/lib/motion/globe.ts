@@ -94,7 +94,8 @@ function zoomAt(time: number) {
 /** Draws the loop; `caption` gets the line under the headline and how visible it is. */
 export function createGlobe(caption: (text: string, opacity: number) => void, firstLine: string) {
   const landDots = dots((la, i) => isLand((78 - la) / 2, i), 78, -56);
-  const seaDots = dots((la, i) => !isLand(Math.round((78 - la) / 2), i), 89, -89);
+  // Only needed once the Earth shrinks, so the first picture doesn't wait for them.
+  let seaDots: Dot[] | undefined;
   const sun = sunDirection(new Date());
 
   // The first light: the land dot nearest Bengaluru, which the camera starts on.
@@ -151,12 +152,12 @@ export function createGlobe(caption: (text: string, opacity: number) => void, fi
         const y = (p[2] * ca - u * sa) * r;
         const distance = Math.hypot(x, y);
         if (distance > edge * 1.4) return;
-        const angle = Math.acos(Math.min(1, facing)) * (0.8 + p[3] * 0.4);
+        const angle = () => Math.acos(Math.min(1, facing)) * (0.8 + p[3] * 0.4);
         const on = water
-          ? smooth((merge * 2.6 - angle) / 0.7)
+          ? smooth((merge * 2.6 - angle()) / 0.7)
           : front >= 9
             ? 1
-            : smooth((front - angle) / (front * 0.4));
+            : smooth((front - angle()) / (front * 0.4));
         const visible = on * (1 - smooth((distance / edge - 1) / 0.4)) * smooth(facing * 5);
         if (visible < 0.02) return;
         const q = size * (0.5 + 0.5 * facing) * visible;
@@ -167,7 +168,10 @@ export function createGlobe(caption: (text: string, opacity: number) => void, fi
         path.arc(X + x, Y - y, q, 0, 7);
       };
       for (const p of landDots) put(p, false);
-      if (merge > 0) for (const p of seaDots) put(p, true);
+      if (merge > 0) {
+        seaDots ??= dots((la, i) => !isLand(Math.round((78 - la) / 2), i), 89, -89);
+        for (const p of seaDots) put(p, true);
+      }
       dusk.forEach((colour, i) => {
         g.fillStyle = colour;
         g.fill(paths[i]);

@@ -17,6 +17,7 @@
     "check": "bun run lint && bun run typecheck && bun run format:check && bun run test",
     "test": "bun test src",
     "wiki:sync": "bun scripts/sync-wiki.ts",
+    "hero:build": "bun scripts/build-hero.ts",
     "brand": "python -I scripts/build-brand.py",
     "oss:snapshot": "bun scripts/open-source-snapshot.ts",
     "agent-docs:check": "bun scripts/check-agent-docs.ts",
