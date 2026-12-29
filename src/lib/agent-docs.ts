@@ -99,6 +99,7 @@ async function homeMarkdown() {
     link(home.openSource.link, "/open-source"),
     `## ${contact.title}`,
     contact.lead,
+    contact.role,
     link(site.email, `mailto:${site.email}`),
     links([
       { label: contact.actions.resume, href: site.resume },

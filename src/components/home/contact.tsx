@@ -19,6 +19,7 @@ export async function Contact() {
             {contact.title}
           </h2>
           <p className="max-w-[33rem]">{contact.lead}</p>
+          <p className="max-w-[33rem] text-muted">{contact.role}</p>
           <CopyEmail email={site.email} />
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {[

@@ -44,6 +44,8 @@ export type CaseStudy = {
   title: string;
   /** The page's <title> in search results: the name plus what it is, from the summary. */
   searchTitle: string;
+  /** The sentence on its link-preview image. */
+  linkPreview: string;
   /** One sentence, for the page lede, metadata and the link preview. */
   summary: string;
   role: string;
@@ -83,13 +85,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "aria",
     title: "Aria",
-    searchTitle: "Aria: asset and inventory ERP modules",
+    searchTitle: "Aria: a B2B ERP built from scratch",
+    linkPreview: "One engineer. An empty repo. 12 customer deployments.",
     summary:
-      "Core asset and inventory modules, and the platform beneath them, for Pivotr’s modular B2B ERP. Built as the company’s only engineer and taken through 12 customer deployments.",
+      "The core of Pivotr’s modular B2B ERP: asset management, inventory and the platform beneath them. One engineer took it from an empty repo to 12 customer deployments.",
     role: "Co-founder and the only engineer, Pivotr",
     when: { label: "June 2025 – September 2026", from: "2025-06", to: "2026-09" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-29",
     stack: [
       "TypeScript",
       "NestJS",
@@ -138,13 +141,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "job-matcher",
     title: "Job Matcher",
-    searchTitle: "Job Matcher: self-hosted job listing scorer",
+    searchTitle: "Job Matcher: self-hosted AI job search",
+    linkPreview: "It reads the job boards so I don’t have to.",
     summary:
-      "A self-hosted tool that watches the job boards I follow and scores every new listing against my resume. I use it in my own job hunt.",
+      "A self-hosted tool that watches the job boards I follow and scores every new listing against my resume with an LLM. I use it in my own job hunt.",
     role: "Sole developer",
     when: { label: "October 2026", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-29",
     stack: [
       "TypeScript",
       "Bun",
@@ -202,13 +206,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "workclock",
     title: "workclock",
-    searchTitle: "workclock: business-time library",
+    searchTitle: "workclock: fast business-time library",
+    linkPreview: "9.9 minutes of work, done in 2.14 seconds.",
     summary:
-      "A maintained, correct replacement for an unmaintained business-time library, with one Rust core shared by Rust, Python and JavaScript.",
+      "Working hours, SLAs, shifts, holidays and time zones, computed correctly. One Rust core, 280× faster than the Python library it replaces across a million pairs.",
     role: "Author and maintainer",
     when: { label: "October 2026", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-29",
     stack: ["Rust", "jiff", "Python (PyO3)", "WebAssembly", "TypeScript"],
     links: [
       { href: "https://workclock.karthik.nz/docs/", label: "Read the docs" },
@@ -262,13 +267,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "blinkql",
     title: "Blinkql",
-    searchTitle: "Blinkql: in-browser SQL on local files",
+    searchTitle: "Blinkql: SQL on files in your browser",
+    linkPreview: "A million rows. The first ones in 135 ms.",
     summary:
-      "An in-browser SQL workbench that queries CSV, Parquet and JSON files on your own machine, with no upload. Every performance change is benchmarked and published.",
+      "A SQL workbench in a browser tab, for CSV, Parquet and JSON files too big or too private to upload. A million-row file shows its first rows in 135 ms.",
     role: "Creator and maintainer",
     when: { label: "October 2026 – now", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-29",
     stack: [
       "TypeScript",
       "React",
@@ -322,6 +328,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "fiscalclock",
     title: "fiscalclock",
     searchTitle: "fiscalclock: fiscal calendar engine",
+    linkPreview: "Not every year ends in December.",
     summary:
       "An open-source fiscal calendar engine: describe a fiscal calendar as JSON, and get the fiscal year, quarter, period and week of any date, with the same answers in Rust, Python and JavaScript.",
     role: "Author and maintainer",

@@ -1,17 +1,20 @@
-import { ogSize, renderOgImage } from "@/lib/og";
+import { openSource } from "@/content/open-source";
+import { getOpenSource } from "@/lib/open-source";
+import { lights } from "@/lib/open-source/words";
+import { ogSize, renderLightsCard } from "@/lib/og";
 import { site } from "@/lib/site";
 
-// Look v2. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
+// Look v3. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
 // cache by URL: bump this when og.tsx or this picture's text changes.
-export const alt = `Open source work by ${site.name}: workclock and fiscalclock, and fixes sent to other projects.`;
+export const alt = `Open source work by ${site.name}: one light for each pull request to other projects.`;
 export const size = ogSize;
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
-  return renderOgImage({
-    title: "Open source",
-    summary:
-      "workclock and fiscalclock on npm, PyPI and crates.io, and fixes sent to other projects.",
-    footer: "Bengaluru, India. Available now.",
+export default async function OpengraphImage() {
+  const merged = lights(await getOpenSource()).map((light) => light.merged);
+  return renderLightsCard({
+    title: openSource.title(merged.filter(Boolean).length),
+    // As many as fit in three rows of 18, newest last.
+    lights: merged.slice(-54),
   });
 }

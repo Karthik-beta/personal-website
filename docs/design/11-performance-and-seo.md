@@ -100,8 +100,8 @@ figures come from Lighthouse's simulated slow phone.
 
 Set with Next.js's Metadata API in `layout.tsx` and each page.
 
-- **Title template:** `%s | Karthik Parameshwara`. Home: "Karthik Parameshwara | Software
-  engineer".
+- **Title template:** `%s | Karthik Parameshwara`. Home: "Karthik Parameshwara | AI-native
+  full-stack engineer, Bengaluru". Words: [ADR 0040](../decisions/0040-search-and-link-previews.md).
 - **Description:** the approved one-line pitch, under 160 characters for home, plus a per-case-study
   summary.
 - **Canonical URL:** `https://karthik.nz` plus the path (`metadataBase`).
@@ -121,8 +121,10 @@ facts a reader can also see on the page, as Google's guidelines require.
   of ProfilePage.
 - **Person** (`@id` `https://karthik.nz/#person`): name, given and family name,
   `alternateName` "Karthik P" (the LinkedIn and resume name), photo, job title, description,
-  Bengaluru, MVJ College of Engineering, the hero's stack as `knowsAbout`, and the GitHub,
+  Bengaluru (Bangalore), MVJ College of Engineering, former companies, languages, the resume's
+  skills as `knowsAbout`, and the GitHub,
   LinkedIn and X profiles as `sameAs`.
+- **About:** an `AboutPage` about the same Person, listing the case studies.
 - **Each case study:** an `Article` (headline, summary, preview image, published and updated
   dates) whose author and publisher point to the Person `@id`, plus a two-step `BreadcrumbList`
   (Karthik Parameshwara › project). Google shows breadcrumbs on desktop only.

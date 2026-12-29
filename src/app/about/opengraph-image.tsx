@@ -1,17 +1,12 @@
 import { home } from "@/content/home";
-import { ogSize, renderOgImage } from "@/lib/og";
-import { site } from "@/lib/site";
+import { ogSize, renderPosterCard } from "@/lib/og";
 
-// Look v1. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
+// Look v2. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
 // cache by URL: bump this when og.tsx or this picture's text changes.
-export const alt = `About ${site.name}.`;
+export const alt = `${home.about.hello.title} ${home.about.pictures.hello}.`;
 export const size = ogSize;
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 export default function OpengraphImage() {
-  return renderOgImage({
-    title: `About ${site.name}`,
-    summary: home.about.description,
-    footer: "Bengaluru, India. Available now.",
-  });
+  return renderPosterCard({ title: home.about.hello.title, role: "AI-native full-stack engineer" });
 }

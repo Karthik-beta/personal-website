@@ -20,7 +20,11 @@ const RAD = Math.PI / 180;
 const ramp = (z: number, from: number, to: number) => smooth((from - z) / (from - to));
 
 /** Dots on a 2-degree grid, thinned towards the poles so they stay evenly spaced. */
-function dots(keep: (latitude: number, column: number) => boolean, north: number, south: number) {
+export function dots(
+  keep: (latitude: number, column: number) => boolean,
+  north: number,
+  south: number,
+) {
   const found: Dot[] = [];
   for (let latitude = north, row = 0; latitude >= south; latitude -= 2, row++) {
     const la = latitude * RAD;

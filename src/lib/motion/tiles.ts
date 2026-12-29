@@ -62,8 +62,8 @@ function globe(x: number, y: number) {
 }
 
 /** In the order of `home.showcase.projects`: a dashboard, a clock, a table, a bell, the world. */
-const pictures = () => [
-  picture([
+export const tileRows = () => [
+  [
     "############",
     "#o##########",
     "############",
@@ -75,9 +75,9 @@ const pictures = () => [
     "#+##+##+oo+#",
     "#+##+##+oo+#",
     "############",
-  ]),
-  picture(round(13, (x, y, d) => (d > 5.2 ? "#" : clockHand(x, y) ? "o" : "+"))),
-  picture([
+  ],
+  round(13, (x, y, d) => (d > 5.2 ? "#" : clockHand(x, y) ? "o" : "+")),
+  [
     "#############",
     "#############",
     "+++#++++#++++",
@@ -88,8 +88,8 @@ const pictures = () => [
     "#############",
     "+++#++++#++++",
     "+++#++++#++++",
-  ]),
-  picture([
+  ],
+  [
     "......##......",
     "....######....",
     "...########...",
@@ -103,12 +103,12 @@ const pictures = () => [
     "..............",
     ".....oooo.....",
     "......oo......",
-  ]),
-  picture(round(17, globe)),
+  ],
+  round(17, globe),
 ];
 
 export function createTiles() {
-  const all = pictures();
+  const all = tileRows().map(picture);
 
   const square = (g: CanvasRenderingContext2D, x: number, y: number, half: number) => {
     const side = half * 2;

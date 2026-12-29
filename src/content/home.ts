@@ -35,6 +35,9 @@ export type Project = {
 const gh = (repo: string) => `https://github.com/Karthik-beta/${repo}`;
 
 export const home = {
+  /** The home page's link-preview image: the sentence, then the smaller line under it. */
+  linkPreview: ["I haven’t built for 8 billion people yet.", "That’s the job I want."],
+
   hero: {
     /** Two lines, broken where a reader would pause. */
     headline: ["It’s always daytime for someone.", "I want to build for all of them."],
@@ -117,8 +120,9 @@ export const home = {
   facts: [
     { label: "Role", value: "Full-stack software engineer, AI-native" },
     { label: "Experience", value: "3+ years" },
+    { label: "Looking for", value: "A full-stack or backend role" },
     { label: "Availability", value: "Available now" },
-    { label: "Location", value: "Bengaluru, or remote in India" },
+    { label: "Location", value: "Bengaluru (Bangalore), or remote in India" },
     {
       label: "Stack",
       value:
@@ -269,9 +273,11 @@ export const home = {
 
   about: {
     title: "About",
+    /** For <title>: what someone would search for. */
+    searchTitle: "Full-stack engineer and ex-co-founder",
     /** The page's meta description, and its summary in llms.txt. */
     description:
-      "How Karthik Parameshwara got here: two companies, 30+ customer deployments, and the projects built along the way.",
+      "Karthik Parameshwara, full-stack engineer in Bengaluru: a first online store in 2020, co-founding Pivotr, 30+ customer deployments, and what’s next.",
     photoAlt: "Karthik Parameshwara",
     hello: {
       title: "Hi, I’m Karthik.",
@@ -332,6 +338,8 @@ export const home = {
   contact: {
     title: "The sun is up somewhere. Let’s build.",
     lead: "I love taking an idea from nothing to something people use every day. I want the next one to reach the whole world.",
+    /** For anyone matching a job to a person, and for search engines. */
+    role: "I’m looking for a full-stack or backend engineering role, in Bengaluru (Bangalore) or remote in India. TypeScript, Node.js, React, Next.js, PostgreSQL, Python and Rust.",
     actions: {
       email: "Email me",
       resume: "Resume",

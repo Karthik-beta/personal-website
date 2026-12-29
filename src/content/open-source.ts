@@ -21,7 +21,7 @@ export const openSource = {
   lead: "Each full light is a change that a project’s own team read and accepted. The hollow ones are waiting for an answer. Pick one. This page updates from GitHub every hour.",
   /** The page's meta description, and its summary in llms.txt. */
   description:
-    "Libraries Karthik Parameshwara maintains, pull requests and issue reports to other projects, security credits, and daily activity, live from GitHub and the package registries.",
+    "Open source by Karthik Parameshwara: the Rust libraries workclock and fiscalclock, and merged pull requests to Zed, T3 Code, Haystack and more. Live from GitHub.",
   github: "Karthik-beta",
   /** Where the activity timesheet starts; it grows from here, week by week (Karthik, 2026-11-01). */
   since: "2026-10-01",

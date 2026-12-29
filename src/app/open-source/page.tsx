@@ -22,7 +22,7 @@ import { openSourceStructuredData } from "@/lib/structured-data";
 const { description } = openSource;
 
 export const metadata: Metadata = {
-  title: "Open source",
+  title: "Open source: TypeScript, Rust, Python",
   description,
   alternates: { canonical: "/open-source" },
   // openGraph and twitter replace the layout's objects rather than merging, so repeat the shared fields.
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     locale: "en_GB",
     siteName: site.name,
     url: "/open-source",
-    title: `Open source | ${site.name}`,
+    title: `Open source: TypeScript, Rust, Python | ${site.name}`,
     description,
   },
   twitter: {
     card: "summary_large_image",
     creator: site.x,
-    title: `Open source | ${site.name}`,
+    title: `Open source: TypeScript, Rust, Python | ${site.name}`,
     description,
   },
 };

@@ -6,12 +6,12 @@ import { JsonLd } from "@/components/site/json-ld";
 import { TextLink } from "@/components/ui/text-link";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { askAi } from "@/content/ask-ai";
-import { resume, resumeDescription as description } from "@/content/resume";
+import { resume, resumeDescription as description, resumeTitle } from "@/content/resume";
 import { site } from "@/lib/site";
 import { resumeStructuredData } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Resume",
+  title: resumeTitle,
   description,
   alternates: { canonical: "/resume" },
   // openGraph and twitter replace the layout's objects rather than merging, so repeat the shared fields.
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     locale: "en_GB",
     siteName: site.name,
     url: "/resume",
-    title: `Resume | ${site.name}`,
+    title: `${resumeTitle} | ${site.name}`,
     description,
   },
   twitter: {
     card: "summary_large_image",
     creator: site.x,
-    title: `Resume | ${site.name}`,
+    title: `${resumeTitle} | ${site.name}`,
     description,
   },
 };

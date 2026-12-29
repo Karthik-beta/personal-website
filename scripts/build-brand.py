@@ -1,5 +1,5 @@
 """
-Builds the brand assets from the real Instrument Sans font (docs/design/08-imagery-and-identity.md).
+Builds the brand assets from the real fonts, Instrument Sans (monogram) and Familjen Grotesk (docs/design/08-imagery-and-identity.md).
 
     python -I scripts/build-brand.py
 
@@ -25,21 +25,23 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-VARIABLE = ROOT / "assets/fonts/InstrumentSans[wdth,wght].ttf"
+INSTRUMENT = ROOT / "assets/fonts/InstrumentSans[wdth,wght].ttf"
+FAMILJEN = ROOT / "assets/fonts/FamiljenGrotesk[wght].ttf"
 STATIC = ROOT / "assets/fonts/static"
 BRAND = ROOT / "assets/brand"
 APP = ROOT / "src/app"
 
-ACCENT = "#2c3fb8"
-INK = "#15191f"
+# The site's night, light and ink (globals.css).
+NIGHT = "#07303a"
+LIT = "#ffc857"
+INK = "#07303a"
 WHITE = "#ffffff"
 
-# Static instances: name -> (width %, weight). W78 matches the site's headline width.
+# Static instances: name -> (variable font, axes).
 INSTANCES = {
-    "InstrumentSans-W78-Bold": (78, 700),
-    "InstrumentSans-W78-SemiBold": (78, 600),
-    "InstrumentSans-Regular": (100, 400),
-    "InstrumentSans-SemiBold": (100, 600),
+    "InstrumentSans-W78-Bold": (INSTRUMENT, {"wdth": 78, "wght": 700}),
+    "FamiljenGrotesk-Medium": (FAMILJEN, {"wght": 500}),
+    "FamiljenGrotesk-SemiBold": (FAMILJEN, {"wght": 600}),
 }
 
 CAP_RATIO = 0.46  # cap height as a share of the square
@@ -49,10 +51,10 @@ TRACKING = -0.02  # em
 
 def build_instances():
     STATIC.mkdir(parents=True, exist_ok=True)
-    for name, (width, weight) in INSTANCES.items():
+    for name, (variable, axes) in INSTANCES.items():
         # recalcTimestamp=False keeps the output byte-identical between runs.
-        source = TTFont(VARIABLE, recalcTimestamp=False)
-        font = instantiateVariableFont(source, {"wdth": width, "wght": weight})
+        source = TTFont(variable, recalcTimestamp=False)
+        font = instantiateVariableFont(source, axes)
         font.save(STATIC / f"{name}.ttf")
     return STATIC / "InstrumentSans-W78-Bold.ttf"
 
@@ -108,12 +110,12 @@ def raster(font_path, px, rounded=True, cap_ratio=CAP_RATIO, supersample=8):
     image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     radius = size * RADIUS_RATIO if rounded else 0
-    draw.rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=ACCENT)
+    draw.rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=NIGHT)
     font = ImageFont.truetype(str(font_path), size=round(upm * scale))
     left, _, right, _ = draw.textbbox((0, 0), "KP", font=font, anchor="ls")
     x = (size - (right - left)) / 2 - left
     baseline = (size + cap * scale) / 2
-    draw.text((round(x), round(baseline)), "KP", font=font, fill=WHITE, anchor="ls")
+    draw.text((round(x), round(baseline)), "KP", font=font, fill=LIT, anchor="ls")
     return image if supersample == 1 else image.resize((px, px), Image.LANCZOS)
 
 
@@ -127,10 +129,10 @@ def main():
     geo = layout(bold)
 
     BRAND.mkdir(parents=True, exist_ok=True)
-    write(BRAND / "monogram.svg", svg(geo, WHITE, ACCENT))
+    write(BRAND / "monogram.svg", svg(geo, LIT, NIGHT))
     write(BRAND / "monogram-ink.svg", svg(geo, INK))
     write(BRAND / "monogram-white.svg", svg(geo, WHITE))
-    write(APP / "icon.svg", svg(geo, WHITE, ACCENT))
+    write(APP / "icon.svg", svg(geo, LIT, NIGHT))
 
     raster(bold, 512).save(BRAND / "monogram-512.png", optimize=True)
     raster(bold, 180, rounded=False).convert("RGB").save(APP / "apple-icon.png", optimize=True)

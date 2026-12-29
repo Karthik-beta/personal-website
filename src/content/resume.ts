@@ -50,5 +50,8 @@ export const entryNotes = (entry: ResumeEntry) => [
   ).values(),
 ];
 
+/** For <title>: what a recruiter would search for. */
+export const resumeTitle = "Full-stack engineer resume";
+
 /** The page's meta description, and its summary in llms.txt. */
-export const resumeDescription = `${site.name}'s resume, with each line linked to the work behind it.`;
+export const resumeDescription = `${site.name}, full-stack software engineer in Bengaluru, India: TypeScript, Node.js, NestJS, React, Next.js, PostgreSQL, AWS, Docker, Python and Rust.`;

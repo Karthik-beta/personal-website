@@ -81,6 +81,7 @@ file fully before doing anything in this repo.
 | [0037](docs/decisions/0037-hide-promotional-pull-requests.md)    | Proposed: awesome lists, listings and other promotional PRs or issues are hidden from contributions (`hidden*` lists)           |
 | [0038](docs/decisions/0038-one-light.md)                         | Proposed: "One light" look (night, day, night), short home page, `/about`, open-source lights, founder resume                   |
 | [0039](docs/decisions/0039-about-in-pictures.md)                 | Proposed: About told in four photos that turn into posters, from sunrise to sunrise; last line fits the visitor's time of day   |
+| [0040](docs/decisions/0040-search-and-link-previews.md)          | Proposed: search words from real job posts (both city spellings), fuller Person schema, bold link-preview images per page       |
 
 ## Conventions
 
@@ -138,7 +139,8 @@ file fully before doing anything in this repo.
   cached for an hour. Needs `GITHUB_TOKEN` (read-only, server only) in Vercel; without it the
   GitHub part falls back to `src/content/open-source.snapshot.json`. Refresh that with
   `GITHUB_TOKEN=$(gh auth token) bun run oss:snapshot` when committing other work.
-- **Link-preview images:** `src/lib/og.tsx`, used by each `opengraph-image.tsx`. The image URL's
+- **Link-preview images (ADR 0040):** `src/lib/og.tsx` (artwork in `og-art.ts`), used by each
+  `opengraph-image.tsx`. The image URL's
   `?hash` comes only from the route file's text, so after changing how an image looks, bump the
   "Look v" comment in every `opengraph-image.tsx`, then re-inspect the URLs in LinkedIn's Post
   Inspector. Otherwise LinkedIn keeps its cached copy. A link already on the LinkedIn profile can

@@ -6,12 +6,14 @@ import { MarginGrid } from "@/components/home/margin-grid";
 import { Work } from "@/components/home/work";
 import { AskAi, McpConnect } from "@/components/site/ask-ai";
 import { CopyEmail } from "@/components/site/copy-email";
+import { JsonLd } from "@/components/site/json-ld";
 import { Container } from "@/components/ui/container";
 import { askAi } from "@/content/ask-ai";
 import { home } from "@/content/home";
 import { site } from "@/lib/site";
+import { aboutStructuredData } from "@/lib/structured-data";
 
-const { title, description } = home.about;
+const { searchTitle: title, description } = home.about;
 
 export const metadata: Metadata = {
   title,
@@ -37,6 +39,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <Hours>
+      <JsonLd data={aboutStructuredData()} />
       <Hello />
       <Story />
       <Company />

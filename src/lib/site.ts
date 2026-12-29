@@ -1,9 +1,9 @@
 // Confirmed facts only (see docs/content, local). Change here, not in components.
 export const site = {
   name: "Karthik Parameshwara",
-  title: "Karthik Parameshwara | Software engineer",
+  title: "Karthik Parameshwara | AI-native full-stack engineer, Bengaluru",
   description:
-    "AI-native full-stack software engineer who builds products end to end. Co-founded Pivotr; 30+ customer deployments across two companies. Available now in Bengaluru or remote in India.",
+    "AI-native full-stack engineer in Bengaluru (Bangalore): TypeScript, Node.js, React, PostgreSQL. Ex-co-founder, 30+ customer deployments. Available now.",
   url: "https://karthik.nz",
   x: "@K4rthik__",
   email: "karthikparam10@gmail.com",

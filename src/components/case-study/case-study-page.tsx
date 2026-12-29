@@ -11,7 +11,9 @@ import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { caseStudies, getCaseStudy, type CaseSection, type Slug } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
-import { ogSize, renderOgImage } from "@/lib/og";
+import { tileRows } from "@/lib/motion/tiles";
+import { ogSize, renderProjectCard } from "@/lib/og";
+import { extraTiles } from "@/lib/og-art";
 import { readingLabel, readingMinutes } from "@/lib/reading-time";
 import { site } from "@/lib/site";
 import { caseStudyStructuredData } from "@/lib/structured-data";
@@ -46,15 +48,18 @@ export function caseStudyMetadata(slug: Slug): Metadata {
 
 export const caseStudyOgSize = ogSize;
 
-/** Describes what the preview image shows: the project title and its summary. */
+/** Describes what the preview image shows. */
 export function caseStudyOgAlt(slug: Slug) {
   const study = getCaseStudy(slug);
-  return `${study.title}, a case study by ${site.name}. ${study.summary}`;
+  return `${study.title}, a case study by ${site.name}. ${study.linkPreview}`;
 }
+
+const [aria, workclock, blinkql] = tileRows();
+const pictures: Record<Slug, string[]> = { aria, workclock, blinkql, ...extraTiles };
 
 export function caseStudyOgImage(slug: Slug) {
   const study = getCaseStudy(slug);
-  return renderOgImage({ title: study.title, summary: study.summary, footer: "Case study" });
+  return renderProjectCard({ title: study.linkPreview, name: study.title, rows: pictures[slug] });
 }
 
 function Section({ id, title, section }: { id: string; title: string; section: CaseSection }) {
