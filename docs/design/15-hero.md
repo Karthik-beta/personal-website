@@ -108,7 +108,10 @@ If one of these fails, the hero looks or behaves differently. Update the saved c
 | `src/lib/motion/world.ts`           | Which grid points are land, from `src/content/world-map.json`                           |
 | `src/lib/motion/palette.ts`         | The colours, repeated from `globals.css` because a canvas can't read Tailwind classes   |
 
-There is no video, image or animation library. The drawing code and its map are 3.3 KB compressed.
+There is no video, image or animation library. The drawing code and its map are 3.5 KB compressed.
+
+Holding the Earth finds the visitor's own light (ADR 0045). From then on, one white dot at that place
+is drawn over the usual lights while the whole Earth is in view. Nobody else sees any difference.
 
 After changing anything the hero draws with, run `bun run hero:build`.
 

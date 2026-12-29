@@ -86,6 +86,7 @@ file fully before doing anything in this repo.
 | [0042](docs/decisions/0042-favicon.md)                           | The mark: a K whose raised arm is one yellow light, as favicon and in the header; replaces the "KP" monogram                    |
 | [0043](docs/decisions/0043-no-waiting.md)                        | The hero is drawn from the HTML before React and opens on the whole Earth; main pages fetched ahead; picture placeholders       |
 | [0044](docs/decisions/0044-later-tags-more-events.md)            | Tag Manager loads about 3 s after the page, with earlier clicks queued; new `section_view` and `demo_use` events                |
+| [0045](docs/decisions/0045-six-more-easter-eggs.md)              | Six more easter eggs (break, backup, your light, torch, SQL box, `page_karthik`); each loads only when found                    |
 
 ## Conventions
 
@@ -197,7 +198,10 @@ file fully before doing anything in this repo.
 - **Easter eggs (ADR 0019):** the console note is `src/instrumentation-client.ts`; the `curl`
   card is `src/app/card.txt/route.ts`, behind a user-agent rewrite in `next.config.ts`; the clock
   toggle is in `src/components/site/local-time.tsx`. All three share the time sentence in
-  `src/lib/bengaluru-time.ts`. Keep it to these: a new egg needs its own ADR.
+  `src/lib/bengaluru-time.ts`.
+- **More easter eggs (ADR 0045):** listener in `src/components/eggs/eggs.tsx`, words in
+  `src/content/eggs.ts`, logic in `src/lib/eggs/`, tables at `/query.json`. The torch's notes state facts
+  about the site: update them when those change. A new egg needs its own ADR.
 - **Working-hours line (ADR 0034):** under the clock in `src/components/site/local-time.tsx`. The
   hours are in `src/content/working-hours.ts` (add each year's holidays there); workclock runs on
   the server only (`src/lib/working-hours.ts`, `serverExternalPackages`), and
