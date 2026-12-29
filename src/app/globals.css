@@ -9,8 +9,7 @@
  * Any element can force a theme for its subtree with data-theme="light|dark".
  */
 :root,
-[data-theme="light"],
-:root:has(main[data-hour]) {
+[data-theme="light"] {
   --paper: #e8f0ed;
   --surface: #f6faf8;
   --band: #d3e2dd;
@@ -33,7 +32,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"], :has(main[data-hour])) {
     --paper: #07303a;
     --surface: #0c3b46;
     --band: #0c4250;
@@ -52,7 +51,7 @@
 }
 
 /* A page with data-night on its <main> is night in both themes, header and footer included. */
-[data-theme="dark"],
+[data-theme="dark"]:not(:has(main[data-hour])),
 :root:has(main[data-night]),
 :root:has(main[data-hour="night"]) {
   --paper: #07303a;
@@ -72,7 +71,9 @@
 }
 
 /* The About page (ADR 0039) moves from sunrise to day to night to the next sunrise as it scrolls.
-   Its day is the light theme above and its night the dark one; the two sunrises are here. */
+   Its day is the light theme above and its night the dark one; the two sunrises are here. The dark
+   rules skip the page instead of the light one naming it: the build merges a selector list into
+   :is(), which would lift :root above the dark setting on every page. */
 :root:has(main[data-hour="dawn"]) {
   --paper: #ffdf9f;
   --surface: #ffeac0;
@@ -117,8 +118,8 @@
   :root:has(main[data-hour]) {
     transition:
       --paper 400ms linear,
-      --ink 0s 200ms,
-      --muted 0s 200ms;
+      --ink 1ms 200ms,
+      --muted 1ms 200ms;
   }
 }
 
