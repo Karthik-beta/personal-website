@@ -14,11 +14,13 @@ import { feedPath } from "@/lib/notes/feed";
 import { absoluteMediaUrl } from "@/lib/notes/media";
 import { absoluteMarkdown } from "@/lib/notes/parse";
 import { activitySummary, formatDay, getOpenSource } from "@/lib/open-source";
+import type { Report } from "@/lib/open-source/fetch";
 import {
   advisoryLine,
   contributionTotals,
   creditTotals,
   projectCounts,
+  reportStatus,
   reportStatusText,
   fetchedAt,
   homeTeaser,
@@ -220,6 +222,12 @@ function creditsMarkdown(data: Awaited<ReturnType<typeof getOpenSource>>) {
   ].filter((part): part is string => Boolean(part));
 }
 
+/** As the page shows it: the first part of the status links to the fix. */
+const fixStatus = (report: Report, today: string, href: string) => {
+  const { lead, rest } = reportStatus(report, today);
+  return `${link(lead, href)} ${rest}`;
+};
+
 async function openSourceMarkdown() {
   const data = await getOpenSource();
   const at = fetchedAt(data.fetchedAt);
@@ -264,7 +272,7 @@ async function openSourceMarkdown() {
           line:
             `- Report: ${link(report.title, report.url)} · ${formatDay(report.filed, data.today)} · ` +
             (report.fix
-              ? `${reportStatusText(report, data.today)} (${link("fix", report.fix.url)})`
+              ? fixStatus(report, data.today, report.fix.url)
               : reportStatusText(report, data.today)),
         })),
       ].toSorted((a, b) => b.date.localeCompare(a.date));
