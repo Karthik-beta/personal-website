@@ -1,6 +1,6 @@
 # 0039: The About page told in pictures, from one sunrise to the next
 
-- Status: Proposed (look approved as mock O on 2026-12-29; awaiting Karthik's review of the preview)
+- Status: Accepted (Karthik approved going live on 2026-12-29)
 - Date: 2026-12-29
 - Extends: [0038](0038-one-light.md), [0012](0012-assets-generated-in-code.md)
 

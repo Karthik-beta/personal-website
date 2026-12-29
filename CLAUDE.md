@@ -79,9 +79,9 @@ file fully before doing anything in this repo.
 | [0035](docs/decisions/0035-note-figures-and-media.md)            | Notes phase 1: tolerant frontmatter, hero and figures from `images/<slug>/`, media route for published notes only, hero OG card |
 | [0036](docs/decisions/0036-note-shapes-phase-2.md)               | Notes phase 2: layout and accent fields; chart (JSON), callout, aside, output and demo fences; demos load only where used       |
 | [0037](docs/decisions/0037-hide-promotional-pull-requests.md)    | Proposed: awesome lists, listings and other promotional PRs or issues are hidden from contributions (`hidden*` lists)           |
-| [0038](docs/decisions/0038-one-light.md)                         | Proposed: "One light" look (night, day, night), short home page, `/about`, open-source lights, founder resume                   |
-| [0039](docs/decisions/0039-about-in-pictures.md)                 | Proposed: About told in four photos that turn into posters, from sunrise to sunrise; last line fits the visitor's time of day   |
-| [0040](docs/decisions/0040-search-and-link-previews.md)          | Proposed: search words from real job posts (both city spellings), fuller Person schema, bold link-preview images per page       |
+| [0038](docs/decisions/0038-one-light.md)                         | "One light" look (night, day, night), short home page, `/about`, open-source lights, founder resume                             |
+| [0039](docs/decisions/0039-about-in-pictures.md)                 | About told in four photos that turn into posters, from sunrise to sunrise; last line fits the visitor's time of day             |
+| [0040](docs/decisions/0040-search-and-link-previews.md)          | Search words from real job posts (both city spellings), fuller Person schema, bold link-preview images per page                 |
 | [0041](docs/decisions/0041-versions-from-github.md)              | workclock and fiscalclock versions come from their latest stable GitHub release, on Open source and both case studies           |
 | [0042](docs/decisions/0042-favicon.md)                           | The mark: a K whose raised arm is one yellow light, as favicon and in the header; replaces the "KP" monogram                    |
 | [0043](docs/decisions/0043-no-waiting.md)                        | The hero is drawn from the HTML before React and opens on the whole Earth; main pages fetched ahead; picture placeholders       |

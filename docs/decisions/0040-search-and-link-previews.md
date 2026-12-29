@@ -1,6 +1,6 @@
 # 0040: Search words from real job posts, and new link-preview images
 
-- Status: Proposed (awaiting Karthik's review of the preview)
+- Status: Accepted (Karthik approved going live on 2026-12-29)
 - Date: 2026-12-29
 - Extends: [0013](0013-search-and-security-headers.md), [0032](0032-search-console-fixes.md),
   [0012](0012-assets-generated-in-code.md), [0038](0038-one-light.md)

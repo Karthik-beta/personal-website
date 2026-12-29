@@ -1,6 +1,6 @@
 # 0038: "One light": a new look, a shorter home page and an About page
 
-- Status: Proposed (look approved as mock K on 2026-12-29; awaiting Karthik's review of the preview)
+- Status: Accepted (Karthik approved going live on 2026-12-29)
 - Date: 2026-12-29
 - Supersedes: [0009](0009-visual-direction-working-hours.md) and
   [0010](0010-site-structure-and-navigation.md) once merged
