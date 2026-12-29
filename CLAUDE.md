@@ -135,7 +135,7 @@ file fully before doing anything in this repo.
 - **Case studies:** content in `src/content/case-studies.ts`; one static route per study in
   `src/app/work/<slug>/` (not a `[slug]` route: with Cache Components it can't return a real 404).
 - **Shared UI:** `src/components/ui/` (button, text link, container), `src/components/site/`.
-- **Open source page:** fixed facts (libraries, status words, hidden owners and repos) in
+- **Open source page:** fixed facts (libraries, apps, status words, hidden owners and repos) in
   `src/content/open-source.ts`; live data from GitHub in `src/lib/open-source/`,
   cached for an hour. Needs `GITHUB_TOKEN` (read-only, server only) in Vercel; without it the
   GitHub part falls back to `src/content/open-source.snapshot.json`. Refresh that with

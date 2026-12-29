@@ -1,4 +1,4 @@
-import { openSource } from "@/content/open-source";
+import { openSource, type OwnProject } from "@/content/open-source";
 import { hiddenItem, hiddenRepo } from "./hidden";
 
 // Fetches the open-source page's live data (docs/design/13-open-source.md). Plain fetches with no
@@ -471,18 +471,22 @@ async function fetchGitHub(token: string, now: Date, today: string) {
   return { days, contributions, credits: { advisories, coAuthored } };
 }
 
-/** The library's latest stable GitHub release (GitHub leaves pre-releases out of "latest"). */
+/** Latest stable GitHub release (GitHub leaves pre-releases out of "latest"); none before the first. */
 async function fetchRelease(
-  { name, repo, site }: (typeof openSource.libraries)[number],
+  { name, repo, site }: OwnProject,
   token?: string,
-) {
+): Promise<Release | undefined> {
   // A site that isn't live yet just has no icon.
-  const icon = siteIcon(site).catch(() => undefined);
+  const icon = site ? siteIcon(site).catch(() => undefined) : undefined;
   const latest = (await getJson(
     `${repo.replace("https://github.com/", "https://api.github.com/repos/")}/releases/latest`,
     token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
-  )) as { tag_name: string; published_at: string };
-  const version = latest.tag_name.match(/^v?(\d+\.\d+\.\d+)$/)?.[1];
+  ).catch((error) => {
+    if (String(error).endsWith("HTTP 404")) return undefined;
+    throw error;
+  })) as { tag_name: string; published_at: string } | undefined;
+  if (!latest) return undefined;
+  const version = latest.tag_name.match(/^(?:[a-z]+-)?v?(\d+\.\d+\.\d+)$/)?.[1];
   if (!version) throw new Error(`${name}: "${latest.tag_name}" isn't a version`);
   return {
     name,
@@ -513,13 +517,13 @@ export async function fetchOpenSource({
     : Promise.reject(new Error("GITHUB_TOKEN is not set"));
   // Per library, so one that can't be read doesn't take the other's fresh data with it. The freshness time is the oldest of what's shown.
   const latestReleases = Promise.all(
-    openSource.libraries.map((library) =>
-      fetchRelease(library, token).then(
+    [...openSource.libraries, ...openSource.apps].map((project) =>
+      fetchRelease(project, token).then(
         (release) => ({ release, at: stamp }),
         (error) => {
           if (!fallback) throw error;
-          console.warn(`open-source: ${library.name} from the snapshot (${String(error)})`);
-          const release = fallback.releases.find((item) => item.name === library.name);
+          console.warn(`open-source: ${project.name} from the snapshot (${String(error)})`);
+          const release = fallback.releases.find((item) => item.name === project.name);
           return { release, at: fallback.fetchedAt };
         },
       ),

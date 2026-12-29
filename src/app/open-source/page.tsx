@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { LightBoard } from "@/components/open-source/light-board";
-import { Contributions, Credits, LibraryEntry } from "@/components/open-source/sections";
+import { Contributions, Credits, OwnProjectEntry } from "@/components/open-source/sections";
 import { Timesheet } from "@/components/open-source/timesheet";
 import { JsonLd } from "@/components/site/json-ld";
 import { Container } from "@/components/ui/container";
@@ -76,18 +76,23 @@ export default async function OpenSourcePage() {
         </header>
         <LightBoard projects={board} latest={merged.at(-1)?.id ?? ""} />
 
-        <section aria-labelledby="libraries" className="grid gap-6">
-          <MarginGrid>
-            <h2 id="libraries" className="text-2xl font-medium tight-heading">
-              Libraries
-            </h2>
-          </MarginGrid>
-          <div className="grid gap-10">
-            {openSource.libraries.map((library) => (
-              <LibraryEntry key={library.name} library={library} data={data} />
-            ))}
-          </div>
-        </section>
+        {[
+          { id: "libraries", title: "Libraries", projects: openSource.libraries },
+          { id: "apps", title: "Apps", projects: openSource.apps },
+        ].map(({ id, title, projects }) => (
+          <section key={id} aria-labelledby={id} className="grid gap-6">
+            <MarginGrid>
+              <h2 id={id} className="text-2xl font-medium tight-heading">
+                {title}
+              </h2>
+            </MarginGrid>
+            <div className="grid gap-10">
+              {projects.map((project) => (
+                <OwnProjectEntry key={project.name} project={project} data={data} />
+              ))}
+            </div>
+          </section>
+        ))}
 
         <section aria-labelledby="contributions" className="grid gap-6">
           <MarginGrid>

@@ -32,3 +32,22 @@ test("a library whose release can't be read keeps the snapshot's version", async
     fallback.releases.map(({ name, version }) => [name, version]),
   );
 });
+
+test("an app with no release yet has no version and doesn't make the page look out of date", async () => {
+  const started = new Date().toISOString();
+  globalThis.fetch = (async (url: string | URL | Request) =>
+    String(url).includes("/bellrope/")
+      ? new Response(null, { status: 404 })
+      : Response.json({
+          tag_name: String(url).includes("/Blinkql/") ? "blinkql-v2.2.0" : "v1.0.0",
+          published_at: "2026-12-28T14:54:32Z",
+        })) as typeof fetch;
+  const github = { ...fallback, fetchedAt: "9999-01-01T00:00:00.000Z" };
+  const { releases, fetchedAt } = await fetchOpenSource({ fallback: github });
+  expect(releases.map(({ name, version }) => [name, version])).toEqual([
+    ["workclock", "1.0.0"],
+    ["fiscalclock", "1.0.0"],
+    ["Blinkql", "2.2.0"],
+  ]);
+  expect(fetchedAt >= started && fetchedAt < github.fetchedAt).toBe(true);
+});

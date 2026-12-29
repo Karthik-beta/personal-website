@@ -1,17 +1,21 @@
 // The open-source page's fixed facts (docs/design/13-open-source.md). Versions, release dates,
 // pull requests and active days come live from GitHub (src/lib/open-source).
 
-export type Library = {
+/** One of Karthik's own projects: a library or an app. */
+export type OwnProject = {
   name: string;
   summary: string;
   /** Karthik's words for how ready it is. Change only when Karthik says so. */
-  status: string;
+  status?: string;
+  /** What stands in for the version until the first release. */
+  unreleased?: string;
   languages: string[];
-  /** Package names on each registry. */
-  packages: { npm: string; pypi: string; crates: string };
-  /** The library's own website; its icon is shown beside the name once the site is live. */
-  site: string;
-  docs: string;
+  /** A library's package names on each registry. */
+  packages?: { npm: string; pypi: string; crates: string };
+  /** The project's own website; its icon is shown beside the name once the site is live. */
+  site?: string;
+  /** Shown before the link to the source. */
+  links: { label: string; href: string; track?: string }[];
   repo: string;
 };
 
@@ -67,7 +71,7 @@ export const openSource = {
       languages: ["Rust", "Python", "JavaScript"],
       packages: { npm: "workclock", pypi: "workclock", crates: "workclock" },
       site: "https://workclock.karthik.nz",
-      docs: "https://workclock.karthik.nz/docs/",
+      links: [{ label: "Docs", href: "https://workclock.karthik.nz/docs/", track: "package_docs" }],
       repo: "https://github.com/Karthik-beta/workclock",
     },
     {
@@ -78,8 +82,42 @@ export const openSource = {
       languages: ["Rust", "Python", "JavaScript"],
       packages: { npm: "fiscalclock", pypi: "fiscalclock", crates: "fiscalclock" },
       site: "https://fiscalclock.karthik.nz",
-      docs: "https://github.com/Karthik-beta/fiscalclock/wiki",
+      links: [
+        {
+          label: "Docs",
+          href: "https://github.com/Karthik-beta/fiscalclock/wiki",
+          track: "package_docs",
+        },
+      ],
       repo: "https://github.com/Karthik-beta/fiscalclock",
     },
-  ] satisfies Library[],
+  ] as OwnProject[],
+  apps: [
+    {
+      name: "Blinkql",
+      summary:
+        "Open a CSV, Excel, Parquet or JSON file in your browser and ask it questions in SQL, even with a million rows. Your files never leave your computer.",
+      languages: ["TypeScript"],
+      site: "https://blinkql.karthik.nz",
+      links: [
+        { label: "Open Blinkql", href: "https://blinkql.karthik.nz/app/" },
+        { label: "Case study", href: "/work/blinkql" },
+      ],
+      repo: "https://github.com/Karthik-beta/Blinkql",
+    },
+    {
+      name: "Bellrope",
+      summary:
+        "A pager for when software breaks: it messages people one after another until someone answers. Its core is mathematically proven never to lose a saved alert.",
+      unreleased: "not released yet, running in a test deployment",
+      languages: ["Rust"],
+      links: [
+        {
+          label: "What is proven",
+          href: "https://github.com/Karthik-beta/bellrope/blob/main/PROOFS.md",
+        },
+      ],
+      repo: "https://github.com/Karthik-beta/bellrope",
+    },
+  ] as OwnProject[],
 };

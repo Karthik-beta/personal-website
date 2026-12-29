@@ -1,6 +1,6 @@
 import { caseStudies, type CaseSection, type CaseStudy } from "@/content/case-studies";
 import { home, type Chapter, type ChapterBlock } from "@/content/home";
-import { openSource } from "@/content/open-source";
+import { openSource, type OwnProject } from "@/content/open-source";
 import { notesPage } from "@/content/notes";
 import {
   entryNotes,
@@ -13,7 +13,13 @@ import { formatNoteDate, getNotes, type Note } from "@/lib/notes";
 import { feedPath } from "@/lib/notes/feed";
 import { absoluteMediaUrl } from "@/lib/notes/media";
 import { absoluteMarkdown } from "@/lib/notes/parse";
-import { activitySummary, formatDay, getOpenSource, libraryVersion } from "@/lib/open-source";
+import {
+  activitySummary,
+  formatDay,
+  getOpenSource,
+  libraryVersion,
+  type OpenSourceData,
+} from "@/lib/open-source";
 import type { Report } from "@/lib/open-source/fetch";
 import {
   advisoryLine,
@@ -24,11 +30,12 @@ import {
   reportStatusText,
   fetchedAt,
   homeTeaser,
+  installLinks,
   lights,
   projectName,
-  registries,
   reviewTime,
   stars,
+  versionText,
 } from "@/lib/open-source/words";
 import { readingLabel, readingMinutes } from "@/lib/reading-time";
 import { site } from "@/lib/site";
@@ -238,6 +245,21 @@ const fixStatus = (report: Report, today: string, href: string) => {
   return `${link(lead, href)} ${rest}`;
 };
 
+function ownProject(project: OwnProject, data: OpenSourceData) {
+  const release = data.releases.find((item) => item.name === project.name);
+  const install = installLinks(project);
+  return md(
+    `### ${project.name}`,
+    release && `Released ${formatDay(release.released, data.today)}`,
+    project.summary,
+    [
+      `- **Version:** ${versionText(project, release)}`,
+      ...(install.length > 0 ? [`- **Install from:** ${links(install)}`] : []),
+      `- **Links:** ${links([...project.links, { label: "Source", href: project.repo }])}`,
+    ].join("\n"),
+  ).trimEnd();
+}
+
 async function openSourceMarkdown() {
   const data = await getOpenSource();
   const at = fetchedAt(data.fetchedAt);
@@ -245,22 +267,9 @@ async function openSourceMarkdown() {
     `# ${openSource.title(lights(data).filter((light) => light.merged).length)}`,
     openSource.lead,
     "## Libraries",
-    ...openSource.libraries.map((library) => {
-      const release = data.releases.find((item) => item.name === library.name);
-      return md(
-        `### ${library.name}`,
-        release && `Released ${formatDay(release.released, data.today)}`,
-        library.summary,
-        [
-          `- **Version:** ${release ? `${release.version}, ${library.status}` : library.status}`,
-          `- **Install from:** ${links(registries.map((r) => ({ label: r.label, href: r.href(library.packages[r.key]) })))}`,
-          `- **Links:** ${links([
-            { label: "Docs", href: library.docs },
-            { label: "Source", href: library.repo },
-          ])}`,
-        ].join("\n"),
-      ).trimEnd();
-    }),
+    ...openSource.libraries.map((project) => ownProject(project, data)),
+    "## Apps",
+    ...openSource.apps.map((project) => ownProject(project, data)),
     "## Contributions to other projects",
     "Pull requests I’ve opened (round) and issues I’ve filed (square) on other people’s projects, newest first, with their status on GitHub.",
     contributionTotals(data),

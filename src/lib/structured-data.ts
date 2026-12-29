@@ -160,7 +160,7 @@ export function caseStudyStructuredData(study: CaseStudy) {
   };
 }
 
-/** Open source: a page listing Karthik's libraries as source code, plus breadcrumbs. */
+/** Open source: a page listing Karthik's libraries and apps as source code, plus breadcrumbs. */
 export function openSourceStructuredData({
   description,
   updated,
@@ -182,13 +182,13 @@ export function openSourceStructuredData({
         inLanguage: "en-GB",
         author: personRef,
         isPartOf: { "@id": websiteId },
-        hasPart: openSource.libraries.map((library) => ({
+        hasPart: [...openSource.libraries, ...openSource.apps].map((project) => ({
           "@type": "SoftwareSourceCode",
-          name: library.name,
-          description: library.summary,
-          codeRepository: library.repo,
-          programmingLanguage: library.languages,
-          url: library.docs,
+          name: project.name,
+          description: project.summary,
+          codeRepository: project.repo,
+          programmingLanguage: project.languages,
+          url: project.site ?? project.repo,
           author: personRef,
         })),
       },

@@ -1,15 +1,23 @@
 import { home } from "@/content/home";
-import { openSource } from "@/content/open-source";
+import { openSource, type OwnProject } from "@/content/open-source";
 import type { OpenSourceData } from "./index";
-import type { Advisory, PullRequest, Report } from "./fetch";
+import type { Advisory, PullRequest, Release, Report } from "./fetch";
 
 // The open-source data in words, shared by the pages and their Markdown versions.
 
-export const registries = [
+const registries = [
   { key: "npm", label: "npm", href: (name: string) => `https://www.npmjs.com/package/${name}` },
   { key: "pypi", label: "PyPI", href: (name: string) => `https://pypi.org/project/${name}/` },
   { key: "crates", label: "crates.io", href: (name: string) => `https://crates.io/crates/${name}` },
 ] as const;
+
+/** "0.6.0, in development", or what stands in for a version before the first release. */
+export const versionText = (project: OwnProject, release?: Release) =>
+  [release?.version ?? project.unreleased, project.status].filter(Boolean).join(", ");
+
+/** Where to install a library from; nothing for an app. */
+export const installLinks = ({ packages }: OwnProject) =>
+  packages ? registries.map((r) => ({ label: r.label, href: r.href(packages[r.key]) })) : [];
 
 const list = (items: string[]) =>
   new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(items);

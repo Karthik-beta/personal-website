@@ -3,7 +3,7 @@ import Image from "next/image";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { MetaList } from "@/components/site/meta-list";
 import { TextLink } from "@/components/ui/text-link";
-import type { Library } from "@/content/open-source";
+import type { OwnProject } from "@/content/open-source";
 import { cn } from "@/lib/cn";
 import { formatDay, type OpenSourceData } from "@/lib/open-source";
 import type {
@@ -18,13 +18,14 @@ import {
   plural,
   projectName,
   projectCounts,
-  registries,
+  installLinks,
   reportStatus,
   reviewTime,
   stars,
+  versionText,
 } from "@/lib/open-source/words";
 
-function LinkList({ links }: { links: { href: string; label: string; track: string }[] }) {
+function LinkList({ links }: { links: { href: string; label: string; track?: string }[] }) {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-1">
       {links.map((link) => (
@@ -38,9 +39,10 @@ function LinkList({ links }: { links: { href: string; label: string; track: stri
   );
 }
 
-/** One library: latest release date in the margin, its facts as label/value rows. */
-export function LibraryEntry({ library, data }: { library: Library; data: OpenSourceData }) {
-  const release = data.releases.find((item) => item.name === library.name);
+/** One of Karthik's libraries or apps: latest release date in the margin, its facts as label/value rows. */
+export function OwnProjectEntry({ project, data }: { project: OwnProject; data: OpenSourceData }) {
+  const install = installLinks(project);
+  const release = data.releases.find((item) => item.name === project.name);
   return (
     <MarginGrid
       className="border-t border-rule pt-6"
@@ -57,7 +59,7 @@ export function LibraryEntry({ library, data }: { library: Library; data: OpenSo
         <div className="grid gap-2">
           <div className="flex items-center gap-3">
             {release?.icon && (
-              // The library website's own icon; decorative, since the name sits beside it.
+              // The project website's own icon; decorative, since the name sits beside it.
               <Image
                 src={release.icon}
                 alt=""
@@ -67,35 +69,30 @@ export function LibraryEntry({ library, data }: { library: Library; data: OpenSo
                 className="size-8 rounded-band border border-rule"
               />
             )}
-            <h3 className="text-xl font-medium tight-title">{library.name}</h3>
+            <h3 className="text-xl font-medium tight-title">{project.name}</h3>
           </div>
-          <p>{library.summary}</p>
+          <p>{project.summary}</p>
         </div>
         <MetaList
           items={[
-            {
-              label: "Version",
-              value: release ? `${release.version}, ${library.status}` : library.status,
-            },
-            {
-              label: "Install from",
-              value: (
-                <LinkList
-                  links={registries.map((registry) => ({
-                    href: registry.href(library.packages[registry.key]),
-                    label: registry.label,
-                    track: "package_link",
-                  }))}
-                />
-              ),
-            },
+            { label: "Version", value: versionText(project, release) },
+            ...(install.length > 0
+              ? [
+                  {
+                    label: "Install from",
+                    value: (
+                      <LinkList links={install.map((l) => ({ ...l, track: "package_link" }))} />
+                    ),
+                  },
+                ]
+              : []),
             {
               label: "Links",
               value: (
                 <LinkList
                   links={[
-                    { href: library.docs, label: "Docs", track: "package_docs" },
-                    { href: library.repo, label: "Source", track: "package_source" },
+                    ...project.links,
+                    { href: project.repo, label: "Source", track: "package_source" },
                   ]}
                 />
               ),

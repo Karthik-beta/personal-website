@@ -108,6 +108,9 @@ width (see below).
   library, and changed only when Karthik says so.
 - **Version and release date are live** from each library's latest stable GitHub release
   ([ADR 0041](../decisions/0041-versions-from-github.md)). The library's case study shows them too.
+- **Apps** follow under their own heading in the same style, without "Install from": Blinkql and
+  Bellrope (Karthik, 2026-12-29). Before its first release an app shows a status in place of a
+  version; the version then replaces it by itself.
 - Registry links are plain text links named after the registry (npm, PyPI, crates.io). Icons
   would add little beside three short names.
 - **No download counts.** At this stage they're small and mostly from bots and mirrors. A small
