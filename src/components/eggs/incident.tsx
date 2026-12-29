@@ -17,10 +17,13 @@ export default function Incident({ onClose }: EggProps) {
   const [report, setReport] = useState<Report>();
   const done = useRef<HTMLButtonElement>(null);
 
-  useEffect(
-    () => breakPage((text, at) => setLog((lines) => [...lines, { at, text }]), setReport),
-    [],
-  );
+  useEffect(() => {
+    const stop = breakPage((text, at) => setLog((lines) => [...lines, { at, text }]), setReport);
+    return () => {
+      stop();
+      setLog([]);
+    };
+  }, []);
   useEffect(() => {
     if (report) done.current?.focus();
   }, [report]);

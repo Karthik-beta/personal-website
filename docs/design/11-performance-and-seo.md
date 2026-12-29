@@ -58,19 +58,6 @@ Local Lighthouse 13.5, simulated mid-range phone on slow 4G, production build (2
 | `/work/job-matcher` | 72   | 100           | 100            | 100 | 0   | 157 KB |
 | `/work/workclock`   | 76   | 100           | 100            | 100 | 0   | 157 KB |
 
-The redesign (ADR 0038), Lighthouse 13.9 on its Vercel preview, one run per row, two for the home
-page (2026-12-29). Previews don't load Tag Manager, so the live scores can come out lower.
-
-| Page           | Device  | Performance | Accessibility | LCP       | TBT        |
-| -------------- | ------- | ----------- | ------------- | --------- | ---------- |
-| `/`            | phone   | 92, 94      | 100           | 1.4–1.8 s | 270–290 ms |
-| `/`            | desktop | 100         | 100           | 0.4 s     | 0 ms       |
-| `/about`       | phone   | 96          | 100           | 2.3 s     | 180 ms     |
-| `/open-source` | phone   | 92          | 97\*          | 1.3 s     | 350 ms     |
-| `/work/aria`   | phone   | 94          | 100           | 0.9 s     | 300 ms     |
-
-\* The panel that stays at the foot of the screen covers part of one light until the page scrolls.
-
 Local performance scores are noisy: Lighthouse simulates a slow phone by scaling the host
 machine's CPU, which was busy with other work. Blocking time varied by up to 0.8 s between runs
 of the same page. The target was re-checked on the live site in Phase 6 (below).
@@ -92,6 +79,19 @@ to load and logged a console error. That is a property of the test machine, not 
 The LCP element is the headline paragraph (text, as planned). On the real network it painted
 about 0.5 s after the request started (0.16 s to first byte plus 0.31 s render delay); the 2.3–2.9 s
 figures come from Lighthouse's simulated slow phone.
+
+The redesign (ADR 0038), Lighthouse 13.9 on its Vercel preview, one run per row, two for the home
+page (2026-12-29). Previews don't load Tag Manager, so the live scores can come out lower.
+
+| Page           | Device  | Performance | Accessibility | LCP       | TBT        |
+| -------------- | ------- | ----------- | ------------- | --------- | ---------- |
+| `/`            | phone   | 92, 94      | 100           | 1.4–1.8 s | 270–290 ms |
+| `/`            | desktop | 100         | 100           | 0.4 s     | 0 ms       |
+| `/about`       | phone   | 96          | 100           | 2.3 s     | 180 ms     |
+| `/open-source` | phone   | 92          | 97\*          | 1.3 s     | 350 ms     |
+| `/work/aria`   | phone   | 94          | 100           | 0.9 s     | 300 ms     |
+
+\* The panel that stays at the foot of the screen covers part of one light until the page scrolls.
 
 ## How we get there
 
