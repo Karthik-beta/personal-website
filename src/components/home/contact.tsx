@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { CopyEmail } from "@/components/site/copy-email";
 import { LocalTime } from "@/components/site/local-time";
 import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
+import { Photo } from "@/components/ui/photo";
 import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
 import { site } from "@/lib/site";
@@ -44,11 +44,10 @@ export async function Contact() {
             <LocalTime periods={periods} />
           </div>
         </div>
-        <Image
+        <Photo
           src={photo}
           alt={about.photoAlt}
           sizes="(min-width: 768px) 220px, 130px"
-          placeholder="blur"
           className="size-32 rounded-full md:size-55"
         />
       </Container>

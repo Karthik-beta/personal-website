@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk } from "next/font/google";
+import { getImageProps } from "next/image";
+import { helloImage } from "@/components/about/hello-image";
 import { Eggs } from "@/components/eggs/eggs";
 import { Analytics } from "@/components/site/analytics";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SkipLink } from "@/components/site/skip-link";
 import { WarmUp } from "@/components/site/warm-up";
+import { caseStudies } from "@/content/case-studies";
 import { pageLightScript } from "@/lib/page-light";
 import { nav, site } from "@/lib/site";
 import "./globals.css";
@@ -48,6 +51,7 @@ export const viewport: Viewport = {
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const { src, srcSet, sizes } = getImageProps({ ...helloImage, alt: "" }).props;
   return (
     // data-scroll-behavior: Next.js turns smooth scrolling off while it changes page, so a link
     // from a case study to /#work jumps straight there instead of scrolling the whole home page.
@@ -74,7 +78,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <Eggs />
         <Analytics />
-        <WarmUp pages={["/", ...nav.map((item) => item.href), site.resume]} />
+        <WarmUp
+          pages={[
+            "/",
+            ...nav.map((item) => item.href),
+            site.resume,
+            ...caseStudies.map((study) => `/work/${study.slug}`),
+          ]}
+          picture={{ src, srcSet, sizes }}
+        />
       </body>
     </html>
   );

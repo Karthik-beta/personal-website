@@ -1,5 +1,5 @@
-import Image, { type ImageProps, type StaticImageData } from "next/image";
-import { skeleton } from "@/lib/skeleton";
+import type { ImageProps, StaticImageData } from "next/image";
+import { Photo } from "@/components/ui/photo";
 
 type FigureProps = Pick<ImageProps, "src" | "width" | "height" | "unoptimized" | "priority"> & {
   /** Says what the image shows and why it matters, not "screenshot". */
@@ -11,28 +11,22 @@ type FigureProps = Pick<ImageProps, "src" | "width" | "height" | "unoptimized" |
 
 const imageClasses = "h-auto w-full rounded-media border border-rule bg-surface";
 
-/** A blurred copy of the picture where the build made one, a plain skeleton otherwise. */
-const placeholderFor = (src: ImageProps["src"]) =>
-  typeof src === "object" && "blurDataURL" in src && src.blurDataURL ? "blur" : skeleton;
-
 export function Figure({ caption, alt, darkSrc, ...image }: FigureProps) {
   const sizes = "(min-width: 1024px) 48rem, 100vw";
   return (
     <figure className="grid gap-2">
-      <Image
+      <Photo
         {...image}
         alt={alt}
         sizes={sizes}
-        placeholder={placeholderFor(image.src)}
         className={darkSrc ? `${imageClasses} dark:hidden` : imageClasses}
       />
       {darkSrc && (
-        <Image
+        <Photo
           {...image}
           src={darkSrc}
           alt={alt}
           sizes={sizes}
-          placeholder={placeholderFor(darkSrc)}
           className={`${imageClasses} hidden dark:block`}
         />
       )}

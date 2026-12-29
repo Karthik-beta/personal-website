@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { cn } from "@/lib/cn";
-import { skeleton } from "@/lib/skeleton";
+import { Photo } from "@/components/ui/photo";
 
 export type ClipSource = { webm: string; mp4: string; poster: string };
 
@@ -41,13 +40,7 @@ function Video({
         className,
       )}
     >
-      <Image
-        src={source.poster}
-        alt=""
-        fill
-        sizes="(min-width: 1024px) 48rem, 100vw"
-        placeholder={skeleton}
-      />
+      <Photo src={source.poster} alt="" fill sizes="(min-width: 1024px) 48rem, 100vw" />
       <video
         controls
         muted

@@ -22,6 +22,8 @@ const csp = [
   "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com https://analytics.x.com https://analytics.twitter.com https://t.co",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://analytics.x.com https://analytics.twitter.com https://t.co",
+  // hls.js hands the films' pieces to the player through a blob: address (ADR 0046).
+  "media-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -66,6 +68,13 @@ const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)tex
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Chosen by benchmark (ADR 0047). AVIF is smaller at the same quality. Fewer sizes than Next's
+  // fifteen, because the first request for each size waits about a second while Vercel makes it.
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [256, 384],
+  },
   // workclock's Node build reads its .wasm from its own folder (readFileSync of __dirname), which
   // breaks once bundled. Left external, Node loads it from node_modules and Vercel's file tracing
   // copies the .wasm with the function (ADR 0034). It runs on the server only.
@@ -73,6 +82,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // The films' folder name carries a version, so browsers can keep the files for good (ADR 0046).
+      {
+        source: "/films/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       // A note's media (ADR 0035): an SVG opened directly gets no scripts and loads nothing.
       // Later rules win, so this replaces the page policy for these files only.
       {

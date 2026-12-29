@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Photo } from "@/components/ui/photo";
 import { cn } from "@/lib/cn";
 
 type PictureProps = {
@@ -79,14 +80,7 @@ export function Picture({
       style={{ "--from": from } as React.CSSProperties}
       className={cn("relative block w-full cursor-pointer overflow-hidden bg-band", className)}
     >
-      <Image
-        src={photo}
-        alt={alt}
-        sizes={sizes}
-        preload={preload}
-        placeholder="blur"
-        className={imageClasses}
-      />
+      <Photo src={photo} alt={alt} sizes={sizes} preload={preload} className={imageClasses} />
       <Image
         ref={posterRef}
         src={poster}

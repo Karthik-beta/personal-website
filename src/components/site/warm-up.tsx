@@ -2,25 +2,22 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-
-type Connection = { saveData?: boolean; effectiveType?: string };
+import { spare, warmPicture } from "@/lib/warm";
 
 /** Fetches the main pages, and pictures one press away, once this page is loaded and quiet, so
- *  opening them needs no waiting (ADR 0043). Links do this by themselves when they are on screen,
- *  but on phones the menu's links aren't. Skipped with data saver on and on 2G; pictures on 3G too. */
+ *  opening them needs no waiting (ADRs 0043 and 0047). Links do this by themselves when they are on
+ *  screen, but on phones the menu's links aren't. */
 export function WarmUp({
-  pages = [],
-  image,
+  pages,
+  picture,
 }: {
-  pages?: readonly string[];
-  image?: { srcSet?: string; sizes?: string; src: string };
+  pages: readonly string[];
+  picture: Parameters<typeof warmPicture>[0];
 }) {
   const router = useRouter();
 
   useEffect(() => {
-    const { connection } = navigator as Navigator & { connection?: Connection };
-    const speed = connection?.effectiveType ?? "4g";
-    if (connection?.saveData || speed.endsWith("2g")) return;
+    if (spare() === "nothing") return;
 
     let timer = 0;
     // One page at a time, so a tap never waits behind all of them.
@@ -32,14 +29,8 @@ export function WarmUp({
           router.prefetch(page, { kind: "full" });
           return warm();
         }
-        if (!image || speed !== "4g") return;
-        const picture = new Image();
-        picture.fetchPriority = "low";
-        // `sizes` before `srcset`, or the browser starts on a full-width copy.
-        if (image.sizes) picture.sizes = image.sizes;
-        if (image.srcSet) picture.srcset = image.srcSet;
-        picture.src = image.src;
-      }, 300);
+        if (spare() === "all") warmPicture(picture);
+      }, 200);
     };
     if (document.readyState === "complete") warm();
     else window.addEventListener("load", warm, { once: true });
