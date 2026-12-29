@@ -334,7 +334,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Author and maintainer",
     when: { label: "October 2026", from: "2026-10" },
     published: "2026-12-07",
-    updated: "2026-12-07",
+    updated: "2026-12-29",
     stack: ["Rust", "Python (PyO3)", "WebAssembly", "TypeScript"],
     links: [
       { href: "https://fiscalclock.karthik.nz/", label: "Read the docs" },
@@ -349,17 +349,18 @@ export const caseStudies: CaseStudy[] = [
     work: {
       points: [
         "Wrote the core in Rust and exposed it to Python through PyO3 and to JavaScript through WebAssembly, published on crates.io, PyPI and npm. It computes the fiscal year, quarter, period and week of any date from a JSON definition, covering 4-4-5 week patterns, 52/53-week years and fixed-date years.",
-        "Verified it with 288 shared conformance vectors taken from cited sources (company annual reports and NRF’s published 53-week years) or from independent generators, never from the library’s own output.",
+        "Verified it with 483 shared conformance vector files taken from cited sources (company annual reports and NRF’s published 53-week years) or from independent generators, never from the library’s own output.",
         "Compared a deliberately slow, day-by-day reference implementation with the core for every date from 1900 to 2200, across 960 generated definitions, and added property tests.",
-        "Made CI require identical output from the Rust, Python and npm packages on Linux, macOS and Windows.",
+        "Made CI require identical output from the Rust, Python and npm packages on Linux, macOS and Windows, every night and before each release.",
         "Built and published releases only from a release workflow, with build provenance attestations and trusted publishing: short-lived OIDC credentials and no stored registry tokens. The core forbids unsafe code and depends only on serde, serde_json and sha2.",
         "Wrote a documentation site, a versioned specification of the definition format, product design requirements and architecture decision records.",
       ],
     },
     outcome: {
       paragraphs: [
-        "The latest release, 0.3.0, published on 6 December 2026, adds table years, stub years, anchored subdivisions, special periods and era labels. Every file of the release has a build provenance attestation, and the files on crates.io, PyPI and npm have the same SHA-256 digests as the release files.",
-        "It’s pre-1.0: the definition format and API are version 1 drafts and may change. A command-line interface and an MCP server are planned for 0.6.0.",
+        "It can check the period dates in a dataset against the calendar and return the right dates for every row that’s wrong. There are packages for dbt and .NET, and fiscal columns for pandas.",
+        "It also has a command-line tool, a library for C and C++, and an MCP server, so AI agents can look up fiscal dates instead of guessing them.",
+        "It’s pre-1.0: the definition format and API are version 1 drafts and may change.",
       ],
     },
   },
