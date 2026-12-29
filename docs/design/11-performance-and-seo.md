@@ -98,7 +98,9 @@ Later the same day, after the changes below, the page's own long tasks on a simu
 and painting on the home page, after the first words) fell from about 580 ms to about 190 ms. The
 performance score didn't follow: in three alternating runs home scored 86, 88 and 90, and the
 plain-text `/privacy` 82, 87 and 96. What remains is React and Next.js starting, on a computer busy
-with other programs. Judge the score on the live site with PageSpeed Insights.
+with other programs. The last phone run of each page: home 89, about 96, open source 92,
+aria 93, resume 93, notes 93. Desktop: home, about and open source 100. Accessibility and best
+practices: 100 on all nine, with the trackers and Vercel's preview toolbar blocked. Judge the score on the live site with PageSpeed Insights.
 
 - **No `:has()` on the root.** Rules such as `:root:has(main[data-night])` made the browser recheck the
   whole page for every change to the hero's count: 7 ms each on a desktop, now under 0.1 ms. A page's
