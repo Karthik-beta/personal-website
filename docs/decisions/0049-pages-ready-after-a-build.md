@@ -1,6 +1,6 @@
 # 0049: Pages ready after a build
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Changes: [0033](0033-notes-from-a-github-repo.md) (notes), [0043](0043-no-waiting.md) (pages fetched ahead)
 

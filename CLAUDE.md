@@ -90,7 +90,7 @@ file fully before doing anything in this repo.
 | [0046](docs/decisions/0046-product-films.md)                     | Six product films, streamed with hls.js from the site, in About's Work section and on the case studies                          |
 | [0047](docs/decisions/0047-pictures-and-fetching-ahead.md)       | AVIF first, six sizes, pictures come into focus from a tiny blurred copy; case studies fetched ahead too                        |
 | [0048](docs/decisions/0048-seamless-project-zoom.md)             | The project zoom never stops: pictures close up tile by tile, picks go on from what is on screen                                |
-| [0049](docs/decisions/0049-pages-ready-after-a-build.md)         | Proposed: Mumbai's cache is filled after every build; a light and an opening view show while a page is on its way               |
+| [0049](docs/decisions/0049-pages-ready-after-a-build.md)         | Mumbai's cache is filled after every build; a light and an opening view show while a page is on its way                         |
 
 ## Conventions
 
