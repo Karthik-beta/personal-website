@@ -28,9 +28,9 @@ visit begins 3.7 seconds into the first turn, when Aria's dashboard is nearly in
 | Part of the turn | What happens                                                                           |
 | ---------------- | -------------------------------------------------------------------------------------- |
 | 0%               | The picture before is whole, and slowly moving away                                    |
-| 10 to 25%        | It moves away faster. Large tiles of the next picture come in around it                |
+| 10 to 25%        | It moves away faster                                                                   |
 | 25 to 38%        | Its gaps fill, starting near the middle, until it is one dark tile of the next picture |
-| 38 to 90%        | More tiles come in, until the next picture is whole                                    |
+| 38 to 90%        | The other tiles grow around it, until the next picture is whole                        |
 | 100%             | The next picture is whole, still slowly moving away                                    |
 
 ![One turn, from the dashboard to the clock, then the start of the next](images/zoom-now.webp)
@@ -39,8 +39,10 @@ visit begins 3.7 seconds into the first turn, when Aria's dashboard is nearly in
 
 - **The end of a turn and the start of the next are the same picture**, at the same size and speed.
 - **The camera never stops.** On a whole picture it still moves away, at about 3% a second.
-- **Nothing appears or disappears at once.** A picture closes up tile by tile. New tiles grow near
-  the edge.
+- **Nothing appears or disappears at once.** A picture closes up tile by tile. New tiles grow
+  outwards from the first one, in an uneven edge.
+- **The edge of the canvas never shows.** Tiles shrink to nothing before they reach it, so the picture
+  sits in open space, not in a window.
 - **A pick goes on from what is on screen.** The list and the caption change at once. The picture
   under way finishes quickly, the zoom goes straight to the picked project, and it stays there.
 - It draws only while it is on screen, and stops while a page the visitor chose is opening.
@@ -48,7 +50,7 @@ visit begins 3.7 seconds into the first turn, when Aria's dashboard is nearly in
 
 **Tests that hold this in place**
 
-- `src/lib/motion/tiles.test.ts` checks that both sides of every join match in picture, size and
+- `src/lib/motion/tiles.test.ts` checks that no tile is cut, that both sides of every join match in picture, size and
   speed, and compares six moments of each turn with a saved copy, on two screen sizes.
 - `src/lib/motion/player.test.ts` checks playing, pausing and picking.
 
@@ -85,9 +87,9 @@ compare them only within the table.
 
 |          | Empty canvas | Before  | Now     |
 | -------- | ------------ | ------- | ------- |
-| Page     | 1.65 ms      | 1.63 ms | 1.87 ms |
-| Graphics | 2.51 ms      | 4.96 ms | 3.29 ms |
-| Both     | 4.16 ms      | 6.59 ms | 5.16 ms |
+| Page     | 1.63 ms      | 1.62 ms | 1.76 ms |
+| Graphics | 2.30 ms      | 4.81 ms | 2.96 ms |
+| Both     | 3.93 ms      | 6.43 ms | 4.72 ms |
 
 Most of what is left is the cost of showing any new frame at all, which only drawing less often
 would lower. A real phone hasn't been tested.

@@ -3,109 +3,109 @@
 exports[`dashboard on a desktop 1`] = `
 [
   "0.1: 1 shapes, 64ce23e09885e6c2",
-  "0.25: 245 shapes, 13a5409a6ec19af",
-  "0.32: 285 shapes, c2ada0591e3660f1",
-  "0.4: 287 shapes, 3b60fc755eb27e4e",
-  "0.6: 56 shapes, 3eeb82cad8388",
-  "0.8: 132 shapes, 698d768341c10027",
+  "0.25: 241 shapes, e57ad7436faf2ca3",
+  "0.32: 279 shapes, f55b258ce6ea0ed9",
+  "0.4: 279 shapes, 6036dd531d97732c",
+  "0.6: 29 shapes, eb56a5de103d6ad1",
+  "0.8: 132 shapes, 1150037a17407155",
 ]
 `;
 
 exports[`dashboard on a phone 1`] = `
 [
   "0.1: 1 shapes, 63d3c3c132dab4c1",
-  "0.25: 245 shapes, 66cc68826c07519c",
-  "0.32: 285 shapes, ed8029b124c2f4ef",
-  "0.4: 287 shapes, f272fa9a86ded51",
-  "0.6: 49 shapes, 85757b33b5318b14",
-  "0.8: 132 shapes, 61b3370826d0ed62",
+  "0.25: 241 shapes, 84c0ee503fb2e463",
+  "0.32: 279 shapes, b71963a9a443734a",
+  "0.4: 279 shapes, d7847c3f9749c57b",
+  "0.6: 33 shapes, ca95d3245bb98f21",
+  "0.8: 132 shapes, fe9ecb48571f8591",
 ]
 `;
 
 exports[`clock on a desktop 1`] = `
 [
   "0.1: 1 shapes, 6f262b16689def14",
-  "0.25: 133 shapes, 8b6d176e6b94cb05",
-  "0.32: 137 shapes, b81ee49ef2c097f8",
-  "0.4: 140 shapes, f429283704dffb66",
-  "0.6: 52 shapes, 1856c2bb64c167a1",
-  "0.8: 137 shapes, f1ef49276b1ea18e",
+  "0.25: 128 shapes, 35467435b6fe6f82",
+  "0.32: 130 shapes, 92cc4b194e4476c2",
+  "0.4: 132 shapes, 708187eb1a172533",
+  "0.6: 36 shapes, c190c8dae662bad9",
+  "0.8: 132 shapes, 25a6d21c6f8db136",
 ]
 `;
 
 exports[`clock on a phone 1`] = `
 [
   "0.1: 1 shapes, 9bb195119e30d0c3",
-  "0.25: 133 shapes, bcf5bc4f5201554f",
-  "0.32: 137 shapes, 4da8180256d6e539",
-  "0.4: 140 shapes, 16935660338ad39a",
-  "0.6: 52 shapes, 8805f2ab5b183cb6",
-  "0.8: 137 shapes, c1284b445466238a",
+  "0.25: 128 shapes, 8ba16bb32df55c57",
+  "0.32: 130 shapes, f88ff84f82a10a89",
+  "0.4: 132 shapes, e3148b5fea55c035",
+  "0.6: 36 shapes, f5a08b4e40f8c207",
+  "0.8: 132 shapes, a91accafa9078efa",
 ]
 `;
 
 exports[`table on a desktop 1`] = `
 [
-  "0.1: 2 shapes, 7d7f7c1d4c9b2900",
-  "0.25: 113 shapes, e860418bed7267f6",
-  "0.32: 167 shapes, b1c7687db088250d",
-  "0.4: 167 shapes, af88100d69905abe",
-  "0.6: 56 shapes, b15efd93a93bf859",
-  "0.8: 130 shapes, d116f92fff90a19f",
+  "0.1: 1 shapes, 478f68a206e05efb",
+  "0.25: 107 shapes, 5e34b0a528fd1d96",
+  "0.32: 159 shapes, b4ec803c3872f9bf",
+  "0.4: 161 shapes, c887e59c04fd2e9a",
+  "0.6: 42 shapes, 523f7e856fb986f5",
+  "0.8: 130 shapes, 11b9b7bf9602b7a7",
 ]
 `;
 
 exports[`table on a phone 1`] = `
 [
   "0.1: 1 shapes, 606f22257d1b724f",
-  "0.25: 112 shapes, b132e8987ae6697",
-  "0.32: 167 shapes, 511de8bfdc71811d",
-  "0.4: 168 shapes, fd004ec9dc371489",
-  "0.6: 49 shapes, b72a8a74d522f428",
-  "0.8: 130 shapes, d94b91c173aa9543",
+  "0.25: 107 shapes, 76f41f8c6c4277df",
+  "0.32: 159 shapes, 10e98c5e048c0015",
+  "0.4: 161 shapes, eaee50b218fd4ee3",
+  "0.6: 42 shapes, 47e2551fe26ffdc2",
+  "0.8: 130 shapes, 26a4c10e2dc1066b",
 ]
 `;
 
 exports[`bell on a desktop 1`] = `
 [
   "0.1: 1 shapes, 51d965cd44529c97",
-  "0.25: 143 shapes, cb7f0a21d7347aae",
-  "0.32: 162 shapes, 98f913a21fed62aa",
-  "0.4: 9 shapes, ccb608cb609a30ab",
-  "0.6: 52 shapes, af343ea08120da4a",
-  "0.8: 100 shapes, 2d3a9411eee4af38",
+  "0.25: 138 shapes, f2d8a349de467dca",
+  "0.32: 154 shapes, 8bb3acdf0ad5ee6b",
+  "0.4: 3 shapes, 871c793566b9cca3",
+  "0.6: 37 shapes, f6454e6d2b11cd0e",
+  "0.8: 100 shapes, fd7dfbe4afa4bbc4",
 ]
 `;
 
 exports[`bell on a phone 1`] = `
 [
   "0.1: 1 shapes, db5060bdfbda2fa",
-  "0.25: 142 shapes, 779aae7a542d5fe0",
-  "0.32: 162 shapes, fe4435ac7b0bbe05",
-  "0.4: 9 shapes, 2914770b5ed2253e",
-  "0.6: 52 shapes, 24faccf7db142a8",
-  "0.8: 100 shapes, 946beae61bf5edb7",
+  "0.25: 138 shapes, 951f8fd95cfa132c",
+  "0.32: 154 shapes, 7b1d87e57999d723",
+  "0.4: 3 shapes, d409b512ff210948",
+  "0.6: 35 shapes, 742185ac15dc005",
+  "0.8: 100 shapes, 567a3ec77f48fcbe",
 ]
 `;
 
 exports[`world on a desktop 1`] = `
 [
   "0.1: 1 shapes, 28be8124e674cd30",
-  "0.25: 176 shapes, 372a3de0e4de4e5e",
-  "0.32: 183 shapes, f572f54e18f7bb00",
-  "0.4: 13 shapes, e4d2505f2fcaccd8",
-  "0.6: 81 shapes, 1842f7c5b8b04165",
-  "0.8: 225 shapes, 874f3483856b3120",
+  "0.25: 174 shapes, 4a9847788da3264a",
+  "0.32: 176 shapes, 3366b7e3683b8b24",
+  "0.4: 1 shapes, cd0d47d3667cade5",
+  "0.6: 44 shapes, 24550d9172e14650",
+  "0.8: 225 shapes, e586c03c5dbf4a8c",
 ]
 `;
 
 exports[`world on a phone 1`] = `
 [
   "0.1: 1 shapes, 66d155c7ec6f39cc",
-  "0.25: 175 shapes, 9d83508d2589372a",
-  "0.32: 183 shapes, d1827a3a4f531da6",
-  "0.4: 10 shapes, 7fac72ff0c1a0229",
-  "0.6: 81 shapes, cfb224c5bef7edec",
-  "0.8: 225 shapes, 574fc072b4b01fe1",
+  "0.25: 174 shapes, 468e43a688ebbf20",
+  "0.32: 176 shapes, db45505e4e9477a2",
+  "0.4: 1 shapes, be5c873d1c812a91",
+  "0.6: 49 shapes, 80f2406c993dc2bb",
+  "0.8: 225 shapes, 8580e2861d4a2cfe",
 ]
 `;

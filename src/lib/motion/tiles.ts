@@ -202,18 +202,20 @@ export function createTiles() {
     const x = width / 2 - (anchor.x + (next.width / 2 - anchor.x) * moved) * scale;
     const y = height / 2 - (anchor.y + (next.height / 2 - anchor.y) * moved) * scale;
 
-    // Tiles are finished well inside the canvas and still growing towards its edge.
-    const reach = 2.4 * next.last * (end / scale);
-    if (reach >= 2 * next.last) {
+    const reach = next.last * (end / scale) * (0.62 + 0.7 * smooth((zoomed - 0.5) / 0.5));
+    const soft = next.last * 0.22;
+    if (reach >= next.last + soft) {
       stamp(g, next, scale, x + (next.width / 2) * scale, y + (next.height / 2) * scale);
       return;
     }
     for (const t of next.tiles) {
       if (t === anchor || t.order >= reach) continue;
-      const half = scale * HALF * smooth((reach - t.order) / (reach / 2));
       const tx = x + t.x * scale;
       const ty = y + t.y * scale;
-      if (tx + half < 0 || tx - half > width || ty + half < 0 || ty - half > height) continue;
+      // Tiles shrink to nothing towards the canvas's edge, so it never cuts through one.
+      const inside = Math.min(tx, ty, width - tx, height - ty);
+      if (inside <= 0) continue;
+      const half = Math.min(scale * HALF * smooth((reach - t.order) / soft), inside * 0.8);
       g.fillStyle = colours[t.colour];
       square(g, tx, ty, half);
     }

@@ -17,14 +17,16 @@ square that faded in, and cut to a project when a visitor picked it.
 2. **A picture closes up tile by tile** into one tile of the next, instead of being covered.
 3. **A pick goes on from what is on screen.** The name and caption change at once, and the zoom goes
    straight to that project.
-4. **Lighter drawing.** Whole pictures are drawn once and resized, and other tiles are filled one at a
+4. **Tiles shrink away before the edge of the canvas.** The first version filled it to the edge, and
+   Karthik found the area too small: cut tiles made it look like a window.
+5. **Lighter drawing.** Whole pictures are drawn once and resized, and other tiles are filled one at a
    time.
 
 The full description, with the measurements, is [16: The project zoom](../design/16-project-zoom.md).
 
 ## Consequences
 
-- Graphics time for each frame fell by about a third. The page's own time rose by about 0.2 ms a frame.
+- Graphics time for each frame fell by more than a third. The page's own time rose by about 0.1 ms a frame.
 - After a pick, the picture takes up to about five seconds to arrive, where it used to take 3.6. The
   list and caption answer at once.
 - Standing still would cost less than moving slowly. The slow movement was chosen because a stop is

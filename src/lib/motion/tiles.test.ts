@@ -75,6 +75,17 @@ names.forEach((name, i) => {
     expect(after).toBeCloseTo(before, 4);
   });
 
+  test(`${name}: tiles shrink away before the canvas ends, so none is cut by it`, () => {
+    for (let part = 0; part <= 1; part += 0.02)
+      for (const {
+        box: [x, y, w, h],
+      } of frame(i, part)) {
+        expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
+        expect(x + w).toBeLessThanOrEqual(599);
+        expect(y + h).toBeLessThanOrEqual(634);
+      }
+  });
+
   for (const [screen, width, height] of [
     ["desktop", 599, 634],
     ["phone", 350, 343],
