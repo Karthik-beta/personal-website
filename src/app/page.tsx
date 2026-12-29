@@ -40,9 +40,7 @@ export default function Home() {
       <div className="lay-out-late">
         <OpenSource />
       </div>
-      <div className="lay-out-late">
-        <Contact />
-      </div>
+      <Contact />
       <WarmUp image={{ src, srcSet, sizes }} />
     </main>
   );
