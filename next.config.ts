@@ -66,8 +66,6 @@ const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)tex
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  // The styles travel inside the HTML, so the first paint needs one round trip, not two (ADR 0043).
-  experimental: { inlineCss: true },
   // workclock's Node build reads its .wasm from its own folder (readFileSync of __dirname), which
   // breaks once bundled. Left external, Node loads it from node_modules and Vercel's file tracing
   // copies the .wasm with the function (ADR 0034). It runs on the server only.
