@@ -68,3 +68,4 @@ Read in order; each builds on the previous ones.
 13. [Open source page](design/13-open-source.md): libraries, upstream pull requests, the timesheet
 14. [Access for AI agents and search](design/14-agent-access.md): Markdown pages and `llms.txt` (ADR 0021), discovery signals (ADR 0022), an MCP server (ADR 0023) and "Ask your AI" links (ADR 0025) built; proposed: mobile speed
 15. [The hero section](design/15-hero.md): what the first screen shows, how the Earth animation works, and how fast it is
+16. [The project zoom](design/16-project-zoom.md): what the zoom below the hero shows, how it works, and what it costs

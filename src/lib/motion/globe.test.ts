@@ -47,7 +47,14 @@ function frame(time: number, width: number, height: number, yours?: string) {
     "It starts with one person.",
     () => yours,
   );
-  draw(g as unknown as CanvasRenderingContext2D, { index: 0, time, zoomed: 0, width, height });
+  draw(g as unknown as CanvasRenderingContext2D, {
+    index: 0,
+    from: 0,
+    time,
+    zoomed: 0,
+    width,
+    height,
+  });
   return { caption, drawn };
 }
 

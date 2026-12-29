@@ -67,9 +67,11 @@ afterEach(() => {
   }
 });
 
-function play(start = 0, cost = 0) {
+function play(start = 0, cost = 0, count = 1) {
   const times: number[] = [];
   const running: boolean[] = [];
+  const pictures: string[] = [];
+  const names: number[] = [];
   const canvas = {
     clientWidth: 100,
     clientHeight: 50,
@@ -79,14 +81,16 @@ function play(start = 0, cost = 0) {
   };
   const player = createPlayer({
     canvas: canvas as unknown as HTMLCanvasElement,
-    count: 1,
+    count,
     zoom: 200,
     hold: 100,
     start,
-    draw: (_, { time }) => {
+    draw: (_, { index, from, time }) => {
       now += cost;
+      if (pictures.at(-1) !== `${from}-${index}`) pictures.push(`${from}-${index}`);
       times.push(time);
     },
+    onPicture: (index) => names.push(index),
     onRunning: (value) => running.push(value),
   });
   const step = (ms: number) => {
@@ -95,7 +99,7 @@ function play(start = 0, cost = 0) {
     next = null;
     run?.(now);
   };
-  return { player, canvas, times, running, step };
+  return { player, canvas, times, running, pictures, names, step };
 }
 
 test("draws only while on screen, and a long gap counts as one frame", () => {
@@ -177,4 +181,25 @@ test("a slow device draws less often, at the same speed", () => {
   expect(times.length).toBeLessThanOrEqual(5);
   expect(times.length).toBeGreaterThanOrEqual(3);
   expect(times.at(-1)! - times[0]).toBeGreaterThanOrEqual(60);
+});
+
+test("a pick is named at once, and reached from what is on screen without a jump", () => {
+  const { player, times, running, pictures, names, step } = play(100, 0, 5);
+  see(true);
+  step(16);
+  player.show(3);
+  step(16);
+  expect(names.at(-1)).toBe(3);
+  // Still the picture that was on its way, a little further on.
+  expect(pictures).toEqual(["4-0"]);
+  expect(times[1]).toBeGreaterThan(times[0]);
+  expect(times[1] - times[0]).toBeLessThan(40);
+  for (let i = 0; i < 60; i++) step(16);
+  expect(pictures).toEqual(["4-0", "0-3"]);
+  expect(times.at(-1)).toBe(200);
+  expect(running.at(-1)).toBe(false);
+  // Playing again goes on to the picture after it.
+  player.toggle();
+  for (let i = 0; i < 8; i++) step(16);
+  expect(pictures).toEqual(["4-0", "0-3", "3-4"]);
 });

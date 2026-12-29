@@ -89,6 +89,7 @@ file fully before doing anything in this repo.
 | [0045](docs/decisions/0045-six-more-easter-eggs.md)              | Six more easter eggs (break, backup, your light, torch, SQL box, `page_karthik`); each loads only when found                    |
 | [0046](docs/decisions/0046-product-films.md)                     | Six product films, streamed with hls.js from the site, in About's Work section and on the case studies                          |
 | [0047](docs/decisions/0047-pictures-and-fetching-ahead.md)       | AVIF first, six sizes, pictures come into focus from a tiny blurred copy; case studies fetched ahead too                        |
+| [0048](docs/decisions/0048-seamless-project-zoom.md)             | Proposed: the project zoom never stops: pictures close up tile by tile, picks go on from what is on screen                      |
 
 ## Conventions
 
@@ -131,6 +132,8 @@ file fully before doing anything in this repo.
   streams for a year: put changed films in a new `v2` folder and update `filmUrl`.
 - **Pictures (ADR 0047):** use `<Photo>` (`src/components/ui/photo.tsx`), never `next/image`
   directly. Allowed sizes and formats are in `next.config.ts`.
+- **Project zoom (ADR 0048):** described in `docs/design/16-project-zoom.md`, drawn by
+  `src/lib/motion/tiles.ts`. The end of each turn must match the start of the next.
 - **Hero (ADR 0043):** described in `docs/design/15-hero.md`. A script in the page starts it
   (`src/lib/motion/hero-inline.json`); run `bun run hero:build` after changing `globe.ts`,
   `player.ts`, `hero.ts` or `palette.ts`. Pages fetched ahead: `src/components/site/warm-up.tsx`.

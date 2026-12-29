@@ -1,6 +1,8 @@
 export type Frame = {
   /** Which picture. */
   index: number;
+  /** The picture it grows out of. */
+  from: number;
   /** Milliseconds into this picture. */
   time: number;
   /** Eased zoom progress, 0 to 1. */
@@ -12,10 +14,14 @@ export type Frame = {
 /** How long to stand still after a press on a link to another page, in case it never opens. */
 const LEAVING = 4000;
 
+/** After a pick: how much faster the picture under way finishes, and the picked one arrives. */
+const FINISH = 4;
+const ARRIVE = 1.8;
+
 export type Player = {
   /** Plays or pauses. Returns whether it now runs. */
   toggle: () => boolean;
-  /** Shows one picture, then stays on it. */
+  /** Goes on from what is on screen to one picture, then stays on it. */
   show: (index: number) => void;
   destroy: () => void;
 };
@@ -49,9 +55,11 @@ export function createPlayer({
   const g = canvas.getContext("2d")!;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let index = 0;
+  let from = count - 1;
   let time = still ? zoom : start;
   let running = !still;
-  let stopWhenShown = false;
+  let picked = -1;
+  let speed = 1;
   let visible = false;
   let last = 0;
   let frame = 0;
@@ -75,8 +83,9 @@ export function createPlayer({
     g.clearRect(0, 0, width, height);
     const t = Math.min(1, time / zoom);
     const zoomed = t * t * t * (t * (6 * t - 15) + 10);
-    draw(g, { index, time, zoomed, width, height });
-    const name = zoomed > 0.35 ? index : (index + count - 1) % count;
+    draw(g, { index, from, time, zoomed, width, height });
+    // A pick is named at once, while the picture is still on its way.
+    const name = picked >= 0 ? picked : zoomed > 0.35 ? index : from;
     if (name !== named) {
       named = name;
       onPicture?.(name);
@@ -93,16 +102,23 @@ export function createPlayer({
     frame = 0;
     if (!running || !visible) return;
     // A long gap (a background tab) counts as one frame, so the picture never jumps.
-    time += Math.min(50, now - last);
+    const passed = Math.min(50, now - last);
     last = now;
-    if (stopWhenShown && time >= zoom) {
+    if (picked >= 0) {
+      // Speeds up gently, and lands on the picked picture as gently.
+      const aim = index === picked ? Math.min(ARRIVE, (zoom - time) / 400 + 0.1) : FINISH;
+      speed += (aim - speed) * Math.min(1, passed / 120);
+    } else speed = 1;
+    time += passed * speed;
+    if (index === picked && time >= zoom) {
       time = zoom;
-      stopWhenShown = false;
+      picked = -1;
       setRunning(false);
     }
-    if (time >= zoom + hold) {
+    if (time >= zoom + (picked < 0 ? hold : 0) && running) {
       time = 0;
-      index = (index + 1) % count;
+      from = index;
+      index = picked < 0 ? (index + 1) % count : picked;
     }
     // Drawing gets at most a third of a slow device's time.
     if (now - painted >= cost * 3 || !running) {
@@ -145,16 +161,16 @@ export function createPlayer({
 
   return {
     toggle() {
-      stopWhenShown = false;
+      picked = -1;
       setRunning(!running);
       return running;
     },
     show(next) {
-      index = next;
-      time = still ? zoom : 0;
-      if (still) paint();
-      else {
-        stopWhenShown = true;
+      if (still) {
+        index = next;
+        paint();
+      } else {
+        picked = next;
         setRunning(true);
       }
     },

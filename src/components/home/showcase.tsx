@@ -7,11 +7,9 @@ import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { createPlayer } from "@/lib/motion/player";
-import { createTiles } from "@/lib/motion/tiles";
+import { createTiles, TURN } from "@/lib/motion/tiles";
 import { PauseButton } from "./pause-button";
 import { usePlayer } from "./use-player";
-
-const ZOOM = 3600;
 
 /** The projects as one endless zoom. It plays by itself; a picked project stays on screen. */
 export function Showcase() {
@@ -21,9 +19,9 @@ export function Showcase() {
     createPlayer({
       canvas,
       count: projects.length,
-      zoom: ZOOM,
-      hold: 2600,
-      start: ZOOM * 0.45,
+      zoom: TURN,
+      hold: 0,
+      start: TURN * 0.6,
       draw: createTiles(),
       onPicture: setCurrent,
       onRunning,
