@@ -1,0 +1,128 @@
+import { afterEach, beforeEach, expect, test } from "bun:test";
+import { createPlayer } from "./player";
+
+// Pins how the hero and the project tiles play (docs/design/15-hero.md).
+
+let now = 0;
+let next: ((time: number) => void) | null = null;
+let see: (visible: boolean) => void = () => {};
+let resized: () => void = () => {};
+let reduced = false;
+const saved = { ...globalThis };
+const realNow = performance.now;
+
+beforeEach(() => {
+  now = 0;
+  next = null;
+  reduced = false;
+  performance.now = () => now;
+  Object.assign(globalThis, {
+    devicePixelRatio: 3,
+    matchMedia: () => ({ matches: reduced }),
+    requestAnimationFrame: (f: (time: number) => void) => ((next = f), 1),
+    cancelAnimationFrame: () => (next = null),
+    IntersectionObserver: class {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+        see = (isIntersecting) => callback([{ isIntersecting }]);
+      }
+      observe() {}
+      disconnect() {}
+    },
+    ResizeObserver: class {
+      constructor(callback: () => void) {
+        resized = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  });
+});
+afterEach(() => {
+  performance.now = realNow;
+  for (const key of [
+    "devicePixelRatio",
+    "matchMedia",
+    "requestAnimationFrame",
+    "cancelAnimationFrame",
+    "IntersectionObserver",
+    "ResizeObserver",
+  ] as const) {
+    (globalThis as Record<string, unknown>)[key] = (saved as Record<string, unknown>)[key];
+  }
+});
+
+function play(start = 0) {
+  const times: number[] = [];
+  const running: boolean[] = [];
+  const canvas = {
+    clientWidth: 100,
+    clientHeight: 50,
+    width: 0,
+    height: 0,
+    getContext: () => ({ setTransform() {}, clearRect() {} }),
+  };
+  const player = createPlayer({
+    canvas: canvas as unknown as HTMLCanvasElement,
+    count: 1,
+    zoom: 200,
+    hold: 100,
+    start,
+    draw: (_, { time }) => times.push(time),
+    onRunning: (value) => running.push(value),
+  });
+  const step = (ms: number) => {
+    now += ms;
+    const run = next;
+    next = null;
+    run?.(now);
+  };
+  return { player, canvas, times, running, step };
+}
+
+test("draws only while on screen, and a long gap counts as one frame", () => {
+  const { times, step } = play();
+  step(16);
+  expect(times).toEqual([]);
+  see(true);
+  step(16);
+  step(5000);
+  expect(times).toEqual([16, 66]);
+  see(false);
+  step(16);
+  expect(times).toEqual([16, 66]);
+});
+
+test("starts again from 0 when the loop ends", () => {
+  const { times, step } = play(290);
+  see(true);
+  step(16);
+  expect(times).toEqual([0]);
+});
+
+test("pausing keeps the picture, and playing goes on from there", () => {
+  const { player, times, step } = play();
+  see(true);
+  step(16);
+  expect(player.toggle()).toBe(false);
+  step(16);
+  expect(times).toEqual([16]);
+  expect(player.toggle()).toBe(true);
+  step(16);
+  expect(times).toEqual([16, 32]);
+});
+
+test("under reduced motion it paints one finished picture and never runs", () => {
+  reduced = true;
+  const { times, running, step } = play();
+  see(true);
+  step(16);
+  resized();
+  expect(times).toEqual([200]);
+  expect(running).toEqual([false]);
+});
+
+test("draws at no more than twice the screen's size", () => {
+  const { canvas } = play();
+  resized();
+  expect([canvas.width, canvas.height]).toEqual([200, 100]);
+});

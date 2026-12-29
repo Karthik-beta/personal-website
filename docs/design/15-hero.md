@@ -39,6 +39,54 @@ One loop lasts 14 seconds. These are the times within it:
 - The picture is dots on a 2-degree map grid: 2,804 on land and 7,723 at sea. The sea dots are only
   drawn while the Earth shrinks.
 
+The same five moments (0.6, 3.5, 5.7, 8 and 11 seconds) on a desktop and a phone, at 12:00 UTC on
+29 December 2026:
+
+![The hero on a desktop at five moments of its loop](images/hero-desktop.webp)
+
+![The hero on a phone at five moments of its loop](images/hero-phone.webp)
+
+## Rules to keep
+
+A new version of the hero must keep these, unless a decision record changes one.
+
+**Size and place of the Earth**
+
+| Canvas width     | Radius of the whole Earth                             | Centre, across | Centre, down         |
+| ---------------- | ----------------------------------------------------- | -------------- | -------------------- |
+| 768 px or more   | The smaller of 42% of the height and 25% of the width | 73.5% of width | 50% of height        |
+| Less than 768 px | 40% of the width                                      | Middle         | The radius plus 8 px |
+
+**Colour**
+
+- Lit land is `#ffc857` and the sea is `#0c4250`. Land in the dark is a dim blue-green, with four
+  shades between the two for places near sunrise and sunset.
+- While the Earth is still filling, every light is yellow. Night falls as the whole Earth comes into
+  view, and lifts again as it shrinks.
+
+**Movement**
+
+- The last frame of a loop and the first frame of the next are the same picture.
+- The camera never stops. It slows down at the whole Earth and, a little, at the single light.
+- The Earth makes one full turn, and only between the whole Earth and the shrink.
+- Lights spread outwards from the first one, in a slightly uneven edge.
+
+**Playing**
+
+- It draws only while the hero is on screen and the tab is in front. After a gap, it goes on from the
+  same picture.
+- Pausing keeps the picture. Playing goes on from there.
+- It draws at the screen's sharpness, up to 2 pixels per CSS pixel.
+
+**Tests that hold this in place**
+
+- `src/lib/motion/globe.test.ts` compares every dot, colour and caption with a saved copy, at nine
+  moments of the loop on two screen sizes.
+- `src/lib/motion/player.test.ts` checks playing, pausing, the still frame and the drawing size.
+
+If one of these fails, the hero looks or behaves differently. Update the saved copy
+(`bun test src/lib/motion --update-snapshots`) only when that was the aim.
+
 ## How it works
 
 | File                                | Job                                                                                   |
