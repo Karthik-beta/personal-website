@@ -39,7 +39,7 @@ function page(reduced = false) {
     disconnect() {}
   }
   Object.assign(globals, {
-    document: { querySelector: () => canvas },
+    document: { querySelector: () => canvas, addEventListener() {} },
     devicePixelRatio: 1,
     matchMedia: () => ({ matches: reduced }),
     Path2D: class {

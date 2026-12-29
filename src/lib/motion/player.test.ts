@@ -8,6 +8,7 @@ let next: ((time: number) => void) | null = null;
 let see: (visible: boolean) => void = () => {};
 let resized: () => void = () => {};
 let reduced = false;
+let click: (link: object | null) => void = () => {};
 const saved = { ...globalThis };
 const realNow = performance.now;
 
@@ -18,6 +19,13 @@ beforeEach(() => {
   performance.now = () => now;
   Object.assign(globalThis, {
     devicePixelRatio: 3,
+    location: { origin: "https://karthik.nz", pathname: "/" },
+    document: {
+      addEventListener: (_: string, listener: (event: object) => void) => {
+        click = (link) => listener({ target: { closest: () => link } });
+      },
+      removeEventListener() {},
+    },
     matchMedia: () => ({ matches: reduced }),
     requestAnimationFrame: (f: (time: number) => void) => ((next = f), 1),
     cancelAnimationFrame: () => (next = null),
@@ -41,6 +49,8 @@ afterEach(() => {
   performance.now = realNow;
   for (const key of [
     "devicePixelRatio",
+    "location",
+    "document",
     "matchMedia",
     "requestAnimationFrame",
     "cancelAnimationFrame",
@@ -51,7 +61,7 @@ afterEach(() => {
   }
 });
 
-function play(start = 0) {
+function play(start = 0, cost = 0) {
   const times: number[] = [];
   const running: boolean[] = [];
   const canvas = {
@@ -67,7 +77,10 @@ function play(start = 0) {
     zoom: 200,
     hold: 100,
     start,
-    draw: (_, { time }) => times.push(time),
+    draw: (_, { time }) => {
+      now += cost;
+      times.push(time);
+    },
     onRunning: (value) => running.push(value),
   });
   const step = (ms: number) => {
@@ -125,4 +138,35 @@ test("draws at no more than twice the screen's size", () => {
   const { canvas } = play();
   resized();
   expect([canvas.width, canvas.height]).toEqual([200, 100]);
+});
+
+test("stands still while another page opens, so that page gets the processor", () => {
+  const { times, step } = play();
+  const link = { origin: "https://karthik.nz", pathname: "/about", target: "" };
+  see(true);
+  step(16);
+  // A link within the page, to another site or in a new tab changes nothing here.
+  click(null);
+  click({ ...link, pathname: "/" });
+  click({ ...link, origin: "https://github.com" });
+  click({ ...link, target: "_blank" });
+  step(16);
+  expect(times).toEqual([16, 32]);
+  click(link);
+  step(16);
+  step(1000);
+  expect(times).toEqual([16, 32]);
+  // Still here after a while: the page didn't change after all, so go on from the same picture.
+  step(4000);
+  expect(times).toEqual([16, 32, 82]);
+});
+
+test("a slow device draws less often, at the same speed", () => {
+  const { times, step } = play(0, 10);
+  see(true);
+  for (let i = 0; i < 9; i++) step(10);
+  // Each picture takes 10 ms, so it may take one frame in three.
+  expect(times.length).toBeLessThanOrEqual(5);
+  expect(times.length).toBeGreaterThanOrEqual(3);
+  expect(times.at(-1)! - times[0]).toBeGreaterThanOrEqual(60);
 });

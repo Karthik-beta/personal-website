@@ -9,6 +9,9 @@ export type Frame = {
   height: number;
 };
 
+/** How long to stand still after a press on a link to another page, in case it never opens. */
+const LEAVING = 4000;
+
 export type Player = {
   /** Plays or pauses. Returns whether it now runs. */
   toggle: () => boolean;
@@ -20,7 +23,8 @@ export type Player = {
 /**
  * Drives an endless canvas loop of `count` pictures, each zooming in for `zoom` ms and staying
  * for `hold` ms. It draws only while on screen, and not at all under reduced motion, where it
- * paints one finished frame.
+ * paints one finished frame. It gives way to the page: a slow device draws less often, and nothing
+ * is drawn while the next page opens (ADR 0043).
  */
 export function createPlayer({
   canvas,
@@ -52,6 +56,9 @@ export function createPlayer({
   let last = 0;
   let frame = 0;
   let named = -1;
+  let cost = 0;
+  let painted = 0;
+  let quietUntil = 0;
 
   function paint() {
     const width = canvas.clientWidth;
@@ -86,8 +93,13 @@ export function createPlayer({
     frame = 0;
     if (!running || !visible) return;
     // A long gap (a background tab) counts as one frame, so the picture never jumps.
-    time += Math.min(50, now - last);
+    const passed = Math.min(50, now - last);
     last = now;
+    if (now < quietUntil) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    time += passed;
     if (stopWhenShown && time >= zoom) {
       time = zoom;
       stopWhenShown = false;
@@ -97,7 +109,13 @@ export function createPlayer({
       time = 0;
       index = (index + 1) % count;
     }
-    paint();
+    // Drawing gets at most a third of a slow device's time.
+    if (now - painted >= cost * 3 || !running) {
+      const started = performance.now();
+      paint();
+      cost = performance.now() - started;
+      painted = now;
+    }
     if (running) frame = requestAnimationFrame(tick);
   }
 
@@ -106,6 +124,13 @@ export function createPlayer({
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
+
+  function onClick(event: MouseEvent) {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+    if (!link || link.target || link.origin !== location.origin) return;
+    if (link.pathname !== location.pathname) quietUntil = performance.now() + LEAVING;
+  }
+  document.addEventListener("click", onClick);
 
   const onScreen = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -134,6 +159,7 @@ export function createPlayer({
     destroy() {
       onScreen.disconnect();
       resize.disconnect();
+      document.removeEventListener("click", onClick);
       cancelAnimationFrame(frame);
     },
   };
