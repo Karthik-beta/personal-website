@@ -1,4 +1,4 @@
-import { openSource } from "@/content/open-source";
+import { openSource, type OwnProject } from "@/content/open-source";
 import { hiddenItem, hiddenRepo } from "./hidden";
 
 // Fetches the open-source page's live data (docs/design/13-open-source.md). Plain fetches with no
@@ -471,46 +471,29 @@ async function fetchGitHub(token: string, now: Date, today: string) {
   return { days, contributions, credits: { advisories, coAuthored } };
 }
 
-const release = /^\d+\.\d+\.\d+$/;
-const compareVersions = (a: string, b: string) => {
-  const [x, y] = [a, b].map((v) => v.split(".").map(Number));
-  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
-};
-
-/** The newest version published on all three registries, and the day it reached the last one. */
-async function fetchRelease({ name, packages, site }: (typeof openSource.libraries)[number]) {
+/** Latest stable GitHub release (GitHub leaves pre-releases out of "latest"); none before the first. */
+async function fetchRelease(
+  { name, repo, site }: OwnProject,
+  token?: string,
+): Promise<Release | undefined> {
   // A site that isn't live yet just has no icon.
-  const icon = siteIcon(site).catch(() => undefined);
-  const [npm, pypi, crates] = await Promise.all([
-    getJson(`https://registry.npmjs.org/${packages.npm}`),
-    getJson(`https://pypi.org/pypi/${packages.pypi}/json`),
-    getJson(`https://crates.io/api/v1/crates/${packages.crates}`),
-  ]);
-  const published: Map<string, string>[] = [
-    new Map(
-      Object.keys(npm.versions ?? {}).map((v) => [v, npm.time[v] as string] as [string, string]),
-    ),
-    new Map(
-      Object.entries(pypi.releases as Record<string, { upload_time_iso_8601: string }[]>)
-        .filter(([, files]) => files.length > 0)
-        .map(([v, files]) => [v, files[0].upload_time_iso_8601]),
-    ),
-    new Map(
-      (crates.versions as { num: string; created_at: string; yanked: boolean }[])
-        .filter((v) => !v.yanked)
-        .map((v) => [v.num, v.created_at]),
-    ),
-  ];
-  const everywhere = [...published[0].keys()]
-    .filter((v) => release.test(v) && published.every((registry) => registry.has(v)))
-    .toSorted(compareVersions);
-  const version = everywhere.at(-1);
-  if (!version) throw new Error(`${name}: no version is on all three registries`);
-  const last = published
-    .map((registry) => registry.get(version)!)
-    .sort()
-    .at(-1)!;
-  return { name, version, released: bengaluruDate(new Date(last)), icon: await icon };
+  const icon = site ? siteIcon(site).catch(() => undefined) : undefined;
+  const latest = (await getJson(
+    `${repo.replace("https://github.com/", "https://api.github.com/repos/")}/releases/latest`,
+    token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+  ).catch((error) => {
+    if (String(error).endsWith("HTTP 404")) return undefined;
+    throw error;
+  })) as { tag_name: string; published_at: string } | undefined;
+  if (!latest) return undefined;
+  const version = latest.tag_name.match(/^(?:[a-z]+-)?v?(\d+\.\d+\.\d+)$/)?.[1];
+  if (!version) throw new Error(`${name}: "${latest.tag_name}" isn't a version`);
+  return {
+    name,
+    version,
+    released: bengaluruDate(new Date(latest.published_at)),
+    icon: await icon,
+  };
 }
 
 /**
@@ -532,16 +515,15 @@ export async function fetchOpenSource({
   const github = token
     ? fetchGitHub(token, now, today).then((part) => ({ ...part, at: stamp }))
     : Promise.reject(new Error("GITHUB_TOKEN is not set"));
-  // Per library, so one that isn't on every registry yet doesn't take the other's fresh data
-  // with it. The freshness time is the oldest of what's shown.
-  const registries = Promise.all(
-    openSource.libraries.map((library) =>
-      fetchRelease(library).then(
+  // Per library, so one that can't be read doesn't take the other's fresh data with it. The freshness time is the oldest of what's shown.
+  const latestReleases = Promise.all(
+    [...openSource.libraries, ...openSource.apps].map((project) =>
+      fetchRelease(project, token).then(
         (release) => ({ release, at: stamp }),
         (error) => {
           if (!fallback) throw error;
-          console.warn(`open-source: ${library.name} from the snapshot (${String(error)})`);
-          const release = fallback.releases.find((item) => item.name === library.name);
+          console.warn(`open-source: ${project.name} from the snapshot (${String(error)})`);
+          const release = fallback.releases.find((item) => item.name === project.name);
           return { release, at: fallback.fetchedAt };
         },
       ),
@@ -551,7 +533,7 @@ export async function fetchOpenSource({
     at: results.map((result) => result.at).sort()[0],
   }));
 
-  const [gh, reg] = await Promise.allSettled([github, registries]);
+  const [gh, reg] = await Promise.allSettled([github, latestReleases]);
   const pick = <T>(result: PromiseSettledResult<T>, fromSnapshot: (s: OpenSourceData) => T) => {
     if (result.status === "fulfilled") return result.value;
     if (!fallback) throw result.reason;

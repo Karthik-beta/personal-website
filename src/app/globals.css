@@ -10,15 +10,20 @@
  */
 :root,
 [data-theme="light"] {
-  --paper: #f5f6f8;
-  --surface: #ffffff;
-  --band: #e3e7f5;
-  --ink: #15191f;
-  --muted: #59626e;
-  --rule: #d6dbe1;
-  --rule-strong: #7d8693;
-  --accent: #2c3fb8;
-  --accent-hover: #22329a;
+  --paper: #e8f0ed;
+  --surface: #f6faf8;
+  --band: #d3e2dd;
+  --ink: #07303a;
+  --muted: #41626a;
+  --rule: #c6d7d3;
+  --rule-strong: #5f7f86;
+  --accent: #0a5568;
+  --accent-hover: #07303a;
+  /* Lit: the one bright colour, for what is on, chosen or asking to be pressed. */
+  --lit: #ffc857;
+  --lit-hover: #ffd989;
+  --on-lit: #07303a;
+  --unlit: #a9c1be;
   --on-accent: #ffffff;
   /* Note accents (ADR 0035): rules, caption marks and callout bars only. */
   --accent-amber: #8f5300;
@@ -27,37 +32,168 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #14171c;
-    --surface: #1b1f26;
-    --band: #1e2433;
-    --ink: #e8eaee;
-    --muted: #a2aab5;
-    --rule: #2b3038;
-    --rule-strong: #6b7480;
-    --accent: #9aa8ff;
-    --accent-hover: #b8c2ff;
-    --on-accent: #10131a;
+  :root:not([data-theme="light"], [data-hour]) {
+    --paper: #07303a;
+    --surface: #0c3b46;
+    --band: #0c4250;
+    --ink: #eef6f4;
+    --muted: #a9c6c8;
+    --rule: #1d4d58;
+    --rule-strong: #7fa3a8;
+    --accent: #ffc857;
+    --accent-hover: #ffd989;
+    --unlit: #4f8790;
+    --on-accent: #07303a;
     --accent-amber: #f0b35e;
     --accent-green: #7fd095;
     color-scheme: dark;
   }
 }
 
-[data-theme="dark"] {
-  --paper: #14171c;
-  --surface: #1b1f26;
-  --band: #1e2433;
-  --ink: #e8eaee;
-  --muted: #a2aab5;
-  --rule: #2b3038;
-  --rule-strong: #6b7480;
-  --accent: #9aa8ff;
-  --accent-hover: #b8c2ff;
-  --on-accent: #10131a;
+/* data-night on <html>: a page that is night in both themes, header and footer included. It and
+   data-hour below are set by the page on screen (src/lib/page-light.ts). */
+[data-theme="dark"]:not([data-hour]),
+:root[data-night],
+:root[data-hour="night"] {
+  --paper: #07303a;
+  --surface: #0c3b46;
+  --band: #0c4250;
+  --ink: #eef6f4;
+  --muted: #a9c6c8;
+  --rule: #1d4d58;
+  --rule-strong: #7fa3a8;
+  --accent: #ffc857;
+  --accent-hover: #ffd989;
+  --lit: #ffc857;
+  --unlit: #4f8790;
+  --on-accent: #07303a;
   --accent-amber: #f0b35e;
   --accent-green: #7fd095;
   color-scheme: dark;
+}
+
+/* The About page (ADR 0039) moves from sunrise to day to night to the next sunrise as it scrolls.
+   Its day is the light theme above and its night the dark one; the two sunrises are here. The dark
+   rules skip the page instead of the light one naming it: the build merges a selector list into
+   :is(), which would lift :root above the dark setting on every page. */
+:root[data-hour="dawn"] {
+  --paper: #ffdf9f;
+  --surface: #ffeac0;
+  --band: #ffd27a;
+  --muted: #5c4a24;
+  --rule: #e3bd70;
+  --rule-strong: #86682a;
+}
+:root[data-hour="sunrise"] {
+  --paper: #ffc857;
+  --surface: #ffd989;
+  --band: #ffd989;
+  --muted: #4d390b;
+  --rule: #d9a63a;
+  --rule-strong: #6f5210;
+  --accent: #07303a;
+  --accent-hover: #0c4250;
+  /* The page itself is lit, so the button to press is the dark thing on it. */
+  --lit: #07303a;
+  --lit-hover: #0c4250;
+  --on-lit: #ffffff;
+}
+
+/* Registered as colours so the page, header included, can fade between hours. Every colour an hour
+   sets is here, on one clock: text and background are always the same way through the change. It is
+   short because dark text turning light has to pass through the background's own colour. */
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e8f0ed;
+}
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f6faf8;
+}
+@property --band {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d3e2dd;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #07303a;
+}
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #41626a;
+}
+@property --rule {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c6d7d3;
+}
+@property --rule-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5f7f86;
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a5568;
+}
+@property --accent-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #07303a;
+}
+@property --lit {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffc857;
+}
+@property --unlit {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a9c1be;
+}
+@property --on-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --accent-amber {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8f5300;
+}
+@property --accent-green {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2b6a3a;
+}
+@property --lit-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffd989;
+}
+@property --on-lit {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #07303a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-hour] {
+    transition-property:
+      --paper, --surface, --band, --ink, --muted, --rule, --rule-strong, --accent, --accent-hover,
+      --lit, --unlit, --on-accent, --accent-amber, --accent-green, --lit-hover, --on-lit;
+    transition-duration: 160ms;
+    transition-timing-function: linear;
+  }
+}
+/* Their own colour fades (for hover) would trail behind that one. */
+:root[data-hour] :is(header, a, button) {
+  transition-property: translate;
 }
 
 /* `dark:` matches an explicit dark choice, or the system preference when none is stored. */
@@ -87,18 +223,18 @@
   --text-lg--line-height: 1.5;
   --text-xl: 1.5rem;
   --text-xl--line-height: 1.25;
-  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
   --text-2xl--line-height: 1.15;
-  --text-3xl: clamp(2.25rem, 1.8rem + 1.8vw, 3rem);
-  --text-3xl--line-height: 1.1;
-  --text-display: clamp(2.5rem, 1.75rem + 3.6vw, 4.5rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.01em;
+  --text-3xl: clamp(2.375rem, 1.6rem + 3.1vw, 4.5rem);
+  --text-3xl--line-height: 1.02;
+  --text-display: clamp(2.5rem, 1.4rem + 3.6vw, 4.875rem);
+  --text-display--line-height: 1;
 
   --radius-band: 0.375rem;
   /* Small status squares (contributions); the timesheet's squares scaled down. */
   --radius-mark: 0.1875rem;
-  --radius-control: 0.5rem;
+  --radius-control: 1.5rem;
+  --radius-media: 0.5rem;
 
   --ease-enter: cubic-bezier(0.2, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
@@ -117,21 +253,25 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
+  --color-lit: var(--lit);
+  --color-lit-hover: var(--lit-hover);
+  --color-on-lit: var(--on-lit);
+  --color-unlit: var(--unlit);
   --color-note-accent: var(--note-accent);
   --color-note-rule: var(--note-rule);
 
-  --font-sans: var(--font-instrument), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-familjen), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Instrument Sans width axis (75–100). */
-@utility stretch-display {
-  font-stretch: 78%;
+/* Familjen Grotesk is set tighter as it gets larger. */
+@utility tight-display {
+  letter-spacing: -0.035em;
 }
-@utility stretch-heading {
-  font-stretch: 85%;
+@utility tight-heading {
+  letter-spacing: -0.03em;
 }
-@utility stretch-title {
-  font-stretch: 90%;
+@utility tight-title {
+  letter-spacing: -0.02em;
 }
 
 @layer base {
@@ -210,7 +350,7 @@
     font-size: var(--text-xl);
     line-height: var(--text-xl--line-height);
     font-weight: 600;
-    font-stretch: 90%;
+    letter-spacing: -0.02em;
   }
   .note-body :where(h3, h4, h5, h6) {
     margin-top: --spacing(4);
@@ -332,7 +472,7 @@
   .note-flow > :where(.note-text, [data-span="text"]) {
     max-width: 65ch;
   }
-  /* About 65 characters of the larger essay text; Instrument Sans's wide 0 makes ch too loose. */
+  /* About 65 characters of the larger essay text; ch is too loose a measure for it. */
   .note-flow[data-layout="essay"] > :where(.note-text, [data-span="text"]) {
     max-width: 36rem;
   }
@@ -475,9 +615,82 @@
   }
   .note-flow > [data-span="full"] img {
     border-inline-width: 1px;
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-media);
   }
   .note-flow > [data-span="full"] figcaption {
     padding-inline: 0;
+  }
+}
+
+/* A long section far down a page: measured and painted only as the reader gets near. Not for
+   a page with links to a section below: its height is a guess until then, so they land off. */
+@utility lay-out-late {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 60rem;
+}
+
+/* These pages set their own colours, so the theme switch would do nothing there. */
+:root:is([data-night], [data-hour]) [data-theme-toggle] {
+  display: none;
+}
+
+/* Words a visitor "deleted": hidden, never removed (ADR 0045). */
+::highlight(erased) {
+  color: transparent;
+  background-color: transparent;
+}
+
+@layer components {
+  /* Home: each contribution's light comes on as the reader scrolls to it. --i runs from 0 to 1.
+     Browsers without scroll timelines show them all lit. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lights-on {
+        view-timeline: --lights;
+      }
+      .lights-on > * {
+        animation: light-on linear both;
+        animation-timeline: --lights;
+        animation-range: cover calc(12% + var(--i) * 30%) cover calc(15% + var(--i) * 30%);
+      }
+    }
+  }
+  /* About: a poster spreads over the real photo from the light in the picture, at --from. */
+  .poster {
+    clip-path: circle(0 at var(--from));
+    transition: clip-path 1.5s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  [data-poster="on"] .poster {
+    clip-path: circle(150% at var(--from));
+  }
+  /* A demo pressing its own button. */
+  .tap {
+    animation: tap 450ms ease-out;
+  }
+  .calling {
+    animation: calling 1.1s ease-out infinite;
+  }
+}
+@keyframes light-on {
+  from {
+    opacity: 0.18;
+    scale: 0.6;
+  }
+}
+@keyframes tap {
+  40% {
+    scale: 0.92;
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+@keyframes calling {
+  from {
+    box-shadow: 0 0 0 0 var(--lit);
+  }
+  to {
+    box-shadow: 0 0 0 15px transparent;
   }
 }

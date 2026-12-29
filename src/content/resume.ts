@@ -43,5 +43,15 @@ export type Resume = {
 
 export const resume = data as Resume;
 
+/** An entry's evidence, each note once: several bullets can rest on the same fact. */
+export const entryNotes = (entry: ResumeEntry) => [
+  ...new Map(
+    entry.bullets.flatMap((bullet) => bullet.notes).map((note) => [note.fact, note]),
+  ).values(),
+];
+
+/** For <title>: what a recruiter would search for. */
+export const resumeTitle = "Full-stack engineer resume";
+
 /** The page's meta description, and its summary in llms.txt. */
-export const resumeDescription = `${site.name}'s resume, with each line linked to the work behind it.`;
+export const resumeDescription = `${site.name}, full-stack software engineer in Bengaluru, India: TypeScript, Node.js, NestJS, React, Next.js, PostgreSQL, AWS, Docker, Python and Rust.`;

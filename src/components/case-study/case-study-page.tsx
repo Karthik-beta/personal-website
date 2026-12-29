@@ -11,7 +11,10 @@ import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { caseStudies, getCaseStudy, type CaseSection, type Slug } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
-import { ogSize, renderOgImage } from "@/lib/og";
+import { tileRows } from "@/lib/motion/tiles";
+import { ogSize, renderProjectCard } from "@/lib/og";
+import { extraTiles } from "@/lib/og-art";
+import { libraryVersion } from "@/lib/open-source";
 import { readingLabel, readingMinutes } from "@/lib/reading-time";
 import { site } from "@/lib/site";
 import { caseStudyStructuredData } from "@/lib/structured-data";
@@ -46,22 +49,25 @@ export function caseStudyMetadata(slug: Slug): Metadata {
 
 export const caseStudyOgSize = ogSize;
 
-/** Describes what the preview image shows: the project title and its summary. */
+/** Describes what the preview image shows. */
 export function caseStudyOgAlt(slug: Slug) {
   const study = getCaseStudy(slug);
-  return `${study.title}, a case study by ${site.name}. ${study.summary}`;
+  return `${study.title}, a case study by ${site.name}. ${study.linkPreview}`;
 }
+
+const [aria, workclock, blinkql] = tileRows();
+const pictures: Record<Slug, string[]> = { aria, workclock, blinkql, ...extraTiles };
 
 export function caseStudyOgImage(slug: Slug) {
   const study = getCaseStudy(slug);
-  return renderOgImage({ title: study.title, summary: study.summary, footer: "Case study" });
+  return renderProjectCard({ title: study.linkPreview, name: study.title, rows: pictures[slug] });
 }
 
 function Section({ id, title, section }: { id: string; title: string; section: CaseSection }) {
   return (
     <MarginGrid className="border-t border-rule pt-8">
       <section aria-labelledby={id} className="grid max-w-[65ch] gap-4">
-        <h2 id={id} className="text-xl font-semibold stretch-title">
+        <h2 id={id} className="text-xl font-medium tight-title">
           {title}
         </h2>
         {section.paragraphs?.map((text) => (
@@ -99,7 +105,7 @@ function Section({ id, title, section }: { id: string; title: string; section: C
   );
 }
 
-export function CaseStudyPage({ slug }: { slug: Slug }) {
+export async function CaseStudyPage({ slug }: { slug: Slug }) {
   const study = getCaseStudy(slug);
   // "now" for ongoing work has no end date, so it gets no <time>.
   const [start, end] = study.when.label.split(" – ");
@@ -109,6 +115,7 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
     .slice(1)
     .map((_, i) => caseStudies[(index + 1 + i) % caseStudies.length]);
   const minutes = readingMinutes(study);
+  const version = await libraryVersion(study.slug);
 
   return (
     <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
@@ -116,7 +123,7 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
       <Container className="grid gap-10 md:gap-12">
         <MarginGrid>
           <TextLink
-            href="/#work"
+            href="/about#work"
             kind="action"
             icon={<ArrowLeft aria-hidden size={18} strokeWidth={1.75} />}
           >
@@ -148,13 +155,14 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
         >
           <header className="grid max-w-[65ch] gap-6">
             <div className="grid gap-3">
-              <h1 className="text-3xl font-semibold stretch-heading">{study.title}</h1>
+              <h1 className="text-3xl font-medium tight-heading">{study.title}</h1>
               <p className="text-lg">{study.summary}</p>
             </div>
             <MetaList
               items={[
                 { label: "Role", value: study.role },
                 { label: "When", value: study.when.label },
+                ...(version ? [{ label: "Version", value: version }] : []),
                 { label: "Stack", value: study.stack.join(", ") },
                 {
                   label: "Links",
@@ -179,7 +187,7 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
 
         <MarginGrid className="border-t border-rule pt-8">
           <section aria-labelledby="keep-reading" className="grid max-w-[65ch] gap-6">
-            <h2 id="keep-reading" className="text-xl font-semibold stretch-title">
+            <h2 id="keep-reading" className="text-xl font-medium tight-title">
               Keep reading
               <TrackView
                 event="case_study_read"

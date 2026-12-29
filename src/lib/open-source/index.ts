@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { openSource } from "@/content/open-source";
 import snapshot from "@/content/open-source.snapshot.json";
 import { addDays, fetchOpenSource, type OpenSourceData } from "./fetch";
 
@@ -16,6 +17,14 @@ export async function getOpenSource(): Promise<OpenSourceData> {
     token: process.env.GITHUB_TOKEN,
     fallback: snapshot as OpenSourceData,
   });
+}
+
+/** "0.6.0, released 28 December" for one of Karthik's libraries; nothing for other projects. */
+export async function libraryVersion(name: string) {
+  if (!openSource.libraries.some((library) => library.name === name)) return undefined;
+  const { releases, today } = await getOpenSource();
+  const release = releases.find((item) => item.name === name);
+  return release && `${release.version}, released ${formatDay(release.released, today, "long")}`;
 }
 
 export type Cell = { date: string; kind: "active" | "missed" | "today" | "none" };

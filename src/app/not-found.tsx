@@ -11,7 +11,7 @@ export default function NotFound() {
       <Container>
         <MarginGrid margin="404">
           <div className="grid max-w-[65ch] gap-4">
-            <h1 className="text-3xl font-semibold stretch-heading">
+            <h1 className="text-3xl font-medium tight-heading">
               This page never made it to production
             </h1>
             <p className="text-lg">The link may be old, or the address mistyped.</p>
@@ -19,7 +19,7 @@ export default function NotFound() {
               <TextLink href="/" kind="action">
                 Go to the home page
               </TextLink>
-              <TextLink href="/#work" kind="action">
+              <TextLink href="/about#work" kind="action">
                 See my work
               </TextLink>
             </div>

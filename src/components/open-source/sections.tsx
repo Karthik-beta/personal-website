@@ -3,7 +3,7 @@ import Image from "next/image";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { MetaList } from "@/components/site/meta-list";
 import { TextLink } from "@/components/ui/text-link";
-import { type Library, openSource } from "@/content/open-source";
+import type { OwnProject } from "@/content/open-source";
 import { cn } from "@/lib/cn";
 import { formatDay, type OpenSourceData } from "@/lib/open-source";
 import type {
@@ -16,14 +16,16 @@ import type {
 import {
   advisoryLine,
   plural,
+  projectName,
   projectCounts,
-  registries,
+  installLinks,
   reportStatus,
   reviewTime,
   stars,
+  versionText,
 } from "@/lib/open-source/words";
 
-function LinkList({ links }: { links: { href: string; label: string; track: string }[] }) {
+function LinkList({ links }: { links: { href: string; label: string; track?: string }[] }) {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-1">
       {links.map((link) => (
@@ -37,9 +39,10 @@ function LinkList({ links }: { links: { href: string; label: string; track: stri
   );
 }
 
-/** One library: latest release date in the margin, its facts as label/value rows. */
-export function LibraryEntry({ library, data }: { library: Library; data: OpenSourceData }) {
-  const release = data.releases.find((item) => item.name === library.name);
+/** One of Karthik's libraries or apps: latest release date in the margin, its facts as label/value rows. */
+export function OwnProjectEntry({ project, data }: { project: OwnProject; data: OpenSourceData }) {
+  const install = installLinks(project);
+  const release = data.releases.find((item) => item.name === project.name);
   return (
     <MarginGrid
       className="border-t border-rule pt-6"
@@ -56,7 +59,7 @@ export function LibraryEntry({ library, data }: { library: Library; data: OpenSo
         <div className="grid gap-2">
           <div className="flex items-center gap-3">
             {release?.icon && (
-              // The library website's own icon; decorative, since the name sits beside it.
+              // The project website's own icon; decorative, since the name sits beside it.
               <Image
                 src={release.icon}
                 alt=""
@@ -66,35 +69,30 @@ export function LibraryEntry({ library, data }: { library: Library; data: OpenSo
                 className="size-8 rounded-band border border-rule"
               />
             )}
-            <h3 className="text-xl font-semibold stretch-title">{library.name}</h3>
+            <h3 className="text-xl font-medium tight-title">{project.name}</h3>
           </div>
-          <p>{library.summary}</p>
+          <p>{project.summary}</p>
         </div>
         <MetaList
           items={[
-            {
-              label: "Version",
-              value: release ? `${release.version}, ${library.status}` : library.status,
-            },
-            {
-              label: "Install from",
-              value: (
-                <LinkList
-                  links={registries.map((registry) => ({
-                    href: registry.href(library.packages[registry.key]),
-                    label: registry.label,
-                    track: "package_link",
-                  }))}
-                />
-              ),
-            },
+            { label: "Version", value: versionText(project, release) },
+            ...(install.length > 0
+              ? [
+                  {
+                    label: "Install from",
+                    value: (
+                      <LinkList links={install.map((l) => ({ ...l, track: "package_link" }))} />
+                    ),
+                  },
+                ]
+              : []),
             {
               label: "Links",
               value: (
                 <LinkList
                   links={[
-                    { href: library.docs, label: "Docs", track: "package_docs" },
-                    { href: library.repo, label: "Source", track: "package_source" },
+                    ...project.links,
+                    { href: project.repo, label: "Source", track: "package_source" },
                   ]}
                 />
               ),
@@ -106,13 +104,13 @@ export function LibraryEntry({ library, data }: { library: Library; data: OpenSo
   );
 }
 
-/** The status square: filled = merged, ultramarine outline = in review, dashed = draft. */
+/** A pull request's light: full = merged, hollow = in review, dashed = draft. */
 function StatusMark({ state }: { state: PullRequest["state"] }) {
   return (
     <span
       aria-hidden
       className={cn(
-        "inline-block size-3 shrink-0 rounded-mark",
+        "inline-block size-3 shrink-0 rounded-full",
         state === "merged" && "bg-accent",
         state === "open" && "border border-accent",
         state === "draft" && "border border-dashed border-rule-strong",
@@ -121,13 +119,13 @@ function StatusMark({ state }: { state: PullRequest["state"] }) {
   );
 }
 
-/** The report mark, round to tell it from a pull request: filled = fixed, outline = open. */
+/** The report mark, square to tell it from a pull request: filled = fixed, outline = open. */
 function ReportMark({ fixed }: { fixed: boolean }) {
   return (
     <span
       aria-hidden
       className={cn(
-        "inline-block size-3 shrink-0 rounded-full",
+        "inline-block size-3 shrink-0 rounded-mark",
         fixed ? "bg-accent" : "border border-accent",
       )}
     />
@@ -209,7 +207,7 @@ function PullRequestRow({ pr, today }: { pr: PullRequest; today: string }) {
   );
 }
 
-/** An issue Karthik filed: round mark, its title, and what became of it, linking to the fix. */
+/** An issue Karthik filed: square mark, its title, and what became of it, linking to the fix. */
 function ReportRow({ report, today }: { report: Report; today: string }) {
   const { lead, rest } = reportStatus(report, today);
   return (
@@ -297,7 +295,7 @@ function Project({ repo, today }: { repo: RepoContributions; today: string }) {
             </div>
             <p className="text-sm text-muted">{projectCounts(repo.pullRequests, reports)}</p>
           </div>
-          {/* Wraps onto more lines as the rows add up: squares for pull requests, then circles
+          {/* Wraps onto more lines as the rows add up: circles for pull requests, then squares
               for reports (a report fixed by Karthik's own pull request counts as fixed once
               that pull request is merged). */}
           <p aria-hidden className="flex flex-wrap items-center gap-1 pt-2">
@@ -397,8 +395,6 @@ function CreditRow({
     </li>
   );
 }
-
-const projectName = (repo: string) => openSource.projectNames[repo] ?? repo;
 
 /**
  * Where other projects credit Karthik, found from GitHub on its own: published security

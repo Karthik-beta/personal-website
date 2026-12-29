@@ -125,7 +125,8 @@ Markdown. `https://karthik.nz/llms.txt` lists every page.
 
 - One route, `/mcp`, using the Streamable HTTP transport, stateless, no sign-in, read-only.
 - Tools: `get_profile` (name, role, location, availability, links), `get_resume`,
-  `list_projects`, `get_project` (by slug), `get_open_source`. Each returns the same Markdown as
+  `list_projects`, `get_project` (by slug), `get_open_source`. (`page_karthik`, a joke
+  that answers with a ready email, came later: ADR 0045.) Each returns the same Markdown as
   the registry, so the MCP server cannot drift from the site.
 - Resources: one per agent document, at its `https://karthik.nz/...md` URL.
 - Listed in `llms.txt` and on the `/open-source` page's data, not in the site's navigation.

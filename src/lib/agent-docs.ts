@@ -1,24 +1,41 @@
 import { caseStudies, type CaseSection, type CaseStudy } from "@/content/case-studies";
 import { home, type Chapter, type ChapterBlock } from "@/content/home";
-import { openSource } from "@/content/open-source";
+import { openSource, type OwnProject } from "@/content/open-source";
 import { notesPage } from "@/content/notes";
-import { resume, resumeDescription, type ResumeRow, type ResumeSection } from "@/content/resume";
+import {
+  entryNotes,
+  resume,
+  resumeDescription,
+  type ResumeRow,
+  type ResumeSection,
+} from "@/content/resume";
 import { formatNoteDate, getNotes, type Note } from "@/lib/notes";
 import { feedPath } from "@/lib/notes/feed";
 import { absoluteMediaUrl } from "@/lib/notes/media";
 import { absoluteMarkdown } from "@/lib/notes/parse";
-import { activitySummary, formatDay, getOpenSource } from "@/lib/open-source";
+import {
+  activitySummary,
+  formatDay,
+  getOpenSource,
+  libraryVersion,
+  type OpenSourceData,
+} from "@/lib/open-source";
+import type { Report } from "@/lib/open-source/fetch";
 import {
   advisoryLine,
   contributionTotals,
   creditTotals,
   projectCounts,
+  reportStatus,
   reportStatusText,
   fetchedAt,
   homeTeaser,
-  registries,
+  installLinks,
+  lights,
+  projectName,
   reviewTime,
   stars,
+  versionText,
 } from "@/lib/open-source/words";
 import { readingLabel, readingMinutes } from "@/lib/reading-time";
 import { site } from "@/lib/site";
@@ -58,21 +75,58 @@ function chapterBlock(block: ChapterBlock) {
   ].join("\n>\n");
 }
 
+const factLines = (facts: { label: string; value: string }[]) =>
+  facts.map((fact) => `- **${fact.label}:** ${fact.value}`).join("\n");
+
 async function homeMarkdown() {
-  const { hero, chapters, work, about, contact } = home;
-  const data = await getOpenSource();
+  const { hero, showcase, proof, contact } = home;
+  const { title, sentence, pace, latest } = homeTeaser(await getOpenSource());
   return md(
-    `# ${site.name}`,
-    `${hero.tagline.before}${hero.tagline.nowrap}${hero.tagline.after}`,
-    hero.facts.map((fact) => `- **${fact.label}:** ${fact.value}`).join("\n"),
+    `# ${hero.headline.join(" ")}`,
+    hero.lead,
+    link(hero.action, `mailto:${site.email}`),
+    hero.availability,
+    `## ${showcase.title}`,
+    ...showcase.projects.map((project) =>
+      md(
+        `### ${project.name}`,
+        project.text,
+        link(project.link.label, project.link.href),
+      ).trimEnd(),
+    ),
+    `## ${proof.title.join(" ")}`,
+    ...[proof.pager, proof.database, proof.hours, proof.race].map((item) =>
+      md(`### ${item.title}`, item.text).trimEnd(),
+    ),
+    `## ${title}`,
+    sentence,
+    pace,
+    home.openSource.live,
+    latest?.title,
+    link(home.openSource.link, "/open-source"),
+    `## ${contact.title}`,
+    contact.lead,
+    contact.role,
+    link(site.email, `mailto:${site.email}`),
     links([
-      { label: hero.actions.resume, href: site.resume },
-      { label: hero.actions.email, href: `mailto:${site.email}` },
-      { label: hero.actions.github, href: site.links.github },
-      { label: hero.actions.linkedin, href: site.links.linkedin },
+      { label: contact.actions.resume, href: site.resume },
+      { label: contact.actions.github, href: site.links.github },
+      { label: contact.actions.linkedin, href: site.links.linkedin },
+      { label: contact.actions.x, href: site.links.x },
     ]),
-    `## ${hero.highlightsTitle}`,
-    hero.highlights.map((item) => `- **${item.strong}**${item.rest}`).join("\n"),
+  );
+}
+
+async function aboutMarkdown() {
+  const { about, chapters, work } = home;
+  const { hello, company, next } = about;
+  return md(
+    `# ${hello.title}`,
+    hello.lead,
+    ...about.story,
+    `## ${company.title}`,
+    ...company.text,
+    factLines([...home.facts, ...about.details]),
     `## ${chapters.title}`,
     ...chapters.items.map((chapter) =>
       md(
@@ -92,21 +146,10 @@ async function homeMarkdown() {
         links(project.links),
       ).trimEnd(),
     ),
-    `## ${home.openSource.title}`,
-    homeTeaser(data),
-    link(home.openSource.link, "/open-source"),
-    `## ${about.title}`,
-    about.story,
-    about.details.map((item) => `- **${item.label}:** ${item.value}`).join("\n"),
-    `## ${contact.title}`,
-    contact.lead,
+    `## ${next.title}`,
+    next.text,
+    next.daylight.unknown,
     link(site.email, `mailto:${site.email}`),
-    links([
-      { label: contact.actions.resume, href: site.resume },
-      { label: contact.actions.linkedin, href: site.links.linkedin },
-      { label: contact.actions.github, href: site.links.github },
-      { label: contact.actions.x, href: site.links.x },
-    ]),
   );
 }
 
@@ -133,15 +176,11 @@ function resumeSection(section: ResumeSection) {
         `### ${row(entry.head)}`,
         entry.sub && row(entry.sub),
         ...entry.lines,
-        entry.bullets
-          .map((bullet) =>
-            [
-              `- ${bullet.text}`,
-              ...bullet.notes.map(
-                (note) =>
-                  `  - **Evidence:** ${note.text}${note.links.map((l) => ` ${link(l.label, l.href)}`).join("")}`,
-              ),
-            ].join("\n"),
+        entry.bullets.map((bullet) => `- ${bullet.text}`).join("\n"),
+        entryNotes(entry)
+          .map(
+            (note) =>
+              `- **Evidence:** ${note.text}${note.links.map((l) => ` ${link(l.label, l.href)}`).join("")}`,
           )
           .join("\n"),
       ).trimEnd(),
@@ -183,7 +222,7 @@ function creditsMarkdown(data: Awaited<ReturnType<typeof getOpenSource>>) {
         advisories
           .map(
             (a) =>
-              `- ${link(a.summary, a.url)} · ${formatDay(a.published, data.today)} · ${openSource.projectNames[a.repo] ?? a.repo}, ${a.id}. ${advisoryLine(a)}`,
+              `- ${link(a.summary, a.url)} · ${formatDay(a.published, data.today)} · ${projectName(a.repo)}, ${a.id}. ${advisoryLine(a)}`,
           )
           .join("\n"),
       ).trimEnd(),
@@ -193,38 +232,46 @@ function creditsMarkdown(data: Awaited<ReturnType<typeof getOpenSource>>) {
         coAuthored
           .map(
             (pr) =>
-              `- ${link(pr.title, pr.url)} · ${formatDay(pr.merged, data.today)} · Co-author on ${pr.author}’s pull request to ${openSource.projectNames[pr.repo] ?? pr.repo}`,
+              `- ${link(pr.title, pr.url)} · ${formatDay(pr.merged, data.today)} · Co-author on ${pr.author}’s pull request to ${projectName(pr.repo)}`,
           )
           .join("\n"),
       ).trimEnd(),
   ].filter((part): part is string => Boolean(part));
 }
 
+/** As the page shows it: the first part of the status links to the fix. */
+const fixStatus = (report: Report, today: string, href: string) => {
+  const { lead, rest } = reportStatus(report, today);
+  return `${link(lead, href)} ${rest}`;
+};
+
+function ownProject(project: OwnProject, data: OpenSourceData) {
+  const release = data.releases.find((item) => item.name === project.name);
+  const install = installLinks(project);
+  return md(
+    `### ${project.name}`,
+    release && `Released ${formatDay(release.released, data.today)}`,
+    project.summary,
+    [
+      `- **Version:** ${versionText(project, release)}`,
+      ...(install.length > 0 ? [`- **Install from:** ${links(install)}`] : []),
+      `- **Links:** ${links([...project.links, { label: "Source", href: project.repo }])}`,
+    ].join("\n"),
+  ).trimEnd();
+}
+
 async function openSourceMarkdown() {
   const data = await getOpenSource();
   const at = fetchedAt(data.fetchedAt);
   return md(
-    "# Open source",
-    "Two libraries I maintain, the fixes and issue reports I’ve sent to other people’s projects, and the days I’ve shipped.",
+    `# ${openSource.title(lights(data).filter((light) => light.merged).length)}`,
+    openSource.lead,
     "## Libraries",
-    ...openSource.libraries.map((library) => {
-      const release = data.releases.find((item) => item.name === library.name);
-      return md(
-        `### ${library.name}`,
-        release && `Released ${formatDay(release.released, data.today)}`,
-        library.summary,
-        [
-          `- **Version:** ${release ? `${release.version}, ${library.status}` : library.status}`,
-          `- **Install from:** ${links(registries.map((r) => ({ label: r.label, href: r.href(library.packages[r.key]) })))}`,
-          `- **Links:** ${links([
-            { label: "Docs", href: library.docs },
-            { label: "Source", href: library.repo },
-          ])}`,
-        ].join("\n"),
-      ).trimEnd();
-    }),
+    ...openSource.libraries.map((project) => ownProject(project, data)),
+    "## Apps",
+    ...openSource.apps.map((project) => ownProject(project, data)),
     "## Contributions to other projects",
-    "Pull requests I’ve opened (squares) and issues I’ve filed (circles) on other people’s projects, newest first, with their status on GitHub.",
+    "Pull requests I’ve opened (round) and issues I’ve filed (square) on other people’s projects, newest first, with their status on GitHub.",
     contributionTotals(data),
     ...data.contributions.map((repo) => {
       const reports = repo.reports ?? [];
@@ -244,7 +291,7 @@ async function openSourceMarkdown() {
           line:
             `- Report: ${link(report.title, report.url)} · ${formatDay(report.filed, data.today)} · ` +
             (report.fix
-              ? `${reportStatusText(report, data.today)} (${link("fix", report.fix.url)})`
+              ? fixStatus(report, data.today, report.fix.url)
               : reportStatusText(report, data.today)),
         })),
       ].toSorted((a, b) => b.date.localeCompare(a.date));
@@ -257,7 +304,7 @@ async function openSourceMarkdown() {
     ...creditsMarkdown(data),
     "## Activity",
     activitySummary(data),
-    `Updated from GitHub and the package registries at ${at.hour}:${at.minute} on ${at.day} ${at.month} (Bengaluru time).`,
+    `Updated from GitHub at ${at.hour}:${at.minute} on ${at.day} ${at.month} (Bengaluru time).`,
   );
 }
 
@@ -273,6 +320,7 @@ function caseSection(title: string, section: CaseSection) {
 }
 
 async function caseStudyMarkdown(study: CaseStudy) {
+  const version = await libraryVersion(study.slug);
   return md(
     `# ${study.title}`,
     study.summary,
@@ -280,6 +328,7 @@ async function caseStudyMarkdown(study: CaseStudy) {
       `- **Role:** ${study.role}`,
       `- **When:** ${study.when.label}`,
       `- ${readingLabel(readingMinutes(study))}`,
+      ...(version ? [`- **Version:** ${version}`] : []),
       `- **Stack:** ${study.stack.join(", ")}`,
       `- **Links:** ${links(study.links)}`,
     ].join("\n"),
@@ -357,6 +406,12 @@ export function noteDoc(note: Note): AgentDoc {
 
 export const agentDocs: AgentDoc[] = [
   { path: "/", title: "Home", summary: site.description, markdown: homeMarkdown },
+  {
+    path: "/about",
+    title: home.about.title,
+    summary: home.about.description,
+    markdown: aboutMarkdown,
+  },
   { path: "/resume", title: "Resume", summary: resumeDescription, markdown: resumeMarkdown },
   {
     path: "/open-source",
@@ -414,6 +469,7 @@ export async function llmsTxt() {
       `- ${link("Email", `mailto:${site.email}`)}`,
       `- ${link("GitHub", site.links.github)}`,
       `- ${link("LinkedIn", site.links.linkedin)}`,
+      `- ${link("X", site.links.x)}`,
     ].join("\n"),
     "## MCP",
     `- ${link("MCP server", "/mcp")}: read-only tools and resources with the same content, over Streamable HTTP`,
@@ -425,7 +481,7 @@ export function profileMarkdown() {
   return md(
     `# ${site.name}`,
     site.description,
-    home.hero.facts.map((fact) => `- **${fact.label}:** ${fact.value}`).join("\n"),
+    factLines(home.facts),
     "## Links",
     [
       `- ${link("Website", "/")}`,
@@ -434,6 +490,7 @@ export function profileMarkdown() {
       `- ${link(site.email, `mailto:${site.email}`)}`,
       `- ${link("GitHub", site.links.github)}`,
       `- ${link("LinkedIn", site.links.linkedin)}`,
+      `- ${link("X", site.links.x)}`,
     ].join("\n"),
   );
 }

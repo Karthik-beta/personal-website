@@ -12,43 +12,39 @@ export type Periods = [number, number][];
 export function workLine(
   periods: Periods,
   now: number,
-  timeZone: string | undefined,
+  timeZone: "Asia/Kolkata" | undefined,
 ): string | null {
-  const opts = (extra: Intl.DateTimeFormatOptions): Intl.DateTimeFormatOptions => {
-    const o: Intl.DateTimeFormatOptions = { ...extra };
-    if (timeZone) o.timeZone = timeZone;
-    return o;
-  };
-  const time = new Intl.DateTimeFormat(
-    "en-GB",
-    opts({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
-  );
-  const ymd = new Intl.DateTimeFormat(
-    "en-CA",
-    opts({ year: "numeric", month: "2-digit", day: "2-digit" }),
-  );
-  const weekday = new Intl.DateTimeFormat("en-GB", opts({ weekday: "long" }));
-  const date = new Intl.DateTimeFormat("en-GB", opts({ day: "numeric", month: "long" }));
-  const dayNumber = (t: number) => Date.parse(`${ymd.format(t)}T00:00:00Z`) / 86_400_000;
+  // Shifted so that the UTC getters read the clock in that zone. Arithmetic rather than Intl,
+  // which takes a slow phone 0.2 s to load.
+  const there = (t: number) =>
+    new Date(t + (timeZone ? 330 : -new Date(t).getTimezoneOffset()) * 60_000);
+  const time = (t: number) => there(t).toISOString().slice(11, 16);
+  const dayNumber = (t: number) => Math.floor(there(t).getTime() / 86_400_000);
+  const days = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" ");
+  const months =
+    "January February March April May June July August September October November December".split(
+      " ",
+    );
   const suffix = timeZone ? "" : " your time";
 
   /** "" for today, "tomorrow ", "Monday " within a week, else "on 4 January ". */
   const when = (t: number) => {
-    const days = dayNumber(t) - dayNumber(now);
-    if (days <= 0) return "";
-    if (days === 1) return "tomorrow ";
-    if (days < 7) return `${weekday.format(t)} `;
-    return `on ${date.format(t)} `;
+    const ahead = dayNumber(t) - dayNumber(now);
+    const date = there(t);
+    if (ahead <= 0) return "";
+    if (ahead === 1) return "tomorrow ";
+    if (ahead < 7) return `${days[date.getUTCDay()]} `;
+    return `on ${date.getUTCDate()} ${months[date.getUTCMonth()]} `;
   };
 
   for (const [start, end] of periods) {
     if (end <= now) continue;
     if (start <= now) {
       // Working: until the end of this stretch (the next break or the end of the day).
-      const days = dayNumber(end) - dayNumber(now);
-      return `At my desk now, until ${time.format(end)}${days > 0 ? ` ${when(end).trim()}` : ""}${suffix}`;
+      const later = when(end).trim();
+      return `At my desk now, until ${time(end)}${later && ` ${later}`}${suffix}`;
     }
-    return `Back at my desk ${when(start)}at ${time.format(start)}${suffix}`;
+    return `Back at my desk ${when(start)}at ${time(start)}${suffix}`;
   }
   return null;
 }

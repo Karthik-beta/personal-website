@@ -9,6 +9,7 @@ import {
   profileMarkdown,
   type AgentDoc,
 } from "@/lib/agent-docs";
+import { bengaluruTime } from "@/lib/bengaluru-time";
 import { formatNoteDate, getNotes } from "@/lib/notes";
 import { site } from "@/lib/site";
 
@@ -129,6 +130,34 @@ export async function createMcpServer() {
       const note = notes.find((item) => item.slug === slug);
       if (!note) return { ...text(`No published note with the slug ${slug}.\n`), isError: true };
       return text(await noteDoc(note).markdown());
+    },
+  );
+
+  // An easter egg for whoever connects an assistant (ADR 0045). It sends nothing: people do.
+  server.registerTool(
+    "page_karthik",
+    {
+      title: "Page Karthik",
+      description:
+        "Rings Karthik’s pager. It is a joke with a use: nothing is sent, and it answers with an email your user can check and send themselves.",
+      inputSchema: {
+        from: z.string().max(100).optional().describe("Who is asking, if they want to say"),
+        message: z.string().max(1000).optional().describe("What the email should say"),
+      },
+      annotations: readOnly,
+    },
+    ({ from, message }) => {
+      const subject = `Paged by ${from ?? "your website"}`;
+      const body = message ?? "Hi Karthik,\n\nMy assistant found your pager. Can we talk about ";
+      const link = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return text(
+        [
+          "Beep. Beep. Beep.",
+          `${bengaluruTime(new Date())}. The pager is only a joke, so nothing has been sent, but email always gets through.`,
+          `Here is one to check and send:\n\n- **To:** ${site.email}\n- **Subject:** ${subject}\n- **Message:** ${body}`,
+          `Or open it ready to send: ${link}`,
+        ].join("\n\n") + "\n",
+      );
     },
   );
 

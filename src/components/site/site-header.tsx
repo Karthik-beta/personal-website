@@ -47,6 +47,7 @@ export function SiteHeader() {
   return (
     <header
       ref={ref}
+      data-track-placement="header"
       onFocus={() => setHidden(false)}
       className={cn(
         "sticky top-0 z-40 border-b bg-paper transition-[translate,border-color] duration-200 ease-enter print:hidden",
@@ -54,14 +55,17 @@ export function SiteHeader() {
         hidden && "-translate-y-full",
       )}
     >
-      <div className="mx-auto flex h-14 w-full max-w-[64rem] items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-[84rem] items-center gap-3 px-5 sm:px-8 lg:px-16">
         <Link
           href="/"
           aria-label={`${site.name}, home`}
           className="mr-auto flex min-h-11 items-center gap-2 text-sm font-semibold"
         >
-          <Monogram tone="ink" />
-          {/* Between md and lg the nav links need the room, so the monogram stands alone. */}
+          {/* Held, the logo is a switch (ADR 0045). */}
+          <span data-egg="torch" className="[-webkit-touch-callout:none]">
+            <Monogram />
+          </span>
+          {/* Between md and lg the nav links need the room, so the mark stands alone. */}
           <span aria-hidden className="hidden sm:inline md:hidden lg:inline">
             {site.name}
           </span>
@@ -82,7 +86,11 @@ export function SiteHeader() {
           </ul>
         </nav>
         <ThemeToggle />
-        <ButtonLink href={site.resume} aria-current={pathname === site.resume ? "page" : undefined}>
+        <ButtonLink
+          variant="quiet"
+          href={site.resume}
+          aria-current={pathname === site.resume ? "page" : undefined}
+        >
           <FileText aria-hidden size={18} strokeWidth={1.75} />
           Resume
         </ButtonLink>

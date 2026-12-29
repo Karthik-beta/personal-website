@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { JsonLd } from "@/components/site/json-ld";
+import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { getCaseStudy, type Slug } from "@/content/case-studies";
@@ -55,7 +56,7 @@ export function NoteArticle({
           <header
             className={cn("grid gap-4", note.layout === "essay" ? "max-w-[36rem]" : "max-w-[65ch]")}
           >
-            <h1 className="text-3xl font-semibold stretch-heading">{note.title}</h1>
+            <h1 className="text-3xl font-medium tight-heading">{note.title}</h1>
             <p className="text-lg">{note.summary}</p>
             <NoteTags tags={note.tags} />
             {study && (
@@ -82,8 +83,9 @@ export function NoteArticle({
         {!draft && (
           <MarginGrid className="border-t border-rule pt-8">
             <section aria-labelledby="keep-reading" className="grid max-w-[65ch] gap-6">
-              <h2 id="keep-reading" className="text-xl font-semibold stretch-title">
+              <h2 id="keep-reading" className="text-xl font-medium tight-title">
                 Keep reading
+                <TrackView event="section_view" params={{ placement: "note_end" }} />
               </h2>
               {onward.length > 0 && (
                 <ul>
@@ -95,6 +97,7 @@ export function NoteArticle({
                       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                         <Link
                           href={`/notes/${other.slug}`}
+                          prefetch
                           data-track="note_open"
                           data-track-placement="note_onward"
                           className="font-semibold text-ink decoration-2 underline-offset-[0.2em] hover:underline"

@@ -58,7 +58,7 @@ export function OvernightShift({ data }: { data: OvernightShiftData }) {
       </div>
 
       <div aria-hidden className="grid gap-1">
-        <div className="relative h-12 overflow-hidden rounded-control border border-rule bg-paper">
+        <div className="relative h-12 overflow-hidden rounded-media border border-rule bg-paper">
           <div
             className="absolute inset-y-0 bg-band"
             style={{ left: percent(lead), width: percent(shiftLength) }}

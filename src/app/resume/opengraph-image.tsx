@@ -1,16 +1,14 @@
-import { ogSize, renderOgImage } from "@/lib/og";
+import { ogSize, renderCountCard } from "@/lib/og";
 import { site } from "@/lib/site";
 
-// Look v2. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
+const title = "Two companies.\nOne engineer.\n30+ customer deployments.";
+
+// Look v4. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
 // cache by URL: bump this when og.tsx or this picture's text changes.
-export const alt = `Resume of ${site.name}. Each line links to the work behind it.`;
+export const alt = `Resume of ${site.name}. ${title.replaceAll("\n", " ")}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  return renderOgImage({
-    title: "Resume",
-    summary: "Each line links to the work behind it: case studies, code and live projects.",
-    footer: "Bengaluru, India. Available now.",
-  });
+  return renderCountCard({ title, count: 30 });
 }

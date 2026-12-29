@@ -3,11 +3,11 @@ import { Fragment } from "react";
 import { TextLink } from "@/components/ui/text-link";
 import type { EvidenceNote } from "@/content/resume";
 
-// Evidence notes: the proof behind a resume line (a case study, the code, the live project or
+// Evidence notes: the proof behind a resume entry (a case study, the code, the live project or
 // the package). The text and links come from the facts bank, where each note is approved.
 
-// Links run on after the note's text rather than on their own line: a note taller than its bullet
-// pushes the next bullet down, opening a gap in the sheet.
+// Links run on after the note's text rather than on their own line: notes taller than their entry
+// push the next one down, opening a gap in the sheet.
 function Notes({ notes }: { notes: EvidenceNote[] }) {
   return notes.map((note) => (
     <p key={note.fact}>
@@ -26,7 +26,7 @@ function Notes({ notes }: { notes: EvidenceNote[] }) {
 }
 
 /**
- * Wide screens: the note in the margin beside its bullet, muted until the line is hovered or
+ * Wide screens: the notes in the margin beside their entry, muted until it is hovered or
  * focused. A hairline runs from the paper to the note, tying the claim to its proof.
  */
 export function EvidenceMargin({ notes }: { notes: EvidenceNote[] }) {
@@ -42,7 +42,7 @@ export function EvidenceMargin({ notes }: { notes: EvidenceNote[] }) {
   );
 }
 
-/** Narrow screens: the note opens under its bullet, on the paper. */
+/** Narrow screens: the notes open under the bullets, on the paper. */
 export function EvidenceDetails({ notes }: { notes: EvidenceNote[] }) {
   return (
     <details className="group/evidence mt-0.5 lg:hidden print:hidden">
@@ -53,7 +53,7 @@ export function EvidenceDetails({ notes }: { notes: EvidenceNote[] }) {
           strokeWidth={2}
           className="transition-transform duration-120 ease-out group-open/evidence:rotate-90"
         />
-        Evidence<span className="sr-only"> for this line</span>
+        Evidence<span className="sr-only"> for this entry</span>
       </summary>
       <div className="mt-1 mb-2 grid gap-2 border-l-2 border-band pl-3 text-xs text-muted">
         <Notes notes={notes} />

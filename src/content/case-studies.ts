@@ -44,6 +44,8 @@ export type CaseStudy = {
   title: string;
   /** The page's <title> in search results: the name plus what it is, from the summary. */
   searchTitle: string;
+  /** The sentence on its link-preview image. */
+  linkPreview: string;
   /** One sentence, for the page lede, metadata and the link preview. */
   summary: string;
   role: string;
@@ -83,13 +85,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "aria",
     title: "Aria",
-    searchTitle: "Aria: asset and inventory ERP modules",
+    searchTitle: "Aria: a B2B ERP built from scratch",
+    linkPreview: "One engineer. An empty repo. 12 customer deployments.",
     summary:
-      "Core asset and inventory modules, and the platform beneath them, for Pivotr’s modular B2B ERP. Built as the company’s only engineer and taken through 12 customer deployments.",
+      "The core of Pivotr’s modular B2B ERP: asset management, inventory and the platform beneath them. One engineer took it from an empty repo to 12 customer deployments.",
     role: "Co-founder and the only engineer, Pivotr",
     when: { label: "June 2025 – September 2026", from: "2025-06", to: "2026-09" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-29",
     stack: [
       "TypeScript",
       "NestJS",
@@ -138,13 +141,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "job-matcher",
     title: "Job Matcher",
-    searchTitle: "Job Matcher: self-hosted job listing scorer",
+    searchTitle: "Job Matcher: self-hosted AI job search",
+    linkPreview: "It reads the job boards so I don’t have to.",
     summary:
-      "A self-hosted tool that watches the job boards I follow and scores every new listing against my resume. I use it in my own job hunt.",
+      "A self-hosted tool that watches the job boards I follow and scores every new listing against my resume with an LLM. I use it in my own job hunt.",
     role: "Sole developer",
     when: { label: "October 2026", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-29",
     stack: [
       "TypeScript",
       "Bun",
@@ -202,13 +206,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "workclock",
     title: "workclock",
-    searchTitle: "workclock: business-time library",
+    searchTitle: "workclock: fast business-time library",
+    linkPreview: "9.9 minutes of work, done in 2.14 seconds.",
     summary:
-      "A maintained, correct replacement for an unmaintained business-time library, with one Rust core shared by Rust, Python and JavaScript.",
+      "Working hours, SLAs, shifts, holidays and time zones, computed correctly. One Rust core, 280× faster than the Python library it replaces across a million pairs.",
     role: "Author and maintainer",
     when: { label: "October 2026", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-29",
     stack: ["Rust", "jiff", "Python (PyO3)", "WebAssembly", "TypeScript"],
     links: [
       { href: "https://workclock.karthik.nz/docs/", label: "Read the docs" },
@@ -262,13 +267,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "blinkql",
     title: "Blinkql",
-    searchTitle: "Blinkql: in-browser SQL on local files",
+    searchTitle: "Blinkql: SQL on files in your browser",
+    linkPreview: "A million rows. The first ones in 135 ms.",
     summary:
-      "An in-browser SQL workbench that queries CSV, Parquet and JSON files on your own machine, with no upload. Every performance change is benchmarked and published.",
+      "A SQL workbench in a browser tab, for CSV, Parquet and JSON files too big or too private to upload. A million-row file shows its first rows in 135 ms.",
     role: "Creator and maintainer",
     when: { label: "October 2026 – now", from: "2026-10" },
     published: "2026-10-27",
-    updated: "2026-11-05",
+    updated: "2026-12-29",
     stack: [
       "TypeScript",
       "React",
@@ -322,12 +328,13 @@ export const caseStudies: CaseStudy[] = [
     slug: "fiscalclock",
     title: "fiscalclock",
     searchTitle: "fiscalclock: fiscal calendar engine",
+    linkPreview: "Not every year ends in December.",
     summary:
       "An open-source fiscal calendar engine: describe a fiscal calendar as JSON, and get the fiscal year, quarter, period and week of any date, with the same answers in Rust, Python and JavaScript.",
     role: "Author and maintainer",
     when: { label: "October 2026", from: "2026-10" },
     published: "2026-12-07",
-    updated: "2026-12-07",
+    updated: "2026-12-29",
     stack: ["Rust", "Python (PyO3)", "WebAssembly", "TypeScript"],
     links: [
       { href: "https://fiscalclock.karthik.nz/", label: "Read the docs" },
@@ -342,17 +349,18 @@ export const caseStudies: CaseStudy[] = [
     work: {
       points: [
         "Wrote the core in Rust and exposed it to Python through PyO3 and to JavaScript through WebAssembly, published on crates.io, PyPI and npm. It computes the fiscal year, quarter, period and week of any date from a JSON definition, covering 4-4-5 week patterns, 52/53-week years and fixed-date years.",
-        "Verified it with 288 shared conformance vectors taken from cited sources (company annual reports and NRF’s published 53-week years) or from independent generators, never from the library’s own output.",
+        "Verified it with 483 shared conformance vector files taken from cited sources (company annual reports and NRF’s published 53-week years) or from independent generators, never from the library’s own output.",
         "Compared a deliberately slow, day-by-day reference implementation with the core for every date from 1900 to 2200, across 960 generated definitions, and added property tests.",
-        "Made CI require identical output from the Rust, Python and npm packages on Linux, macOS and Windows.",
+        "Made CI require identical output from the Rust, Python and npm packages on Linux, macOS and Windows, every night and before each release.",
         "Built and published releases only from a release workflow, with build provenance attestations and trusted publishing: short-lived OIDC credentials and no stored registry tokens. The core forbids unsafe code and depends only on serde, serde_json and sha2.",
         "Wrote a documentation site, a versioned specification of the definition format, product design requirements and architecture decision records.",
       ],
     },
     outcome: {
       paragraphs: [
-        "The latest release, 0.3.0, published on 6 December 2026, adds table years, stub years, anchored subdivisions, special periods and era labels. Every file of the release has a build provenance attestation, and the files on crates.io, PyPI and npm have the same SHA-256 digests as the release files.",
-        "It’s pre-1.0: the definition format and API are version 1 drafts and may change. A command-line interface and an MCP server are planned for 0.6.0.",
+        "It can check the period dates in a dataset against the calendar and return the right dates for every row that’s wrong. There are packages for dbt and .NET, and fiscal columns for pandas.",
+        "It also has a command-line tool, a library for C and C++, and an MCP server, so AI agents can look up fiscal dates instead of guessing them.",
+        "It’s pre-1.0: the definition format and API are version 1 drafts and may change.",
       ],
     },
   },

@@ -1,11 +1,11 @@
 import { getMediaFile, getNote } from "@/lib/notes";
 import { mediaExtension } from "@/lib/notes/media";
-import { ogSize, renderOgHeroImage, renderOgImage } from "@/lib/og";
+import { ogSize, renderNoteCard, renderNoteHeroCard } from "@/lib/og";
 import { site } from "@/lib/site";
 
-// Look v2. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
+// Look v4. Next puts a hash of this file's text in the image URL, and link previews (LinkedIn)
 // cache by URL: bump this when og.tsx changes the picture.
-export const alt = `A note by ${site.name}: its title and summary.`;
+export const alt = `A note by ${site.name}: its title.`;
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -32,10 +32,6 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const note = await getNote(slug);
   const hero = await heroImage(slug);
-  if (note && hero) return renderOgHeroImage({ title: note.title, footer: "Note", hero });
-  return renderOgImage({
-    title: note?.title ?? "Notes",
-    summary: note?.summary,
-    footer: "Note",
-  });
+  if (note && hero) return renderNoteHeroCard({ title: note.title, hero });
+  return renderNoteCard({ title: note?.title ?? "Notes" });
 }

@@ -1,6 +1,8 @@
 import photo from "../../assets/photo/karthik-parameshwara-square.jpg";
-import type { CaseStudy } from "@/content/case-studies";
+import { caseStudies, type CaseStudy } from "@/content/case-studies";
+import { home } from "@/content/home";
 import { openSource } from "@/content/open-source";
+import { resume, resumeTitle } from "@/content/resume";
 import type { Note } from "@/lib/notes/parse";
 import { site } from "@/lib/site";
 
@@ -9,6 +11,18 @@ import { site } from "@/lib/site";
 
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
+
+// The skills on the resume, so the two never disagree.
+const skills = resume.sections.flatMap((section) =>
+  section.kind === "lines" ? section.lines.flatMap((line) => line.text.split(", ")) : [],
+);
+const jobTitle = "Full-stack Software Engineer";
+const place = {
+  "@type": "City",
+  name: "Bengaluru",
+  alternateName: "Bangalore",
+  containedInPlace: { "@type": "Country", name: "India" },
+};
 
 const person = {
   "@type": "Person",
@@ -20,21 +34,25 @@ const person = {
   alternateName: "Karthik P",
   url: site.url,
   image: `${site.url}${photo.src}`,
-  jobTitle: "Software Engineer",
+  jobTitle,
   description: site.description,
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "MVJ College of Engineering" },
-  knowsAbout: [
-    "TypeScript",
-    "Node.js",
-    "NestJS",
-    "Next.js",
-    "React",
-    "PostgreSQL",
-    "Docker",
-    "Python",
-    "Rust",
+  homeLocation: place,
+  hasOccupation: {
+    "@type": "Occupation",
+    name: jobTitle,
+    occupationLocation: place,
+    skills: skills.join(", "),
+  },
+  // schema.org counts a former employer as somewhere a person is an alumnus of.
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "MVJ College of Engineering" },
+    { "@type": "Organization", name: "Pivotr", founder: { "@id": personId } },
+    { "@type": "Organization", name: "Getin Solutions" },
   ],
+  knowsAbout: skills,
+  // English, Kannada and Hindi.
+  knowsLanguage: ["en", "kn", "hi"],
   // Profiles elsewhere that are also Karthik's, including the writing profiles not linked on the page.
   sameAs: [
     site.links.github,
@@ -80,6 +98,35 @@ export function homeStructuredData() {
   };
 }
 
+/** About: a page about Karthik that leads to the case studies, plus breadcrumbs. */
+export function aboutStructuredData() {
+  const url = `${site.url}/about`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${home.about.searchTitle} | ${site.name}`,
+        description: home.about.description,
+        dateModified: dateTime(site.updated),
+        inLanguage: "en-GB",
+        mainEntity: { "@id": personId },
+        isPartOf: { "@id": websiteId },
+        hasPart: caseStudies.map((study) => ({ "@id": `${site.url}/work/${study.slug}#article` })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: site.url },
+          { "@type": "ListItem", position: 2, name: "About", item: url },
+        ],
+      },
+    ],
+  };
+}
+
 /** Case study: an article written by Karthik, plus breadcrumbs back to the home page. */
 export function caseStudyStructuredData(study: CaseStudy) {
   const url = `${site.url}/work/${study.slug}`;
@@ -96,6 +143,7 @@ export function caseStudyStructuredData(study: CaseStudy) {
         image: `${url}/opengraph-image`,
         datePublished: dateTime(study.published),
         dateModified: dateTime(study.updated),
+        keywords: study.stack.join(", "),
         inLanguage: "en-GB",
         author: personRef,
         publisher: personRef,
@@ -112,7 +160,7 @@ export function caseStudyStructuredData(study: CaseStudy) {
   };
 }
 
-/** Open source: a page listing Karthik's libraries as source code, plus breadcrumbs. */
+/** Open source: a page listing Karthik's libraries and apps as source code, plus breadcrumbs. */
 export function openSourceStructuredData({
   description,
   updated,
@@ -128,19 +176,19 @@ export function openSourceStructuredData({
         "@type": "CollectionPage",
         "@id": `${url}#webpage`,
         url,
-        name: `Open source | ${site.name}`,
+        name: `Open source: TypeScript, Rust, Python | ${site.name}`,
         description,
         dateModified: dateTime(updated),
         inLanguage: "en-GB",
         author: personRef,
         isPartOf: { "@id": websiteId },
-        hasPart: openSource.libraries.map((library) => ({
+        hasPart: [...openSource.libraries, ...openSource.apps].map((project) => ({
           "@type": "SoftwareSourceCode",
-          name: library.name,
-          description: library.summary,
-          codeRepository: library.repo,
-          programmingLanguage: library.languages,
-          url: library.docs,
+          name: project.name,
+          description: project.summary,
+          codeRepository: project.repo,
+          programmingLanguage: project.languages,
+          url: project.site ?? project.repo,
           author: personRef,
         })),
       },
@@ -171,7 +219,7 @@ export function resumeStructuredData({
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: `Resume | ${site.name}`,
+        name: `${resumeTitle} | ${site.name}`,
         description,
         dateModified: dateTime(updated),
         inLanguage: "en-GB",

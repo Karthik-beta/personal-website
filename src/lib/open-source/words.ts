@@ -1,26 +1,74 @@
 import { home } from "@/content/home";
-import { openSource } from "@/content/open-source";
+import { openSource, type OwnProject } from "@/content/open-source";
 import type { OpenSourceData } from "./index";
-import type { Advisory, PullRequest, Report } from "./fetch";
+import type { Advisory, PullRequest, Release, Report } from "./fetch";
 
 // The open-source data in words, shared by the pages and their Markdown versions.
 
-export const registries = [
+const registries = [
   { key: "npm", label: "npm", href: (name: string) => `https://www.npmjs.com/package/${name}` },
   { key: "pypi", label: "PyPI", href: (name: string) => `https://pypi.org/project/${name}/` },
   { key: "crates", label: "crates.io", href: (name: string) => `https://crates.io/crates/${name}` },
 ] as const;
 
+/** "0.6.0, in development", or what stands in for a version before the first release. */
+export const versionText = (project: OwnProject, release?: Release) =>
+  [release?.version ?? project.unreleased, project.status].filter(Boolean).join(", ");
+
+/** Where to install a library from; nothing for an app. */
+export const installLinks = ({ packages }: OwnProject) =>
+  packages ? registries.map((r) => ({ label: r.label, href: r.href(packages[r.key]) })) : [];
+
 const list = (items: string[]) =>
   new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(items);
 
-/** The home page's sentence: the libraries, and the first few projects sent fixes. */
+/** How a repository is named in running text: "Haystack", "zed". */
+export const projectName = (repo: string) =>
+  openSource.projectNames[repo] ?? repo.split("/")[1] ?? repo;
+
+export type Light = {
+  /** Its anchor on /open-source. */
+  id: string;
+  project: string;
+  title: string;
+  url: string;
+  merged: boolean;
+  /** YYYY-MM-DD: when it was merged, or opened. */
+  date: string;
+};
+
+/** One light per pull request, oldest first: the order they came on. */
+export function lights(data: OpenSourceData): Light[] {
+  return data.contributions
+    .flatMap((repo) =>
+      repo.pullRequests.map((pr) => ({
+        id: `pr-${repo.repo.replace("/", "-")}-${pr.url.split("/").at(-1)}`,
+        project: projectName(repo.repo),
+        title: pr.title,
+        url: pr.url,
+        merged: pr.state === "merged",
+        date: pr.date,
+      })),
+    )
+    .toSorted((a, b) => a.date.localeCompare(b.date));
+}
+
+/** The home page's words about the lights, all counted from the data. */
 export function homeTeaser(data: OpenSourceData) {
-  const libraries = list(openSource.libraries.map((library) => library.name));
-  const projects = data.contributions
+  const all = lights(data);
+  const merged = all.filter((light) => light.merged);
+  const recent = all.filter((light) => daysBetween(light.date, data.today) < 7).length;
+  const known = data.contributions
+    .filter((repo) => repo.pullRequests.some((pr) => pr.state === "merged"))
+    .toSorted((a, b) => b.stars - a.stars)
     .slice(0, 3)
-    .map((repo) => openSource.projectNames[repo.repo] ?? repo.repo.split("/")[1]);
-  return home.openSource.sentence(libraries, projects.length > 0 ? list(projects) : null);
+    .map((repo) => projectName(repo.repo));
+  return {
+    title: home.openSource.title(merged.length),
+    sentence: home.openSource.sentence(list(known), all.length - merged.length),
+    pace: recent > 0 ? home.openSource.pace(recent) : null,
+    latest: merged.at(-1) ?? null,
+  };
 }
 
 /** Days between two YYYY-MM-DD dates. */

@@ -1,36 +1,60 @@
-import { Timesheet } from "@/components/open-source/timesheet";
+import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { home } from "@/content/home";
-import { getOpenSource, timesheetWeeks } from "@/lib/open-source";
-import { homeTeaser } from "@/lib/open-source/words";
-import { MarginGrid } from "./margin-grid";
+import { formatDay, getOpenSource } from "@/lib/open-source";
+import { homeTeaser, lights, reviewTime } from "@/lib/open-source/words";
+import { CheckedAgo, LiveLights } from "./live-lights";
 
-/** Home teaser for /open-source: one sentence built from the data, and the activity grid. */
+/**
+ * The way to /open-source: one light per contribution, coming on as the reader scrolls, with the
+ * recent ones taking turns. Every number, name and light comes from the live data, so it grows by
+ * itself.
+ */
 export async function OpenSource() {
   const data = await getOpenSource();
+  const { title, sentence, pace, latest } = homeTeaser(data);
+  const when = new Map(
+    data.contributions.flatMap((repo) =>
+      repo.pullRequests.map((pr) => [pr.url, reviewTime(pr, data.today)]),
+    ),
+  );
+  const all = lights(data).map(({ url, date, ...light }) => ({
+    ...light,
+    day: formatDay(date, data.today),
+    when: when.get(url) ?? "",
+  }));
   return (
-    <section id="open-source" aria-labelledby="open-source-title" className="pb-16 lg:pb-24">
-      <Container className="grid gap-6">
-        <MarginGrid>
-          <div className="grid max-w-[65ch] gap-2">
-            <h2 id="open-source-title" className="text-2xl font-semibold stretch-heading">
-              {home.openSource.title}
-            </h2>
-            <p>{homeTeaser(data)}</p>
+    <section
+      id="open-source"
+      aria-labelledby="open-source-title"
+      data-track-placement="home_open_source"
+      className="pb-20 lg:pb-32"
+    >
+      <Container className="grid items-center gap-x-24 gap-y-10 md:grid-cols-2">
+        <div className="grid justify-items-start gap-5">
+          <h2 id="open-source-title" className="text-3xl font-medium tight-heading">
+            {title}
+            <TrackView event="section_view" params={{ placement: "home_open_source" }} />
+          </h2>
+          <p className="max-w-[30rem] text-muted">{sentence}</p>
+          <div className="grid max-w-[30rem] gap-1">
+            {pace && <p>{pace}</p>}
+            <p className="text-sm text-muted">
+              <CheckedAgo at={data.fetchedAt} fallback={home.openSource.live} />
+            </p>
           </div>
-        </MarginGrid>
-        <MarginGrid>
-          {/* -ml-1 takes back the grid's 4 px edge spacing, so the labels line up. */}
-          <div className="-ml-1">
-            <Timesheet weeks={timesheetWeeks(data)} today={data.today} />
-          </div>
-        </MarginGrid>
-        <MarginGrid>
-          <TextLink href="/open-source" kind="action">
+          <TextLink href="/open-source" kind="action" data-track="open_source_open">
             {home.openSource.link}
           </TextLink>
-        </MarginGrid>
+        </div>
+        <LiveLights
+          lights={all}
+          latest={Math.max(
+            0,
+            all.findIndex((light) => light.id === latest?.id),
+          )}
+        />
       </Container>
     </section>
   );

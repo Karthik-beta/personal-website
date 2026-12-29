@@ -84,7 +84,7 @@ Values live in Vercel only and are never committed. See `.env.example`.
 | `bun run indexnow`         | Tell Bing about new or changed pages, after a deploy is live                              |
 | `bun run mcp:registry`     | Publish `server.json` to the MCP Registry, after a deploy is live                         |
 | `bun run wiki:sync`        | Preview mirroring public docs to the GitHub wiki (`-- --push` publishes)                  |
-| `bun run brand`            | Regenerate monogram, favicons and font instances (needs Python with fontTools and Pillow) |
+| `bun run brand`            | Regenerate the mark, favicons and font instances (needs Python with fontTools and Pillow) |
 
 ## Deployment
 
@@ -107,7 +107,7 @@ Values live in Vercel only and are never committed. See `.env.example`.
 │   ├── research/         # Profile research (local only, gitignored)
 │   ├── content/          # Story and messaging drafts (local only, gitignored)
 │   └── design/           # Design system docs
-├── assets/               # Font, monogram, photo and screenshot sources (see assets/README.md)
+├── assets/               # Font, mark, photo and screenshot sources (see assets/README.md)
 ├── scripts/              # Repo tooling: wiki sync, brand assets, resume prep, checks, IndexNow
 ├── src/
 │   ├── app/              # App Router: pages, notes, md/ copies, mcp/, api/, OG images, global CSS

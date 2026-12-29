@@ -108,8 +108,8 @@ radius as Figure. A light and a dark take swap with the theme, like Figure's `da
 
 - Plays only when the visitor presses play: native controls, muted, looping, `playsInline`. No
   autoplay (design 09: nothing moves on its own).
-- `preload="none"` with a poster frame, so the page weighs the same until play. AV1 WebM first,
-  H.264 MP4 as the fallback.
+- `preload="none"` until a pointer or the keyboard reaches it. Its first picture is a lazy image
+  behind the player (ADR 0043). AV1 WebM first, H.264 MP4 as the fallback.
 - `aria-label` says what happens in the recording; the caption says where it came from.
 - `data-track-video` names it for GA's `video_play` event.
 

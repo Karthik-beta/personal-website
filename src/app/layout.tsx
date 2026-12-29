@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Familjen_Grotesk } from "next/font/google";
+import { Eggs } from "@/components/eggs/eggs";
 import { Analytics } from "@/components/site/analytics";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SkipLink } from "@/components/site/skip-link";
-import { site } from "@/lib/site";
+import { WarmUp } from "@/components/site/warm-up";
+import { pageLightScript } from "@/lib/page-light";
+import { nav, site } from "@/lib/site";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
+const familjenGrotesk = Familjen_Grotesk({
   subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
-  variable: "--font-instrument",
+  variable: "--font-familjen",
 });
 
 export const metadata: Metadata = {
@@ -37,8 +39,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f6f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#14171c" },
+    { media: "(prefers-color-scheme: light)", color: "#e8f0ed" },
+    { media: "(prefers-color-scheme: dark)", color: "#07303a" },
   ],
 };
 
@@ -51,12 +53,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // from a case study to /#work jumps straight there instead of scrolling the whole home page.
     <html
       lang="en-GB"
-      className={instrumentSans.variable}
+      className={familjenGrotesk.variable}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${pageLightScript}` }} />
         {/* In the layout, not in metadata: each page's own `alternates` would replace it. */}
         <link
           rel="alternate"
@@ -70,7 +72,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />
+        <Eggs />
         <Analytics />
+        <WarmUp pages={["/", ...nav.map((item) => item.href), site.resume]} />
       </body>
     </html>
   );

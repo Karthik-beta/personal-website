@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-11-03T11:13:50.016Z",
-  "today": "2026-11-03",
+  "fetchedAt": "2026-12-29T12:41:12.876Z",
+  "today": "2026-12-29",
   "days": [
     {
       "date": "2026-10-01",
@@ -137,20 +137,518 @@
     {
       "date": "2026-11-03",
       "active": true
+    },
+    {
+      "date": "2026-11-04",
+      "active": true
+    },
+    {
+      "date": "2026-11-05",
+      "active": true
+    },
+    {
+      "date": "2026-11-06",
+      "active": true
+    },
+    {
+      "date": "2026-11-07",
+      "active": true
+    },
+    {
+      "date": "2026-11-08",
+      "active": true
+    },
+    {
+      "date": "2026-11-09",
+      "active": true
+    },
+    {
+      "date": "2026-11-10",
+      "active": true
+    },
+    {
+      "date": "2026-11-11",
+      "active": true
+    },
+    {
+      "date": "2026-11-12",
+      "active": true
+    },
+    {
+      "date": "2026-11-13",
+      "active": true
+    },
+    {
+      "date": "2026-11-14",
+      "active": true
+    },
+    {
+      "date": "2026-11-15",
+      "active": true
+    },
+    {
+      "date": "2026-11-16",
+      "active": true
+    },
+    {
+      "date": "2026-11-17",
+      "active": true
+    },
+    {
+      "date": "2026-11-18",
+      "active": true
+    },
+    {
+      "date": "2026-11-19",
+      "active": true
+    },
+    {
+      "date": "2026-11-20",
+      "active": true
+    },
+    {
+      "date": "2026-11-21",
+      "active": true
+    },
+    {
+      "date": "2026-11-22",
+      "active": true
+    },
+    {
+      "date": "2026-11-23",
+      "active": true
+    },
+    {
+      "date": "2026-11-24",
+      "active": true
+    },
+    {
+      "date": "2026-11-25",
+      "active": true
+    },
+    {
+      "date": "2026-11-26",
+      "active": true
+    },
+    {
+      "date": "2026-11-27",
+      "active": true
+    },
+    {
+      "date": "2026-11-28",
+      "active": true
+    },
+    {
+      "date": "2026-11-29",
+      "active": true
+    },
+    {
+      "date": "2026-11-30",
+      "active": true
+    },
+    {
+      "date": "2026-12-01",
+      "active": true
+    },
+    {
+      "date": "2026-12-02",
+      "active": true
+    },
+    {
+      "date": "2026-12-03",
+      "active": true
+    },
+    {
+      "date": "2026-12-04",
+      "active": true
+    },
+    {
+      "date": "2026-12-05",
+      "active": true
+    },
+    {
+      "date": "2026-12-06",
+      "active": true
+    },
+    {
+      "date": "2026-12-07",
+      "active": true
+    },
+    {
+      "date": "2026-12-08",
+      "active": true
+    },
+    {
+      "date": "2026-12-09",
+      "active": true
+    },
+    {
+      "date": "2026-12-10",
+      "active": true
+    },
+    {
+      "date": "2026-12-11",
+      "active": true
+    },
+    {
+      "date": "2026-12-12",
+      "active": true
+    },
+    {
+      "date": "2026-12-13",
+      "active": true
+    },
+    {
+      "date": "2026-12-14",
+      "active": true
+    },
+    {
+      "date": "2026-12-15",
+      "active": true
+    },
+    {
+      "date": "2026-12-16",
+      "active": true
+    },
+    {
+      "date": "2026-12-17",
+      "active": true
+    },
+    {
+      "date": "2026-12-18",
+      "active": true
+    },
+    {
+      "date": "2026-12-19",
+      "active": true
+    },
+    {
+      "date": "2026-12-20",
+      "active": true
+    },
+    {
+      "date": "2026-12-21",
+      "active": true
+    },
+    {
+      "date": "2026-12-22",
+      "active": true
+    },
+    {
+      "date": "2026-12-23",
+      "active": true
+    },
+    {
+      "date": "2026-12-24",
+      "active": true
+    },
+    {
+      "date": "2026-12-25",
+      "active": true
+    },
+    {
+      "date": "2026-12-26",
+      "active": true
+    },
+    {
+      "date": "2026-12-27",
+      "active": true
+    },
+    {
+      "date": "2026-12-28",
+      "active": true
+    },
+    {
+      "date": "2026-12-29",
+      "active": true
     }
   ],
   "contributions": [
     {
+      "repo": "juspay/superposition",
+      "url": "https://github.com/juspay/superposition",
+      "stars": 549,
+      "avatar": "data:image/png;base64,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",
+      "pullRequests": [
+        {
+          "title": "Read REDIS_KEY_TTL once at startup",
+          "url": "https://github.com/juspay/superposition/pull/1224",
+          "state": "open",
+          "date": "2026-12-28",
+          "opened": "2026-12-28"
+        }
+      ],
+      "reports": []
+    },
+    {
+      "repo": "zed-industries/zed",
+      "url": "https://github.com/zed-industries/zed",
+      "stars": 97804,
+      "avatar": "data:image/jpeg;base64,/9j/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AABEIAEAAQAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/APn+iiigAooooAKKKKACiiigAooooA9dubk6E3hXQNA8H+H9Uu9S0e2u2a+sBPNJLIGZvmJGAMfQCtn+xviJ/wBEp8H/APgBb/8Axyk0b/kr/wANP+xbtv8A0nlrzzwn4f8AC+oaLPfa7qt7Hc/a0trex09UeeTcM7gjHJGeOO/1oA9D/sb4if8ARKfB/wD4AW//AMcrJ8eanpekeEm0PU/D/h2PxXclXlXS7FIhp6ZBAZ1JLSEdgcYP0ymuL4b+E0jroMlzeeKpogFe9CN/ZisOThfl80g++P5+WSrcXV5cyXUjy3BDSyO7EszHkkk9TzQBUooooAKKKKAPWtW12fw1428AatbWJvp4fDlksdsrEGRnjdABgE5+b0qTQj4a+E7btf8AtV14rmhPyWIjf+zAw45Y7fMIPvj8cmXwRZWGneEY9ds/E2gf8JXOphtzqt+qDTYgSPlRskvjpkYAPHfNifWPHzDD/E/wo/0voP8A43QB5t4j1HQr1P8AiUw6g00k7TTXF+ytI+fUjrzzVm9sRF4l1yAD/U2bt/44p/rXWXF94wfPmfEDw0/0vIf/AIisA2f9nHWNS1PX9KvZrmzlhAtboSu0jYA4A6cfhQBw9FFFABRRRQAUUUUAFFFFABRRRQB//9k=",
+      "pullRequests": [
+        {
+          "title": "Debugger: Fix crash when a response arrives after the next stop",
+          "url": "https://github.com/zed-industries/zed/pull/68563",
+          "state": "open",
+          "date": "2026-12-27",
+          "opened": "2026-12-27"
+        },
+        {
+          "title": "Debugger: Fix threads shown as running after a quick stop",
+          "url": "https://github.com/zed-industries/zed/pull/68493",
+          "state": "open",
+          "date": "2026-12-23",
+          "opened": "2026-12-23"
+        },
+        {
+          "title": "Don't save CLI open behavior when opening a folder with Zed.exe on Windows",
+          "url": "https://github.com/zed-industries/zed/pull/67827",
+          "state": "merged",
+          "date": "2026-12-04",
+          "opened": "2026-12-04"
+        }
+      ],
+      "reports": []
+    },
+    {
+      "repo": "maximhq/bifrost",
+      "url": "https://github.com/maximhq/bifrost",
+      "stars": 10735,
+      "avatar": "data:image/png;base64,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",
+      "pullRequests": [
+        {
+          "title": "[feat]: duplicate a pricing override from its row menu",
+          "url": "https://github.com/maximhq/bifrost/pull/11737",
+          "state": "open",
+          "date": "2026-12-27",
+          "opened": "2026-12-27"
+        }
+      ],
+      "reports": []
+    },
+    {
+      "repo": "libracoder/kiri",
+      "url": "https://github.com/libracoder/kiri",
+      "stars": 19662,
+      "avatar": "data:image/jpeg;base64,/9j/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AABEIAEAAQAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AO/yxHQ4qWEAnBp1vd26WxhknuCCckCNcZ/Omq0ZkzGzsP8AaUD+RoAfwCxJwo7k8CqT6zZrIEUu+TgMo4P59ayvFl68MUUQYiJvmcD+LngfTiuGu9RuZZcBHC9iDQB6ylzbSTeSJB5nHyn37VZ8j2NeN6dq1xFcFZoXaNhySa9Y8I6m+paP+9Yu8LbN7dWHUZ9+34UAXfIHoaXyB6GtDbQFFAHKiJverMUbD1rRWD2qZYsdqAPNfiDc3SiKK1jIYKQ0hP3eh4/OvNbJ9aa6IEzuuc/vB0xXX+O9bkt/Edxp5XDLh0J7hlX/AArlY/EFxBj7PtuZCTvHlk446A+lAFBtQ1hLjiQK24gJtz0r274XXE8+g3BuI/LlE/IHTG0f/XrxY61JKplYxCZj8yqMEc9/evVvhHevfaZqDO+9Y5lUZPfFAHp2RjNVRqVmVz5wx/un/Cp1PGK8x8SacWvnkWeWNlUrtVsDgmgDtryBn1At9pkVFGPLQ4zSZTaAztnPrwaS5HmxsD8jD1NZM1y0YKMeQf8A61AHnfxb0/fcWupW6sZl3RyEd1GCD+GTXnlrqIjtSheJWz914Q2ffPUV7hrSie4KOgIVEk598qf6V5D4g8I3ltqMkljD5tq5yoUgFPbmgDn5pvMnPl4LEYyBivf/AIZ6YNM8O26x/wCucedNg/eJPH5ACvJ9B8LTLKHuVG9vlVBzjPvXsmlE2se2ElQqgAjjpx/KgDsFuT0baD/ntXLeI7GYn7UqboiTuK9s46+lW47lmOS2SasxXeY1RE80uMbT0P19qALVwQwJwOB61y2pyrHKshbCZA3H0zXm0fjTWtPxsvpJl7pOTID+fI/A1tReMYdXtEAj8u4SRS8R5BGckg+nFAHWXG2XVkTOVlhCA/Tn+lJNoglQbifwqvcTbp4Jx1HNbLyNIqhW4PpQBkRaXFbFpQPuA4J9e1XIW8qEH1p2oMsMMcA4LnJ/CqDTF3CJnaox+NAGhFJtDP2UE1q2YWG3XKjoAcVzs0/kadcO3VVraspVZFd33MRnk9B/SgD/2Q==",
+      "pullRequests": [
+        {
+          "title": "Builder: fetch base images through the proxy docker pull uses",
+          "url": "https://github.com/libracoder/kiri/pull/1561",
+          "state": "merged",
+          "date": "2026-12-27",
+          "opened": "2026-12-22"
+        },
+        {
+          "title": "Compose: a button that pulls newer images and recreates what changed",
+          "url": "https://github.com/libracoder/kiri/pull/1661",
+          "state": "open",
+          "date": "2026-12-27",
+          "opened": "2026-12-27"
+        },
+        {
+          "title": "UI: show a container's health check beside its uptime",
+          "url": "https://github.com/libracoder/kiri/pull/1315",
+          "state": "merged",
+          "date": "2026-12-19",
+          "opened": "2026-12-08"
+        },
+        {
+          "title": "UI: rename a container from its More menu",
+          "url": "https://github.com/libracoder/kiri/pull/1306",
+          "state": "merged",
+          "date": "2026-12-13",
+          "opened": "2026-12-07"
+        },
+        {
+          "title": "UI: a container's Logs tab no longer restyles every line for each new one",
+          "url": "https://github.com/libracoder/kiri/pull/1218",
+          "state": "merged",
+          "date": "2026-12-05",
+          "opened": "2026-12-05"
+        },
+        {
+          "title": "Engine: docker load accepts gzip-compressed archives",
+          "url": "https://github.com/libracoder/kiri/pull/562",
+          "state": "merged",
+          "date": "2026-11-19",
+          "opened": "2026-11-19"
+        }
+      ],
+      "reports": []
+    },
+    {
+      "repo": "assistant-ui/assistant-ui",
+      "url": "https://github.com/assistant-ui/assistant-ui",
+      "stars": 13827,
+      "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAD2UlEQVR4nOyZT0s6WxjHT+oYQn+wLPojKUG1yIVUFGiQEFHkWZSLNmFL30FB70BIegFtWt2VZAUuwiApaHYxi4KSCGoX5ZhBTTrjNBfTJ2TqXmdsdOz3m8/T4jxfj6fn65w5czzq0C9HM6AZ0AxoBjQDmgHNgJoGDNCQhMVi8Xg8NptNp5PqnOO4RCIRj8czmQxoamAwGILBYDabFSoimUz6/X4YrObo9fr9/X0opnJWV1dhyNoSDAahhh/B8/zs7CyMWissFkvFM+drnJ2dwcC1uok9Ho/RaIQsH28fQFaG5uZmgiAgQyMjI11dXff39yBU34DNZhNVb7VaU6kUCGVwOp0URUGWD7vdrqCB8quhXq8XGZBePULo7u4OmkUMhvKfmpIG6hzNgGZAM6CSAbPZvLe3x7IsPOIEjuOurq5CoVB3dzf0UoK1tTX4F/mgaRpekYTZbIa3FpmcnEQI7e7ugiCGpmmMMQyg9hX4uvEWBAEhND8/D4KYtra2SCQyMTEBws+exP8FQRALCwt2ux2E7xkbG4NmkXQ6jRC6vr4eHh4GTQxBEJubm263GwSlp5DRaDw4OABNBqlUqvAkdrlcT09PIH/P0NAQVKHoFSAIIhwOV7Yx3trayuVyCCGSJAcHB91u9+dWr6+vLxQKQcd8jI6OJhIJyBS6Aul0emdnBzJ5UBTV1NQEA38DTdPQNx+BQABeUe4mbm1t9fl8kMng5ORkenr65eUFBGUw/HQAhF5fX7PZLGRiMpnMxcXFPx/wPA9y3RggSdLr9RYWFlXQVfi+j4jH4zMzM6LqBwYGFhcXrVYrCPVqIBaLeb1ehmFAyMf6+vrl5WUkErm5uVlZWQFZVUSrUOHv6OjIZDJBlyK9vb08z3/2SSaT0s+/qrgKFZbtUkiSxBh//V5vt9tLK25vb29paYGsWpQ3EI/HS1ePwl0rmjmFv4aGhrKKCgYoivL7/be3t29vb9vb21/v2k9YloVmEafTCc3fQEdHB8xeGZyfn7tcrto9if+Hx8fH4+NjyKTicDgODw+lfwGoLuPj4xzHwScoA5ZlMcYVXAHlIxAI5HI5qEEGDMOIDmFrPYU+N8xTU1MkSYIgFZPJJDqErcVe6FtOT0/dbnd/f7/D4WhsbARZTE9Pz8bGRunR7+8DY8wwDEwZMepMIVlEo9GlpSWO40CQjcoGCh6Wl5cr9qC+AYRQOBz2+XzSfzSpUzDGpQd1giCo8IPaDwNj/Pz8/FG8EI1GpezGq75blBudnZ1zc3MPDw+xWOz9/R3kPxddHdWiGdAMaAY0A5oBzcDfZ+DfAQCW4VOrjn/ExQAAAABJRU5ErkJggg==",
+      "pullRequests": [
+        {
+          "title": "Keep replies whole across hidden extension messages",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/11761",
+          "state": "merged",
+          "date": "2026-12-27",
+          "opened": "2026-12-27"
+        },
+        {
+          "title": "Reports run failures to OpenAI clients",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/11584",
+          "state": "merged",
+          "date": "2026-12-23",
+          "opened": "2026-12-23"
+        },
+        {
+          "title": "Keeps boundary emojis whole in thread titles",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/11567",
+          "state": "merged",
+          "date": "2026-12-23",
+          "opened": "2026-12-22"
+        },
+        {
+          "title": "Persist errors from content-free Cloud runs",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/11356",
+          "state": "merged",
+          "date": "2026-12-17",
+          "opened": "2026-12-16"
+        },
+        {
+          "title": "Resolve store API reference types",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/11230",
+          "state": "merged",
+          "date": "2026-12-10",
+          "opened": "2026-12-08"
+        },
+        {
+          "title": "Hand-written API reference signatures resolve types",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/11147",
+          "state": "merged",
+          "date": "2026-12-07",
+          "opened": "2026-12-05"
+        },
+        {
+          "title": "Stopped runs restore displaced thread state",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/10951",
+          "state": "merged",
+          "date": "2026-11-30",
+          "opened": "2026-11-27"
+        },
+        {
+          "title": "Give a thread back to its live run when a dead run's claim lands",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/10664",
+          "state": "merged",
+          "date": "2026-11-18",
+          "opened": "2026-11-17"
+        },
+        {
+          "title": "List a live thread's extension models in the model catalog",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/10333",
+          "state": "merged",
+          "date": "2026-11-06",
+          "opened": "2026-11-05"
+        },
+        {
+          "title": "Require a transformer in _addTransformedStream",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/10308",
+          "state": "merged",
+          "date": "2026-11-04",
+          "opened": "2026-11-04"
+        },
+        {
+          "title": "Raise homepage anatomy part labels to 12px",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/10297",
+          "state": "merged",
+          "date": "2026-11-04",
+          "opened": "2026-11-03"
+        },
+        {
+          "title": "Raise homepage demo icon buttons to 3:1 and labels to 12px",
+          "url": "https://github.com/assistant-ui/assistant-ui/pull/10285",
+          "state": "merged",
+          "date": "2026-11-03",
+          "opened": "2026-11-02"
+        }
+      ],
+      "reports": [
+        {
+          "title": "[core] fromThreadMessageLike keeps generative-ui and tool-call parts that stored history drops",
+          "url": "https://github.com/assistant-ui/assistant-ui/issues/11232",
+          "state": "fixed",
+          "filed": "2026-12-08",
+          "closed": "2026-12-10",
+          "fix": {
+            "url": "https://github.com/assistant-ui/assistant-ui/pull/11233",
+            "author": "rupic-app",
+            "state": "merged",
+            "date": "2026-12-10"
+          }
+        }
+      ]
+    },
+    {
       "repo": "shaongitbd/doory",
       "url": "https://github.com/shaongitbd/doory",
-      "stars": 1976,
+      "stars": 3294,
       "avatar": "data:image/jpeg;base64,/9j/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AABEIAEAAQAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/APn+iiigAooooAKKKKACiiigAooooAKKKKALFpYXmoSrFZWk9zIzBFSGMuSx6DA7mtG68IeJrG2kubvw9q1vBHjfLLZSIq5OOSRgc8V0Xwycx6xHIJGjCX1qxdANy48w5G4EfnXsfj3Wmm8FeIbd7+7lIeNEWRYsEZjb5tqA9WPQjtQB8xMrIxVlKsDggjBBpKtanzql0fWVj+tVaACiiigAooooA6Hwt4hh0CeR5oXkDSRuCmOCu7sev3qt6r42udTe+hYstpcEkfKS54AXPzY7CuTooAV3Z3LMSWPJJ70lFFABRRRQAUUUUAFFFFABRRRQB//Z",
       "pullRequests": [
         {
+          "title": "One-container image: one cache for all its servers",
+          "url": "https://github.com/shaongitbd/doory/pull/286",
+          "state": "open",
+          "date": "2026-12-27",
+          "opened": "2026-12-27"
+        },
+        {
+          "title": "Timeline: an Appear preset and an Add to timeline button",
+          "url": "https://github.com/shaongitbd/doory/pull/272",
+          "state": "merged",
+          "date": "2026-12-25",
+          "opened": "2026-12-23"
+        },
+        {
+          "title": "Crop: a click on the dimmed picture keeps the frame's handles",
+          "url": "https://github.com/shaongitbd/doory/pull/271",
+          "state": "merged",
+          "date": "2026-12-25",
+          "opened": "2026-12-22"
+        },
+        {
+          "title": "Crop: move and zoom the picture under the frame",
+          "url": "https://github.com/shaongitbd/doory/pull/251",
+          "state": "merged",
+          "date": "2026-12-22",
+          "opened": "2026-12-08"
+        },
+        {
+          "title": "Number fields: Escape cancels the typed value, and text after a number is refused",
+          "url": "https://github.com/shaongitbd/doory/pull/253",
+          "state": "merged",
+          "date": "2026-12-22",
+          "opened": "2026-12-08",
+          "report": {
+            "title": "Number fields: Escape applies the typed value, and text after a number is accepted",
+            "url": "https://github.com/shaongitbd/doory/issues/252",
+            "filed": "2026-12-08"
+          }
+        },
+        {
+          "title": "Selection and crop handles stay visible past the page edge",
+          "url": "https://github.com/shaongitbd/doory/pull/230",
+          "state": "merged",
+          "date": "2026-12-05",
+          "opened": "2026-11-21"
+        },
+        {
+          "title": "Crop: double-clicking a picture starts cropping",
+          "url": "https://github.com/shaongitbd/doory/pull/220",
+          "state": "merged",
+          "date": "2026-11-19",
+          "opened": "2026-11-11"
+        },
+        {
           "title": "Layers panel: Shift-click selects the layers in between",
           "url": "https://github.com/shaongitbd/doory/pull/195",
-          "state": "open",
-          "date": "2026-11-03",
+          "state": "merged",
+          "date": "2026-11-06",
           "opened": "2026-11-03"
         },
         {
@@ -165,7 +663,12 @@
           "url": "https://github.com/shaongitbd/doory/pull/181",
           "state": "merged",
           "date": "2026-11-01",
-          "opened": "2026-10-31"
+          "opened": "2026-10-31",
+          "report": {
+            "title": "Crop: dragging an edge past the image moves the opposite edge",
+            "url": "https://github.com/shaongitbd/doory/issues/179",
+            "filed": "2026-10-31"
+          }
         },
         {
           "title": "Web container starts when the checkout has strict file permissions",
@@ -181,36 +684,79 @@
           "date": "2026-10-29",
           "opened": "2026-10-27"
         }
-      ]
-    },
-    {
-      "repo": "assistant-ui/assistant-ui",
-      "url": "https://github.com/assistant-ui/assistant-ui",
-      "stars": 12921,
-      "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAD2ElEQVR4nOyZS0vzShjHR3uRghfUKl6KLYK6sIuiotAKFkQUOwvtwo3UZb+Bgt+gYPEDdOPqrIpVIQupYFAwO8lCQYsIuhNtagVN2qQxB95AT0582ybT1FHIb5fpMzP/f+fyTCbN4JdjGsCNaQA3pgHcmAZwYxrAjVVXtNPpDAaDbre7uVmrc0EQMpkMSZKFQgFJoUFYrdZYLFYsFiUkstlsJBLBpt5isRwdHaFJV7K5uYnHQCwWq1+9JEmiKC4uLn63eqfTiTxzvnJ5eWmsvNqLOBgM2u12ZQn3B40dtLW12Wy28uPExERfX9/T05N+qX+ntgG326185DjO5XLlcjmNHfh8PpqmlSUej8dAA7V3Q4vFonzkOE67egDA4+OjqsRq1bd3V+fXJzLTAG5MA7jBZqCzs/Pw8JDn+XKOEwTh9vY2Ho/39/cb2dPW1pYylTIMo1eoKhnPzs4CAA4ODipla4ZhIIQa22/4CHw9eEuSBABYXl6uVKWrqyuVSs3MzGhpHz2n2Gy2lZUVj8dTPWxqakpVks/nAQB3d3fj4+NVGt/d3Q0EAsjy/uOvU8hutx8fHyMc5nK5nJyJ/X7/6+tr9eCxsbGa8lBGwGazJZNJtINxIpEolUoAAIqiRkdHA4FA+ag3NDQUj8eVwZOTk5lMBqGX/6EagXw+v7+/j/DfS5JE03Rra2uVvhiGUcZHo9Ga8nQv4o6OjnA4rLcWAOD8/Hx+fv79/R2hbhUMOBh+fHwUi8VKvxYKhevr63/+IIpi/d2pqNcARVGhUEjeWLBQVx4gSXJhYUGlfmRkZHV11eVy1a1NE+gG0ul0KBRiWVZZuL29fXNzk0ql7u/vNzY2jFBYN6pdSOb09NThcKgiBwcHRVEsx2SzWe33XzIN2YXkbVsJRVEQwq/v9R6PR6m4u7u7vb1ds3hEahsgSVK5e8irVjVzZJqammqWGE5tAzRNRyKRh4cHjuP29va+rtoyPM+rSnw+n0E6v4Wenh6E9Hx1deX3++UWviMTV+Hl5eXs7ExvLa/Xe3Jyov0FoLFMT08LgoAwDjzPQwgRRsB4otFoqVRC8MCyrOoS9runkEwikZibm6MoSm9Fh8OhuoTVgpG3fGUuLi4CgcDw8LDX621paakUNjAwsLOzo7z6/X1ACFmWrTSp8EwhXRAEsba2JggCcgv4L7YIglhfX0f2gN8AACCZTIbDYe0fTX4oEELlRZ0kSRg+qNUJhPDt7U1WTxCEltN4w0+Leunt7V1aWnp+fk6n05+fn7jlNJ4fsYjrwTSAG9MAbkwDuDEN4ObXG/g3AAD//5bhU6sVNrxwAAAAAElFTkSuQmCC",
-      "pullRequests": [
+      ],
+      "reports": [
         {
-          "title": "Raise homepage anatomy part labels to 12px",
-          "url": "https://github.com/assistant-ui/assistant-ui/pull/10297",
+          "title": "Charts: a value with a decimal comma (12,5) is refused and becomes 12",
+          "url": "https://github.com/shaongitbd/doory/issues/290",
           "state": "open",
-          "date": "2026-11-03",
-          "opened": "2026-11-03"
+          "filed": "2026-12-27",
+          "fix": {
+            "url": "https://github.com/shaongitbd/doory/pull/292",
+            "author": "BalderSKY",
+            "state": "open",
+            "date": "2026-12-27"
+          }
         },
         {
-          "title": "Raise homepage demo icon buttons to 3:1 and labels to 12px",
-          "url": "https://github.com/assistant-ui/assistant-ui/pull/10285",
-          "state": "merged",
-          "date": "2026-11-03",
-          "opened": "2026-11-02"
+          "title": "Font size: Escape applies an out-of-range number instead of cancelling it",
+          "url": "https://github.com/shaongitbd/doory/issues/289",
+          "state": "open",
+          "filed": "2026-12-27",
+          "fix": {
+            "url": "https://github.com/shaongitbd/doory/pull/293",
+            "author": "BalderSKY",
+            "state": "open",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "title": "Tables: words in a cell are split in the middle",
+          "url": "https://github.com/shaongitbd/doory/issues/288",
+          "state": "open",
+          "filed": "2026-12-27"
+        },
+        {
+          "title": "Guest: deleting a design also deletes the pictures its saved template uses",
+          "url": "https://github.com/shaongitbd/doory/issues/287",
+          "state": "open",
+          "filed": "2026-12-27",
+          "fix": {
+            "url": "https://github.com/shaongitbd/doory/pull/291",
+            "author": "TuanChill",
+            "state": "open",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "title": "Set up free automated PR reviews with CodeRabbit",
+          "url": "https://github.com/shaongitbd/doory/issues/197",
+          "state": "fixed",
+          "filed": "2026-11-04",
+          "closed": "2026-11-04"
         }
       ]
     },
     {
       "repo": "Arize-ai/phoenix",
       "url": "https://github.com/Arize-ai/phoenix",
-      "stars": 12118,
+      "stars": 12865,
       "avatar": "data:image/jpeg;base64,/9j/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AABEIAEAAQAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AO4m5JqqRk1al61LZ2Pntvkz5Y7ete6pKKuzFsrQW0sx+RCffpWglk6feZfwrRCqihVAAHQCoXNZOo5MykyNAE61ZjZW6GqppuSDkHBpNXMrGkKXNV4Z/M+VvvfzqQmsmrDSMPYZJAg7nFbMaCNAqjAAwKzrRc3IPoDWlWtR9DWTEY1wnjbxC0R/sy0kKv1ndTgj0X/Gui8Sa2miaY0oINxJ8sKHufX6CuN8J6K2p3b6pfDzIlYld/PmP3J9QP50oo+hybC0qNOWZYpe5D4V/NL/AIH5+jLng3X2l/4ll3IWfrC7HJI7r/hXYk1wHivRm0y8TUrFfLiZgSE48t+xHoD/ADrqdB1hNY09ZcgTp8sqjsfX6GrQZ1hKVaEcywq9yfxL+WX/AAfz9UawJBBHUVc37lBHeqQqdGxHUyR89YrWrbbge/FaJPFZQJVgR1BrRSQSRhhTmtbkyPNtRtNR8R+LpbeaOSKOJymSOI4wev1PX3zXeQQRWltHbwIEijXaoHpVpzXP+KbK81DSDDZH594Zk3Y3rzx/I/hQj2a2OeYyo4aVqdONl5Lu3/Xz3ZpXMEV3byQTKHjkXawNcFY2t/4f8URwRRvJHIwXIHDoT1+o/pXT+GrK80/SBDen595KpuzsXjj+Z/GtfNVYqhjXl8q2Gi1UpyuvJ9mv6+ezJBUucLUSDJxTpDUvc8chAqaJih46HqKhXmp0FWzJse5yM1Axq9EtWRZwOPmjH4cVk5qI4sxCadHE8p+VePXtW19jtk5ES/jzTJMAYAwKXtb7F3KWwRLjqe5qtK1WZWqlK1XHULn/2Q==",
       "pullRequests": [
+        {
+          "title": "Format decision names as they are typed",
+          "url": "https://github.com/Arize-ai/phoenix/pull/19218",
+          "state": "open",
+          "date": "2026-12-27",
+          "opened": "2026-12-27"
+        },
+        {
+          "title": "Label the create-dataset action in add-to-dataset flows",
+          "url": "https://github.com/Arize-ai/phoenix/pull/19054",
+          "state": "merged",
+          "date": "2026-12-22",
+          "opened": "2026-12-22"
+        },
         {
           "title": "Edit annotation configs from each table row",
           "url": "https://github.com/Arize-ai/phoenix/pull/17557",
@@ -225,27 +771,153 @@
           "date": "2026-11-03",
           "opened": "2026-11-02"
         }
-      ]
+      ],
+      "reports": []
+    },
+    {
+      "repo": "BurntSushi/jiff",
+      "url": "https://github.com/BurntSushi/jiff",
+      "stars": 3400,
+      "avatar": "data:image/jpeg;base64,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",
+      "pullRequests": [
+        {
+          "title": "Add rustdoc search aliases for core datetime types",
+          "url": "https://github.com/BurntSushi/jiff/pull/809",
+          "state": "merged",
+          "date": "2026-12-24",
+          "opened": "2026-12-22"
+        },
+        {
+          "title": "List integration crates in the README",
+          "url": "https://github.com/BurntSushi/jiff/pull/802",
+          "state": "merged",
+          "date": "2026-12-21",
+          "opened": "2026-12-16"
+        },
+        {
+          "title": "Derive comparison and hash traits for jiff-diesel nullable wrap…",
+          "url": "https://github.com/BurntSushi/jiff/pull/788",
+          "state": "merged",
+          "date": "2026-12-14",
+          "opened": "2026-12-09"
+        }
+      ],
+      "reports": []
+    },
+    {
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "stars": 116331,
+      "avatar": "data:image/png;base64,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",
+      "pullRequests": [
+        {
+          "title": "Searching the command palette for merge request words finds the link commands",
+          "url": "https://github.com/pingdotgg/t3code/pull/63899",
+          "state": "merged",
+          "date": "2026-12-23",
+          "opened": "2026-12-23"
+        },
+        {
+          "title": "The pull request hover card no longer traps the pointer over other rows",
+          "url": "https://github.com/pingdotgg/t3code/pull/63167",
+          "state": "open",
+          "date": "2026-12-22",
+          "opened": "2026-12-22"
+        },
+        {
+          "title": "The WSL backend connects over loopback, falling back to the distro IP",
+          "url": "https://github.com/pingdotgg/t3code/pull/36833",
+          "state": "open",
+          "date": "2026-11-14",
+          "opened": "2026-11-14"
+        }
+      ],
+      "reports": []
     },
     {
       "repo": "deepset-ai/haystack",
       "url": "https://github.com/deepset-ai/haystack",
-      "stars": 26919,
+      "stars": 27346,
       "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAABv0lEQVR4nOzaP0gycRgH8DsRDoUX3toiJLAsSgTTK4cgClyioqGlSEiHnGupqGiOJpeCpoaGGhoaW8VQ0LREM5ILPEqIUBRBAwcvSB5o6M/ped794vlew/P9XSgf8BGH0wqCQJEcDQwIQAACEIAABCAAAQggD6CF4escn1z4r66hSY1zwuFanIXWFkAkmjw7v4QmNR3//7UcgDug8h34fPUZDeNjdmhi4w9EHjNZaIoCHKzl0LcDTWzc3m1ZAbgDSu8AAhCAAAQgAAEIQIAEQAO/RiOxu7WNfWhiE729h5EKBG8afYWlhWl22AxNGiDN8WmOh9ZMkikumeKgicooa/kZgDug8h0YsZkrlTdozSQUjvNPL9RHTL0Gu3UI7ohKj6ELxm8iyJzllS2m017/W13fg+OWBXdA6R1AgNIAWu5HDcrlSrVarT9qwDCMXq+DO4QA/shHKJcv1Go1aEQBCsXS5JSn2+Tst87EEw9wTA7g4Og0FE7QNP2cfd3c9cExOYBcvggjVSiWYCQH4HbN6XRMHeD1zMMxUd9CGT4bCMYGB4yszfz7f6sQIOuladP7IAABCEAAAhCAAASoEfA+AMPCJXSfRpaGAAAAAElFTkSuQmCC",
       "pullRequests": [
         {
+          "title": "Keep non-ASCII text readable in traces",
+          "url": "https://github.com/deepset-ai/haystack/pull/14415",
+          "state": "open",
+          "date": "2026-12-22",
+          "opened": "2026-12-22"
+        },
+        {
+          "title": "Make AskOncePolicy remember every confirmed call",
+          "url": "https://github.com/deepset-ai/haystack/pull/14087",
+          "state": "merged",
+          "date": "2026-12-08",
+          "opened": "2026-12-05",
+          "report": {
+            "title": "AskOncePolicy forgets earlier confirmed calls and asks again",
+            "url": "https://github.com/deepset-ai/haystack/issues/14086",
+            "filed": "2026-12-05"
+          }
+        },
+        {
+          "title": "Validate embedding_similarity_function in InMemoryDocumentStore",
+          "url": "https://github.com/deepset-ai/haystack/pull/13940",
+          "state": "merged",
+          "date": "2026-12-02",
+          "opened": "2026-11-26",
+          "report": {
+            "title": "InMemoryDocumentStore accepts an unsupported embedding_similarity_function and returns wrong scores",
+            "url": "https://github.com/deepset-ai/haystack/issues/13939",
+            "filed": "2026-11-26"
+          }
+        },
+        {
+          "title": "Handle file_path=None in MSGToDocument",
+          "url": "https://github.com/deepset-ai/haystack/pull/13793",
+          "state": "merged",
+          "date": "2026-11-23",
+          "opened": "2026-11-17",
+          "report": {
+            "title": "MSGToDocument raises TypeError when a ByteStream has file_path=None",
+            "url": "https://github.com/deepset-ai/haystack/issues/13792",
+            "filed": "2026-11-17"
+          }
+        },
+        {
           "title": "Validate batch_size in SASEvaluator",
           "url": "https://github.com/deepset-ai/haystack/pull/13503",
-          "state": "open",
-          "date": "2026-10-31",
-          "opened": "2026-10-31"
+          "state": "merged",
+          "date": "2026-11-12",
+          "opened": "2026-10-31",
+          "report": {
+            "title": "SASEvaluator accepts an invalid batch_size and can return a nan score",
+            "url": "https://github.com/deepset-ai/haystack/issues/13502",
+            "filed": "2026-10-31"
+          }
         }
-      ]
+      ],
+      "reports": []
+    },
+    {
+      "repo": "huggingface/huggingface.js",
+      "url": "https://github.com/huggingface/huggingface.js",
+      "stars": 2667,
+      "avatar": "data:image/png;base64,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",
+      "pullRequests": [
+        {
+          "title": "✨ Add Intel Core 14th Generation (i9, i5, i3) to hardware list",
+          "url": "https://github.com/huggingface/huggingface.js/pull/2799",
+          "state": "merged",
+          "date": "2026-11-06",
+          "opened": "2026-11-04"
+        }
+      ],
+      "reports": []
     },
     {
       "repo": "SigNoz/signoz",
       "url": "https://github.com/SigNoz/signoz",
-      "stars": 32515,
+      "stars": 32916,
       "avatar": "data:image/png;base64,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",
       "pullRequests": [
         {
@@ -255,21 +927,32 @@
           "date": "2026-10-18",
           "opened": "2026-10-18"
         }
-      ]
+      ],
+      "reports": []
     }
   ],
+  "credits": {
+    "advisories": [],
+    "coAuthored": []
+  },
   "releases": [
     {
       "name": "workclock",
-      "version": "0.1.4",
-      "released": "2026-10-30",
+      "version": "0.6.0",
+      "released": "2026-12-28",
       "icon": "data:image/png;base64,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"
     },
     {
       "name": "fiscalclock",
-      "version": "0.1.0",
-      "released": "2026-10-31",
+      "version": "0.6.0",
+      "released": "2026-12-28",
       "icon": "data:image/png;base64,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"
+    },
+    {
+      "name": "Blinkql",
+      "version": "2.2.0",
+      "released": "2026-12-28",
+      "icon": "data:image/png;base64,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"
     }
   ]
 }

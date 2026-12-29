@@ -11,6 +11,7 @@ console.log(
     commit &&
       `This page was built from commit ${commit.slice(0, 7)}: ${site.repo}/commit/${commit}`,
     `From a terminal, try: curl ${site.url}`,
+    "On the page, try typing: break, torch, select or me",
     `I’m available now: ${site.email}`,
   ]
     .filter(Boolean)

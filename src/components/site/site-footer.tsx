@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
+import { eggs } from "@/content/eggs";
 import { site } from "@/lib/site";
 
 export function SiteFooter() {
@@ -13,7 +14,10 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-24 border-t border-rule py-8 text-xs text-muted print:hidden">
+    <footer
+      data-track-placement="footer"
+      className="mt-24 border-t border-rule py-8 text-xs text-muted print:hidden"
+    >
       <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
         <p>
           © {site.copyrightYear} {site.name}
@@ -26,6 +30,15 @@ export function SiteFooter() {
               </TextLink>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              data-egg="break"
+              className="inline-flex min-h-6 cursor-pointer items-center text-accent underline decoration-dotted underline-offset-[0.2em] hover:decoration-2"
+            >
+              {eggs.break.button}
+            </button>
+          </li>
         </ul>
       </Container>
     </footer>

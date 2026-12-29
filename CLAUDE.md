@@ -79,6 +79,14 @@ file fully before doing anything in this repo.
 | [0035](docs/decisions/0035-note-figures-and-media.md)            | Notes phase 1: tolerant frontmatter, hero and figures from `images/<slug>/`, media route for published notes only, hero OG card |
 | [0036](docs/decisions/0036-note-shapes-phase-2.md)               | Notes phase 2: layout and accent fields; chart (JSON), callout, aside, output and demo fences; demos load only where used       |
 | [0037](docs/decisions/0037-hide-promotional-pull-requests.md)    | Proposed: awesome lists, listings and other promotional PRs or issues are hidden from contributions (`hidden*` lists)           |
+| [0038](docs/decisions/0038-one-light.md)                         | "One light" look (night, day, night), short home page, `/about`, open-source lights, founder resume                             |
+| [0039](docs/decisions/0039-about-in-pictures.md)                 | About told in four photos that turn into posters, from sunrise to sunrise; last line fits the visitor's time of day             |
+| [0040](docs/decisions/0040-search-and-link-previews.md)          | Search words from real job posts (both city spellings), fuller Person schema, bold link-preview images per page                 |
+| [0041](docs/decisions/0041-versions-from-github.md)              | workclock and fiscalclock versions come from their latest stable GitHub release, on Open source and both case studies           |
+| [0042](docs/decisions/0042-favicon.md)                           | The mark: a K whose raised arm is one yellow light, as favicon and in the header; replaces the "KP" monogram                    |
+| [0043](docs/decisions/0043-no-waiting.md)                        | The hero is drawn from the HTML before React and opens on the whole Earth; main pages fetched ahead; picture placeholders       |
+| [0044](docs/decisions/0044-later-tags-more-events.md)            | Tag Manager loads about 3 s after the page, with earlier clicks queued; new `section_view` and `demo_use` events                |
+| [0045](docs/decisions/0045-six-more-easter-eggs.md)              | Six more easter eggs (break, backup, your light, torch, SQL box, `page_karthik`); each loads only when found                    |
 
 ## Conventions
 
@@ -111,24 +119,37 @@ file fully before doing anything in this repo.
 ## Where things live
 
 - **Site facts** (name, email, links, description): `src/lib/site.ts`. Change facts there only.
-- **Home sections:** `src/components/home/` (hero, chapters, work, about, contact).
+- **Home and About (ADR 0038):** sections in `src/components/home/`, words in `src/content/home.ts`.
+  Canvas drawing is plain TypeScript in `src/lib/motion/` (`player.ts` runs a loop, `globe.ts` and
+  `tiles.ts` draw), its colours repeated from `globals.css` in `palette.ts`. `<NightPage />`
+  makes a page night in both themes; add its path to `src/lib/page-light.ts` too, for the first paint. Tile pictures in `tiles.ts` follow the order of
+  `home.showcase.projects`.
+- **Hero (ADR 0043):** described in `docs/design/15-hero.md`. A script in the page starts it
+  (`src/lib/motion/hero-inline.json`); run `bun run hero:build` after changing `globe.ts`,
+  `player.ts`, `hero.ts` or `palette.ts`. Pages fetched ahead: `src/components/site/warm-up.tsx`.
+- **About pictures (ADR 0039):** sections in `src/components/about/`, photos and posters in
+  `assets/photo/about/`. A photo and its poster must share the same crop. `data-at` on a section sets
+  the page's colours (`:root[data-hour]` in `globals.css`). The time-of-day line is
+  `src/lib/daylight.ts`, its words in `src/content/home.ts`.
 - **Structured data:** `src/lib/structured-data.ts`. Bump `site.updated` or a case study's
   `updated` when its content changes (sitemap and JSON-LD dates).
 - **Security headers and CSP:** `next.config.ts`. A new third-party host must be added to the CSP.
 - **Analytics (ADR 0028):** Google Tag Manager loads GA4 and the X pixel (ADR 0029); the
   container ID is `NEXT_PUBLIC_GTM_ID` in Vercel. Events go through `track()` in
-  `src/lib/track.ts`. A new `data-track` name must also be added to the GA4 Event trigger's regex
+  `src/lib/track.ts`; the container loads about 3 s after the page (`src/lib/tag-manager.ts`,
+  ADR 0044). `data-track-placement` on a section covers every link in it. A new `data-track` name must also be added to the GA4 Event trigger's regex
   in GTM, and a new GTM tag's hosts to the CSP. Karthik's browsers opt out with `?notrack`
   (ADR 0030).
 - **Case studies:** content in `src/content/case-studies.ts`; one static route per study in
   `src/app/work/<slug>/` (not a `[slug]` route: with Cache Components it can't return a real 404).
 - **Shared UI:** `src/components/ui/` (button, text link, container), `src/components/site/`.
-- **Open source page:** fixed facts (libraries, status words, hidden owners and repos) in
-  `src/content/open-source.ts`; live data from GitHub and the registries in `src/lib/open-source/`,
+- **Open source page:** fixed facts (libraries, apps, status words, hidden owners and repos) in
+  `src/content/open-source.ts`; live data from GitHub in `src/lib/open-source/`,
   cached for an hour. Needs `GITHUB_TOKEN` (read-only, server only) in Vercel; without it the
   GitHub part falls back to `src/content/open-source.snapshot.json`. Refresh that with
   `GITHUB_TOKEN=$(gh auth token) bun run oss:snapshot` when committing other work.
-- **Link-preview images:** `src/lib/og.tsx`, used by each `opengraph-image.tsx`. The image URL's
+- **Link-preview images (ADR 0040):** `src/lib/og.tsx` (artwork in `og-art.ts`), used by each
+  `opengraph-image.tsx`. The image URL's
   `?hash` comes only from the route file's text, so after changing how an image looks, bump the
   "Look v" comment in every `opengraph-image.tsx`, then re-inspect the URLs in LinkedIn's Post
   Inspector. Otherwise LinkedIn keeps its cached copy. A link already on the LinkedIn profile can
@@ -177,16 +198,19 @@ file fully before doing anything in this repo.
 - **Easter eggs (ADR 0019):** the console note is `src/instrumentation-client.ts`; the `curl`
   card is `src/app/card.txt/route.ts`, behind a user-agent rewrite in `next.config.ts`; the clock
   toggle is in `src/components/site/local-time.tsx`. All three share the time sentence in
-  `src/lib/bengaluru-time.ts`. Keep it to these: a new egg needs its own ADR.
+  `src/lib/bengaluru-time.ts`.
+- **More easter eggs (ADR 0045):** listener in `src/components/eggs/eggs.tsx`, words in
+  `src/content/eggs.ts`, logic in `src/lib/eggs/`, tables at `/query.json`. The torch's notes state facts
+  about the site: update them when those change. A new egg needs its own ADR.
 - **Working-hours line (ADR 0034):** under the clock in `src/components/site/local-time.tsx`. The
   hours are in `src/content/working-hours.ts` (add each year's holidays there); workclock runs on
   the server only (`src/lib/working-hours.ts`, `serverExternalPackages`), and
   `src/lib/work-state.ts` words the line for both React and the first-paint script.
-- **Brand assets:** `bun run brand` regenerates the monogram, favicons and font instances from
+- **Brand assets:** `bun run brand` regenerates the mark, favicons and font instances from
   `assets/fonts` (see `assets/README.md`). Never edit generated files by hand.
-- **Resume:** the source is the general resume in the Job Hunt app (`Job Hunt/App`). Render
-  the PDF (without the phone) and the page data together there with
-  `uv run jobhunt master --web <pdf> --json <json>`, then run
+- **Resume:** the source is the founder resume (`data/general/founder.yaml`) in the Job Hunt
+  app (`Job Hunt/App`). Render the PDF (without the phone) and the page data together with that app's `render_web_resume()`
+  (`uv run jobhunt master --web` still renders the retired general resume), then run
   `python -I scripts/prepare-resume.py <pdf> --json <json>`. That script writes
   `public/resume.pdf` and `src/content/resume.json`, cleans the PDF's metadata, and checks no
   phone number is left in either. Always run new resumes through it, and never edit

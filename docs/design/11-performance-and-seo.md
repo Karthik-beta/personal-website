@@ -37,7 +37,7 @@ rather than from the simulated score.
 | CSS (total)                       | ≤ 20 KB                                                    |
 | JavaScript (first load, per page) | ≤ 165 KB, of which ~140 KB is the React + Next.js baseline |
 | Font                              | 1 file, ≤ 60 KB                                            |
-| Images above the fold (home)      | 0 (the hero is text)                                       |
+| Images above the fold (home)      | 0 (the hero is drawn)                                      |
 | Each case-study image             | ≤ 120 KB                                                   |
 
 **Why the JavaScript budget changed (2026-10-27):** the original 90 KB assumed a lighter
@@ -80,6 +80,38 @@ The LCP element is the headline paragraph (text, as planned). On the real networ
 about 0.5 s after the request started (0.16 s to first byte plus 0.31 s render delay); the 2.3–2.9 s
 figures come from Lighthouse's simulated slow phone.
 
+The redesign (ADR 0038), Lighthouse 13.9 on its Vercel preview, one run per row, two for the home
+page (2026-12-29). Previews don't load Tag Manager, so the live scores can come out lower.
+
+| Page           | Device  | Performance | Accessibility | LCP       | TBT        |
+| -------------- | ------- | ----------- | ------------- | --------- | ---------- |
+| `/`            | phone   | 92, 94      | 100           | 1.4–1.8 s | 270–290 ms |
+| `/`            | desktop | 100         | 100           | 0.4 s     | 0 ms       |
+| `/about`       | phone   | 96          | 100           | 2.3 s     | 180 ms     |
+| `/open-source` | phone   | 92          | 97\*          | 1.3 s     | 350 ms     |
+| `/work/aria`   | phone   | 94          | 100           | 0.9 s     | 300 ms     |
+
+\* The panel stayed at the foot of the screen and covered part of one light. On phones it now sits
+above the lights, and the page scores 100.
+
+Later the same day, after the changes below, the page's own long tasks on a simulated phone (layout
+and painting on the home page, after the first words) fell from about 580 ms to about 190 ms. The
+performance score didn't follow: in three alternating runs home scored 86, 88 and 90, and the
+plain-text `/privacy` 82, 87 and 96. What remains is React and Next.js starting, on a computer busy
+with other programs. The last phone run of each page: home 89, about 96, open source 92,
+aria 93, resume 93, notes 93. Desktop: home, about and open source 100. Accessibility and best
+practices: 100 on all nine, with the trackers and Vercel's preview toolbar blocked. Judge the score on the live site with PageSpeed Insights.
+
+- **No `:has()` on the root.** Rules such as `:root:has(main[data-night])` made the browser recheck the
+  whole page for every change to the hero's count: 7 ms each on a desktop, now under 0.1 ms. A page's
+  light is an attribute on `<html>` instead (`src/lib/page-light.ts`).
+- **No date formats at startup.** The first `Intl.DateTimeFormat` cost a slow phone about 0.2 s.
+  Bengaluru's time is arithmetic, because India's clocks never change.
+- **Long lists wait.** The sections under Open source's lights are laid out as the reader nears them
+  (`lay-out-late`). Not used on the home page, where links to `#contact` then landed about 100 px off.
+- **Tried and dropped:** a `<Suspense>` around each home section. The server then sent them hidden, to
+  be swapped in by a script.
+
 ## How we get there
 
 - **Static pages.** Every page is pre-rendered at build time and served from Vercel's CDN. No
@@ -87,7 +119,10 @@ figures come from Lighthouse's simulated slow phone.
 - **Little client JavaScript.** Only four small interactive pieces run in the browser: the nav
   (scroll behaviour + phone menu), the theme toggle, the local time, and copy email. Everything else
   is a server component, with zero JavaScript.
-- **The hero is text**, so the LCP element is the headline: fast by nature.
+- **The hero's words are in the HTML**, and its Earth is drawn by a small script beside them, before
+  React ([15](15-hero.md)).
+- **Pages are fetched ahead** and pictures have placeholders
+  ([ADR 0043](../decisions/0043-no-waiting.md)).
 - **Fonts:** one self-hosted variable file, preloaded, with matched fallback metrics (no layout
   shift). See [02](02-typography.md).
 - **Images:** `next/image` with explicit sizes, AVIF/WebP, lazy-loaded below the fold. Source
@@ -100,8 +135,8 @@ figures come from Lighthouse's simulated slow phone.
 
 Set with Next.js's Metadata API in `layout.tsx` and each page.
 
-- **Title template:** `%s | Karthik Parameshwara`. Home: "Karthik Parameshwara | Software
-  engineer".
+- **Title template:** `%s | Karthik Parameshwara`. Home: "Karthik Parameshwara | AI-native
+  full-stack engineer, Bengaluru". Words: [ADR 0040](../decisions/0040-search-and-link-previews.md).
 - **Description:** the approved one-line pitch, under 160 characters for home, plus a per-case-study
   summary.
 - **Canonical URL:** `https://karthik.nz` plus the path (`metadataBase`).
@@ -121,8 +156,10 @@ facts a reader can also see on the page, as Google's guidelines require.
   of ProfilePage.
 - **Person** (`@id` `https://karthik.nz/#person`): name, given and family name,
   `alternateName` "Karthik P" (the LinkedIn and resume name), photo, job title, description,
-  Bengaluru, MVJ College of Engineering, the hero's stack as `knowsAbout`, and the GitHub,
+  Bengaluru (Bangalore), MVJ College of Engineering, former companies, languages, the resume's
+  skills as `knowsAbout`, and the GitHub,
   LinkedIn and X profiles as `sameAs`.
+- **About:** an `AboutPage` about the same Person, listing the case studies.
 - **Each case study:** an `Article` (headline, summary, preview image, published and updated
   dates) whose author and publisher point to the Person `@id`, plus a two-step `BreadcrumbList`
   (Karthik Parameshwara › project). Google shows breadcrumbs on desktop only.

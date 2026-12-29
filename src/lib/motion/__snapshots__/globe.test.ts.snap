@@ -1,0 +1,224 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`the loop keeps its length and the moment the whole Earth is in view 1`] = `
+[
+  13958,
+  5734,
+]
+`;
+
+exports[`desktop, 0.0 s 1`] = `
+{
+  "caption": "It starts with one person. @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 bea56e4018dcab3",
+    "5183 x #ffc857 @1.00 c0be524c13895c4e",
+    "glow 884.5,244.1,347.9,347.9",
+    "1 x #ffc857 @1.00 bea56e4018dcab3",
+  ],
+}
+`;
+
+exports[`desktop, 1.5 s 1`] = `
+{
+  "caption": "It starts with one person. @1.00",
+  "drawn": [
+    "glow 944.3,303.9,228.1,228.1",
+    "1 x #ffc857 @1.00 a7c08f4abeae2a83",
+  ],
+}
+`;
+
+exports[`desktop, 3.5 s 1`] = `
+{
+  "caption": "1 million people @1.00",
+  "drawn": [
+    "137 x #ffc857 @1.00 55249f7313f796d",
+    "1 x #ffc857 @1.00 dcac06acad6d1f0b",
+  ],
+}
+`;
+
+exports[`desktop, 4.5 s 1`] = `
+{
+  "caption": "2.4 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @0.79 31718f6ad6765efa",
+    "1926 x #ffc857 @1.00 f643ad007a9300a",
+  ],
+}
+`;
+
+exports[`desktop, 5.7 s 1`] = `
+{
+  "caption": "8 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @0.99 78ae941fe85ce250",
+    "910 x #577f7d @1.00 3ced0b57ab721fda",
+    "55 x #80907a @1.00 fb1b525af6766912",
+    "45 x #a99f70 @1.00 cc43f19525d2ccb7",
+    "50 x #d4b364 @1.00 7b5bb08fb876cc9a",
+    "435 x #ffc857 @1.00 1c73f25cc12e04c7",
+  ],
+}
+`;
+
+exports[`desktop, 8.0 s 1`] = `
+{
+  "caption": "8 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 1d7c07f8c01e88f7",
+    "514 x #2f7480 @1.00 d82a6f190168c44c",
+    "13 x #577f7d @1.00 e625210b67e93118",
+    "16 x #80907a @1.00 5214a5b65a8ede68",
+    "6 x #a99f70 @1.00 326e0978f6270f12",
+    "10 x #d4b364 @1.00 f6f4592303eb6ac1",
+    "651 x #ffc857 @1.00 bbfb412e49207234",
+  ],
+}
+`;
+
+exports[`desktop, 10.5 s 1`] = `
+{
+  "caption": "8 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 e6b8f353be86c7ea",
+    "897 x #2f7480 @1.00 18a9d5b1e02dd749",
+    "36 x #577f7d @1.00 b20e6b93a71c2709",
+    "38 x #80907a @1.00 47b972a24923f805",
+    "33 x #a99f70 @1.00 5bcae92fbde1b774",
+    "39 x #d4b364 @1.00 662c538911036177",
+    "900 x #ffc857 @1.00 4c0b9dfbe585f17d",
+  ],
+}
+`;
+
+exports[`desktop, 12.0 s 1`] = `
+{
+  "caption": "8 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 9ee1bd445c9cbe6e",
+    "2392 x #ffc857 @1.00 7d07b86a535f8874",
+  ],
+}
+`;
+
+exports[`desktop, 14.0 s 1`] = `
+{
+  "caption": "It starts with one person. @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 bea56e4018dcab3",
+    "5183 x #ffc857 @1.00 e7fdd29ebefe483f",
+    "glow 884.5,244.1,347.9,347.9",
+    "1 x #ffc857 @1.00 bea56e4018dcab3",
+  ],
+}
+`;
+
+exports[`phone, 0.0 s 1`] = `
+{
+  "caption": "It starts with one person. @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 334a2ae3aa2fc0e4",
+    "5183 x #ffc857 @1.00 5811d00e80c906be",
+    "glow 117.7,86.7,154.6,154.6",
+    "1 x #ffc857 @1.00 334a2ae3aa2fc0e4",
+  ],
+}
+`;
+
+exports[`phone, 1.5 s 1`] = `
+{
+  "caption": "It starts with one person. @1.00",
+  "drawn": [
+    "glow 144.3,113.3,101.4,101.4",
+    "1 x #ffc857 @1.00 3b431fefebf09417",
+  ],
+}
+`;
+
+exports[`phone, 3.5 s 1`] = `
+{
+  "caption": "1 million people @1.00",
+  "drawn": [
+    "137 x #ffc857 @1.00 854449694dd5c13d",
+    "1 x #ffc857 @1.00 e8c273c152d0b625",
+  ],
+}
+`;
+
+exports[`phone, 4.5 s 1`] = `
+{
+  "caption": "2.4 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @0.79 ab33803d4548315",
+    "1926 x #ffc857 @1.00 304e99a4517b8cb8",
+  ],
+}
+`;
+
+exports[`phone, 5.7 s 1`] = `
+{
+  "caption": "8 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @0.99 50d69625a6d31301",
+    "910 x #577f7d @1.00 c9b6fe1207e75345",
+    "55 x #80907a @1.00 d220603713bb5cac",
+    "45 x #a99f70 @1.00 1b536af5018a4a73",
+    "50 x #d4b364 @1.00 35ceb9486e10cfc2",
+    "435 x #ffc857 @1.00 1953627a823f2339",
+  ],
+}
+`;
+
+exports[`phone, 8.0 s 1`] = `
+{
+  "caption": "8 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 9595e363d5cecd99",
+    "514 x #2f7480 @1.00 307c822f27012607",
+    "13 x #577f7d @1.00 2651894be02c151b",
+    "16 x #80907a @1.00 37978e1cd1e1f23b",
+    "6 x #a99f70 @1.00 74e5d71b5c9cf66f",
+    "10 x #d4b364 @1.00 11937ff1498781d4",
+    "651 x #ffc857 @1.00 ee1526d837dfd44c",
+  ],
+}
+`;
+
+exports[`phone, 10.5 s 1`] = `
+{
+  "caption": "8 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 9aee5a15e3fb25a5",
+    "897 x #2f7480 @1.00 ae0c8f7624fb1c62",
+    "36 x #577f7d @1.00 f9a2cf476a8d9f3a",
+    "38 x #80907a @1.00 aad350d967bd5e6c",
+    "33 x #a99f70 @1.00 422f57832445839d",
+    "39 x #d4b364 @1.00 1d76411e75eadfe4",
+    "900 x #ffc857 @1.00 205ee4658521ca91",
+  ],
+}
+`;
+
+exports[`phone, 12.0 s 1`] = `
+{
+  "caption": "8 billion people @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 8d174a2451f70011",
+    "2392 x #ffc857 @1.00 916b2231d37dcdf2",
+  ],
+}
+`;
+
+exports[`phone, 14.0 s 1`] = `
+{
+  "caption": "It starts with one person. @1.00",
+  "drawn": [
+    "1 x #0c4250 @1.00 334a2ae3aa2fc0e4",
+    "5183 x #ffc857 @1.00 949588ba9c0f3b51",
+    "glow 117.7,86.7,154.6,154.6",
+    "1 x #ffc857 @1.00 334a2ae3aa2fc0e4",
+  ],
+}
+`;
