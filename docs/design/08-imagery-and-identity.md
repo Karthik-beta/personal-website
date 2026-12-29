@@ -3,7 +3,7 @@
 - Status: Approved (2026-10-27)
 - Decision records: [ADR 0011](../decisions/0011-icons-identity-analytics.md),
   [ADR 0012](../decisions/0012-assets-generated-in-code.md)
-- Monogram, favicons and OG images are generated in code from the real font (`bun run brand`).
+- The mark, favicons and OG images are generated in code (`bun run brand`).
   Canva is used for the photo. See `assets/README.md`.
 
 ## Backgrounds and textures
@@ -53,22 +53,18 @@ text that says what it shows.
 - Icons always sit next to a text label, except the theme toggle and menu button, which have an
   `aria-label`.
 
-## Monogram
-
-- **"KP"** in Instrument Sans, weight 700, width 78, tight spacing (−0.02 em), outlined from the
-  real glyphs so no font is needed to display it.
-- Proportions: letters' cap height is 46% of the square; corner radius is 20% of the side.
-- Colours: yellow letters on a night square (ADR 0040). Single-colour versions in `ink` and white also
-  exist.
-- **In the nav it uses the text colour** (`ink` square, `paper` letters), not the accent (changed
-  2026-10-27). With an accent square the header had two bright blocks, the monogram and the Resume
-  button, pulling the eye away from the headline; now the Resume button is the nav's only accent.
-- Used in: nav (24 px, next to the name).
-
-## Favicon set
+## The mark
 
 A K whose raised arm is one yellow light, on the night square
-([ADR 0042](../decisions/0042-favicon.md)).
+([ADR 0042](../decisions/0042-favicon.md)). It replaced the "KP" monogram on 2026-12-29.
+
+- The same mark is the favicon and sits in the header (28 px, next to the name), so the browser tab
+  and the page match.
+- It keeps its night colours in both themes. On a night page the square disappears into the
+  background and leaves the K and its light.
+- Drawn on a 32-unit grid whose even numbers land on whole pixels at 16 px.
+
+## Favicon set
 
 | File                     | Size       | Notes                             |
 | ------------------------ | ---------- | --------------------------------- |
@@ -95,8 +91,8 @@ What shows up when the site is shared on LinkedIn, Slack, WhatsApp or X.
 
 ```text
 assets/                    # Source files (not served)
-├── fonts/                 # Instrument Sans variable font + OFL licence; static/ is generated
-├── brand/                 # Generated monogram (SVG variants, 512 px PNG)
+├── fonts/                 # Familjen Grotesk variable font + OFL licence; static/ is generated
+├── brand/                 # Generated mark (SVG variants, 512 px PNG)
 └── photo/                 # Original and processed photo (Phase 5)
 public/                    # Served as-is
 └── resume.pdf             # The downloadable resume (Phase 5)

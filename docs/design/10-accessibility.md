@@ -58,7 +58,7 @@ screen reader should find it just as good.
 - **The photo:** alt "Karthik Parameshwara".
 - **Decorative images and icons next to a text label:** `alt=""` / `aria-hidden="true"`.
 - **Icon-only buttons** (theme toggle, menu): an `aria-label` that says what happens.
-- **Monogram in the nav:** part of the home link, which has the accessible name "Karthik
+- **The mark in the nav:** part of the home link, which has the accessible name "Karthik
   Parameshwara, home".
 - No text inside images except the OG image, which repeats its text in metadata.
 

@@ -83,7 +83,7 @@ file fully before doing anything in this repo.
 | [0039](docs/decisions/0039-about-in-pictures.md)                 | Proposed: About told in four photos that turn into posters, from sunrise to sunrise; last line fits the visitor's time of day   |
 | [0040](docs/decisions/0040-search-and-link-previews.md)          | Proposed: search words from real job posts (both city spellings), fuller Person schema, bold link-preview images per page       |
 | [0041](docs/decisions/0041-versions-from-github.md)              | workclock and fiscalclock versions come from their latest stable GitHub release, on Open source and both case studies           |
-| [0042](docs/decisions/0042-favicon.md)                           | Proposed: favicon is a K whose raised arm is one yellow light; the header keeps the "KP" monogram                               |
+| [0042](docs/decisions/0042-favicon.md)                           | The mark: a K whose raised arm is one yellow light, as favicon and in the header; replaces the "KP" monogram                    |
 
 ## Conventions
 
@@ -196,7 +196,7 @@ file fully before doing anything in this repo.
   hours are in `src/content/working-hours.ts` (add each year's holidays there); workclock runs on
   the server only (`src/lib/working-hours.ts`, `serverExternalPackages`), and
   `src/lib/work-state.ts` words the line for both React and the first-paint script.
-- **Brand assets:** `bun run brand` regenerates the monogram, favicons and font instances from
+- **Brand assets:** `bun run brand` regenerates the mark, favicons and font instances from
   `assets/fonts` (see `assets/README.md`). Never edit generated files by hand.
 - **Resume:** the source is the founder resume (`data/general/founder.yaml`) in the Job Hunt
   app (`Job Hunt/App`). Render the PDF (without the phone) and the page data together with that app's `render_web_resume()`

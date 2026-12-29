@@ -227,7 +227,7 @@ A new section between **Work** and **About**, in the same grid:
 Add **Open source** to the nav after Work (`Work · Open source · About · Contact`). It
 goes to the page, not to a home section. It shows on desktop and in the phone menu. On
 `/open-source` it is marked `aria-current="page"`. Between 768 and 1023 px the header shows the
-monogram without the name, so four links, the theme toggle and Resume fit on one line.
+mark without the name, so four links, the theme toggle and Resume fit on one line.
 
 ## Where the data comes from
 

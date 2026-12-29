@@ -60,8 +60,8 @@ export function SiteHeader() {
           aria-label={`${site.name}, home`}
           className="mr-auto flex min-h-11 items-center gap-2 text-sm font-semibold"
         >
-          <Monogram tone="ink" />
-          {/* Between md and lg the nav links need the room, so the monogram stands alone. */}
+          <Monogram />
+          {/* Between md and lg the nav links need the room, so the mark stands alone. */}
           <span aria-hidden className="hidden sm:inline md:hidden lg:inline">
             {site.name}
           </span>

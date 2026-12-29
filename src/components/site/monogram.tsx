@@ -1,30 +1,21 @@
 import { cn } from "@/lib/cn";
-import { monogramLetters, monogramRadius, monogramSide, monogramViewBox } from "./monogram-paths";
+import { monogramGrid, monogramLetter, monogramLight, monogramRadius } from "./monogram-paths";
 
-const tones = {
-  /** White letters on the accent square: the brand version (favicon). */
-  accent: { square: "fill-accent", letters: "fill-on-accent" },
-  /** Text colour: the nav (its only accent is the Resume button) and link previews (docs/design/08). */
-  ink: { square: "fill-ink", letters: "fill-paper" },
-} as const;
-
-/** "KP" monogram, outlined from Instrument Sans (see scripts/build-brand.py). Decorative. */
-export function Monogram({
-  tone = "accent",
-  className,
-}: {
-  tone?: keyof typeof tones;
-  className?: string;
-}) {
+/**
+ * Karthik's mark: a K whose raised arm is a light (ADR 0042), as in the favicon. It keeps its night
+ * colours in both themes, so on a night page the square disappears. Decorative.
+ */
+export function Monogram({ className }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox={monogramViewBox} className={cn("size-6 shrink-0", className)}>
-      <rect
-        width={monogramSide}
-        height={monogramSide}
-        rx={monogramRadius}
-        className={tones[tone].square}
-      />
-      <path d={monogramLetters} className={tones[tone].letters} />
+    <svg
+      aria-hidden
+      data-theme="dark"
+      viewBox={`0 0 ${monogramGrid} ${monogramGrid}`}
+      className={cn("size-7 shrink-0", className)}
+    >
+      <rect width={monogramGrid} height={monogramGrid} rx={monogramRadius} className="fill-paper" />
+      <path d={monogramLetter} className="fill-ink" />
+      <circle {...monogramLight} className="fill-lit" />
     </svg>
   );
 }
