@@ -4,11 +4,12 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { home } from "@/content/home";
 import { onHold } from "@/lib/eggs/hold";
 import { keepLight, takeHero } from "@/lib/motion/hero";
+import { orNothing } from "@/lib/or-nothing";
 import { track } from "@/lib/track";
 import { PauseButton } from "./pause-button";
 import { usePlayer } from "./use-player";
 
-const YourLight = lazy(() => import("@/components/eggs/your-light"));
+const YourLight = lazy(() => orNothing(import("@/components/eggs/your-light")));
 
 /** The hero's moving Earth, filling the section behind the words, and the count under them. On a
  *  full page load the script in Hero has already started both, hence the hydration notes. Holding

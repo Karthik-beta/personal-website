@@ -3,14 +3,15 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { eggs } from "@/content/eggs";
 import { onHold } from "@/lib/eggs/hold";
+import { orNothing } from "@/lib/or-nothing";
 import { track } from "@/lib/track";
 
 // The easter eggs (ADR 0045). Only this listener is on every page; each egg's own code loads when
 // someone finds it.
 const found = {
-  break: lazy(() => import("./incident")),
-  torch: lazy(() => import("./torch")),
-  query: lazy(() => import("./query")),
+  break: lazy(() => orNothing(import("./incident"))),
+  torch: lazy(() => orNothing(import("./torch"))),
+  query: lazy(() => orNothing(import("./query"))),
 };
 type Egg = keyof typeof found;
 
