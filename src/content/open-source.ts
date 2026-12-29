@@ -1,5 +1,5 @@
 // The open-source page's fixed facts (docs/design/13-open-source.md). Versions, release dates,
-// pull requests and active days come live from GitHub and the registries (src/lib/open-source).
+// pull requests and active days come live from GitHub (src/lib/open-source).
 
 export type Library = {
   name: string;

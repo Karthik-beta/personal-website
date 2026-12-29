@@ -30,7 +30,7 @@ From the research doc (local), confirmed by Karthik on 2026-11-01:
   choice), so 1–9 October show as days with no activity.
 
 Everything else on the page (versions, release dates, pull requests, their status, active days)
-comes live from GitHub and the package registries, never typed by hand.
+comes live from GitHub, never typed by hand.
 
 ## Page layout
 
@@ -81,7 +81,7 @@ Desktop (≥ 768 px)
 │                □   ■   ■   ■   ■                               │
 │                Active on 23 of 32 days.                        │
 │                                                                │
-│                Updated from GitHub and the package registries  │
+│                Updated from GitHub                            │
 │                at 10:20 on 1 Nov (Bengaluru time).             │
 └────────────────────────────────────────────────────────────────┘
 ```
@@ -106,9 +106,8 @@ width (see below).
 - **Status words come from Karthik, not from the version number:** "not yet stable" for
   workclock, "in development" for fiscalclock. Kept in `src/content/open-source.ts` beside each
   library, and changed only when Karthik says so.
-- **Version and release date are live** from the registries. If the three registries ever
-  disagree, show the version that is on all three, so the page never claims a release that isn't
-  on every one.
+- **Version and release date are live** from each library's latest stable GitHub release
+  ([ADR 0041](../decisions/0041-versions-from-github.md)). The library's case study shows them too.
 - Registry links are plain text links named after the registry (npm, PyPI, crates.io). Icons
   would add little beside three short names.
 - **No download counts.** At this stage they're small and mostly from bots and mirrors. A small
@@ -199,7 +198,7 @@ developer sites. This page uses a **weekly timesheet** instead, which fits "Work
 
 ### Freshness line
 
-"Updated from GitHub and the package registries at 10:20 on 1 Nov (Bengaluru time)." This is the
+"Updated from GitHub at 10:20 on 1 Nov (Bengaluru time)." This is the
 time the data was fetched, so a reader knows it's live. It's set in `muted` `text-xs`.
 
 ## Home page teaser
@@ -233,7 +232,7 @@ monogram without the name, so four links, the theme toggle and Resume fit on one
 | ------------------------------------- | ---------------------------------------------------------- |
 | Active days                           | GitHub GraphQL: the contribution calendar for Karthik-beta |
 | Upstream pull requests                | GitHub: merged and open pull requests by Karthik-beta      |
-| Versions and release dates            | crates.io, PyPI and npm public APIs                        |
+| Versions and release dates            | GitHub API: the latest stable release                      |
 | Descriptions, status words, hide list | `src/content/open-source.ts` (written with Karthik)        |
 
 - **Fetched on the server**, cached with `"use cache"` and `cacheLife("hours")` (Next 16 Cache

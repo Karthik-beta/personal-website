@@ -13,7 +13,7 @@ import { formatNoteDate, getNotes, type Note } from "@/lib/notes";
 import { feedPath } from "@/lib/notes/feed";
 import { absoluteMediaUrl } from "@/lib/notes/media";
 import { absoluteMarkdown } from "@/lib/notes/parse";
-import { activitySummary, formatDay, getOpenSource } from "@/lib/open-source";
+import { activitySummary, formatDay, getOpenSource, libraryVersion } from "@/lib/open-source";
 import type { Report } from "@/lib/open-source/fetch";
 import {
   advisoryLine,
@@ -295,7 +295,7 @@ async function openSourceMarkdown() {
     ...creditsMarkdown(data),
     "## Activity",
     activitySummary(data),
-    `Updated from GitHub and the package registries at ${at.hour}:${at.minute} on ${at.day} ${at.month} (Bengaluru time).`,
+    `Updated from GitHub at ${at.hour}:${at.minute} on ${at.day} ${at.month} (Bengaluru time).`,
   );
 }
 
@@ -311,6 +311,7 @@ function caseSection(title: string, section: CaseSection) {
 }
 
 async function caseStudyMarkdown(study: CaseStudy) {
+  const version = await libraryVersion(study.slug);
   return md(
     `# ${study.title}`,
     study.summary,
@@ -318,6 +319,7 @@ async function caseStudyMarkdown(study: CaseStudy) {
       `- **Role:** ${study.role}`,
       `- **When:** ${study.when.label}`,
       `- ${readingLabel(readingMinutes(study))}`,
+      ...(version ? [`- **Version:** ${version}`] : []),
       `- **Stack:** ${study.stack.join(", ")}`,
       `- **Links:** ${links(study.links)}`,
     ].join("\n"),

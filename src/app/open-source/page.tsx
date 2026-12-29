@@ -142,7 +142,7 @@ export default async function OpenSourcePage() {
 
         <MarginGrid className="border-t border-rule pt-6">
           <p className="text-xs text-muted">
-            Updated from GitHub and the package registries at{" "}
+            Updated from GitHub at{" "}
             <time dateTime={data.fetchedAt}>
               {at.hour}:{at.minute} on {at.day} {at.month}
             </time>{" "}

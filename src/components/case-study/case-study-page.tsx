@@ -14,6 +14,7 @@ import { cn } from "@/lib/cn";
 import { tileRows } from "@/lib/motion/tiles";
 import { ogSize, renderProjectCard } from "@/lib/og";
 import { extraTiles } from "@/lib/og-art";
+import { libraryVersion } from "@/lib/open-source";
 import { readingLabel, readingMinutes } from "@/lib/reading-time";
 import { site } from "@/lib/site";
 import { caseStudyStructuredData } from "@/lib/structured-data";
@@ -104,7 +105,7 @@ function Section({ id, title, section }: { id: string; title: string; section: C
   );
 }
 
-export function CaseStudyPage({ slug }: { slug: Slug }) {
+export async function CaseStudyPage({ slug }: { slug: Slug }) {
   const study = getCaseStudy(slug);
   // "now" for ongoing work has no end date, so it gets no <time>.
   const [start, end] = study.when.label.split(" – ");
@@ -114,6 +115,7 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
     .slice(1)
     .map((_, i) => caseStudies[(index + 1 + i) % caseStudies.length]);
   const minutes = readingMinutes(study);
+  const version = await libraryVersion(study.slug);
 
   return (
     <main id="content" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
@@ -160,6 +162,7 @@ export function CaseStudyPage({ slug }: { slug: Slug }) {
               items={[
                 { label: "Role", value: study.role },
                 { label: "When", value: study.when.label },
+                ...(version ? [{ label: "Version", value: version }] : []),
                 { label: "Stack", value: study.stack.join(", ") },
                 {
                   label: "Links",

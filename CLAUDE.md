@@ -82,6 +82,7 @@ file fully before doing anything in this repo.
 | [0038](docs/decisions/0038-one-light.md)                         | Proposed: "One light" look (night, day, night), short home page, `/about`, open-source lights, founder resume                   |
 | [0039](docs/decisions/0039-about-in-pictures.md)                 | Proposed: About told in four photos that turn into posters, from sunrise to sunrise; last line fits the visitor's time of day   |
 | [0040](docs/decisions/0040-search-and-link-previews.md)          | Proposed: search words from real job posts (both city spellings), fuller Person schema, bold link-preview images per page       |
+| [0041](docs/decisions/0041-versions-from-github.md)              | workclock and fiscalclock versions come from their latest stable GitHub release, on Open source and both case studies           |
 
 ## Conventions
 
@@ -135,7 +136,7 @@ file fully before doing anything in this repo.
   `src/app/work/<slug>/` (not a `[slug]` route: with Cache Components it can't return a real 404).
 - **Shared UI:** `src/components/ui/` (button, text link, container), `src/components/site/`.
 - **Open source page:** fixed facts (libraries, status words, hidden owners and repos) in
-  `src/content/open-source.ts`; live data from GitHub and the registries in `src/lib/open-source/`,
+  `src/content/open-source.ts`; live data from GitHub in `src/lib/open-source/`,
   cached for an hour. Needs `GITHUB_TOKEN` (read-only, server only) in Vercel; without it the
   GitHub part falls back to `src/content/open-source.snapshot.json`. Refresh that with
   `GITHUB_TOKEN=$(gh auth token) bun run oss:snapshot` when committing other work.
