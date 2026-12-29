@@ -97,10 +97,22 @@ above the lights, and the page scores 100.
 Later the same day, after the changes below, the page's own long tasks on a simulated phone (layout
 and painting on the home page, after the first words) fell from about 580 ms to about 190 ms. The
 performance score didn't follow: in three alternating runs home scored 86, 88 and 90, and the
-plain-text `/privacy` 82, 87 and 96. What remains is React and Next.js starting, on a computer busy
-with other programs. The last phone run of each page: home 89, about 96, open source 92,
-aria 93, resume 93, notes 93. Desktop: home, about and open source 100. Accessibility and best
-practices: 100 on all nine, with the trackers and Vercel's preview toolbar blocked. Judge the score on the live site with PageSpeed Insights.
+plain-text `/privacy` 82, 87 and 96. Those runs were on a computer busy
+with other programs, and that turned out to be the cause. Once live, PageSpeed Insights (Google's own
+machines, phone, `?notrack`, one page at a time) gave:
+
+| Page        | Performance | Accessibility | Best practices | SEO |
+| ----------- | ----------- | ------------- | -------------- | --- |
+| Home        | 100         | 100           | 100            | 100 |
+| About       | 99          | 100           | 100            | 100 |
+| Open source | 100         | 100           | 100            | 100 |
+| Aria        | 100         | 100           | 100            | 100 |
+| Resume      | 100         | 100           | 100            | 100 |
+| Notes       | 100         | 100           | 100            | 100 |
+
+Test pages one at a time: with several at once, some of the site's files timed out for the tester, and
+those scores mean nothing. `?notrack` also leaves out the analytics that visitors load, so their pages
+do slightly more work.
 
 - **No `:has()` on the root.** Rules such as `:root:has(main[data-night])` made the browser recheck the
   whole page for every change to the hero's count: 7 ms each on a desktop, now under 0.1 ms. A page's

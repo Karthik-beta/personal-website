@@ -241,6 +241,7 @@ website"). Keep it in step when facts or preferences change.
       primary, www redirects; Cloudflare records DNS-only; LinkedIn rule removed; workclock
       untouched). Cloudflare Web Analytics receiving visits. Lighthouse target set to 90;
       real-visitor Web Vitals decide further work.
+- [x] Redesign "One light" (ADRs 0038 to 0045): live since 2026-12-29.
 
 ## After launch
 
@@ -254,6 +255,8 @@ website"). Keep it in step when facts or preferences change.
   either, so navigation there looks slower than it is.
 - **Screenshots:** demo or generated data only. Positioning applies to visuals too: no factory,
   OEE or manufacturing content in images or captions, even where a project's own docs use it.
+- **PageSpeed tests of the live site:** add `?notrack` so they aren't counted as visits, and test one
+  page at a time.
 - **Search engines:** Google Search Console (Domain property for karthik.nz) and Bing Webmaster
   Tools are set up. Keep the `google-site-verification` TXT record in Cloudflare. Claude can't
   see the reports, so ask Karthik for screenshots.

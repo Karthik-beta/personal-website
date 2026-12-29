@@ -20,7 +20,7 @@ const check = (ok: boolean, message: string) => {
 // The open-source data is fetched on two hourly caches (the .md page and the MCP call), so the
 // fetch time in its last line can differ by minutes while the content is the same.
 const sameContent = (text: string) =>
-  text.replace(/registries at \d\d:\d\d on \d+ \w+/, "registries at <time>");
+  text.replace(/from GitHub at \d\d:\d\d on \d+ \w+/, "from GitHub at <time>");
 const markdown = async (path: string) => sameContent(await (await fetch(base + path)).text());
 
 type Content = { type: string; text?: string }[];
@@ -39,6 +39,7 @@ check(
 );
 
 const expectedTools = [
+  "get_about",
   "get_note",
   "get_open_source",
   "get_profile",
