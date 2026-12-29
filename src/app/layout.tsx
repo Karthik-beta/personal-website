@@ -4,7 +4,8 @@ import { Analytics } from "@/components/site/analytics";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SkipLink } from "@/components/site/skip-link";
-import { site } from "@/lib/site";
+import { WarmUp } from "@/components/site/warm-up";
+import { nav, site } from "@/lib/site";
 import "./globals.css";
 
 const familjenGrotesk = Familjen_Grotesk({
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <SiteFooter />
         <Analytics />
+        <WarmUp pages={["/", ...nav.map((item) => item.href), site.resume]} />
       </body>
     </html>
   );

@@ -6,12 +6,12 @@ import { site } from "@/lib/site";
 import deskPoster from "../../../assets/photo/about/desk-poster.jpg";
 import desk from "../../../assets/photo/about/desk.jpg";
 import helloPoster from "../../../assets/photo/about/hello-poster.jpg";
-import helloPhoto from "../../../assets/photo/about/hello.jpg";
 import morningPoster from "../../../assets/photo/about/morning-poster.jpg";
 import morning from "../../../assets/photo/about/morning.jpg";
 import sunrisePoster from "../../../assets/photo/about/sunrise-poster.jpg";
 import sunrise from "../../../assets/photo/about/sunrise.jpg";
 import { Daylight } from "./daylight";
+import { helloImage } from "./hello-image";
 import { Picture } from "./picture";
 
 const { hello, story, pictures, company, next, details } = home.about;
@@ -22,11 +22,11 @@ export function Hello() {
   return (
     <section data-at="dawn" className="grid md:grid-cols-[5fr_6fr]">
       <Picture
-        photo={helloPhoto}
+        photo={helloImage.src}
         poster={helloPoster}
         alt={pictures.hello}
         from="50% 45%"
-        sizes="(min-width: 768px) 46vw, 100vw"
+        sizes={helloImage.sizes}
         labels={pictures}
         preload
         className="aspect-[9/10] md:aspect-auto md:h-[calc(100svh-4rem)] md:max-h-[56rem]"

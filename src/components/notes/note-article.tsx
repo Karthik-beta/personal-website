@@ -95,6 +95,7 @@ export function NoteArticle({
                       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                         <Link
                           href={`/notes/${other.slug}`}
+                          prefetch
                           data-track="note_open"
                           data-track-placement="note_onward"
                           className="font-semibold text-ink decoration-2 underline-offset-[0.2em] hover:underline"

@@ -78,7 +78,14 @@ export function Picture({
       style={{ "--from": from } as React.CSSProperties}
       className={cn("relative block w-full cursor-pointer overflow-hidden bg-band", className)}
     >
-      <Image src={photo} alt={alt} sizes={sizes} preload={preload} className={imageClasses} />
+      <Image
+        src={photo}
+        alt={alt}
+        sizes={sizes}
+        preload={preload}
+        placeholder="blur"
+        className={imageClasses}
+      />
       <Image
         ref={posterRef}
         src={poster}

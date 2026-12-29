@@ -37,6 +37,7 @@ export function NoteList({
             >
               <Link
                 href={`/notes/${note.slug}`}
+                prefetch
                 data-track="note_open"
                 data-track-placement={placement}
                 className="text-ink decoration-2 underline-offset-[0.2em] hover:underline"

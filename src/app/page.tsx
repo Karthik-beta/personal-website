@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getImageProps } from "next/image";
+import { helloImage } from "@/components/about/hello-image";
 import { Contact } from "@/components/home/contact";
 import { Dawn } from "@/components/home/dawn";
 import { Hero } from "@/components/home/hero";
@@ -6,6 +8,7 @@ import { OpenSource } from "@/components/home/open-source";
 import { Proof } from "@/components/home/proof";
 import { Showcase } from "@/components/home/showcase";
 import { JsonLd } from "@/components/site/json-ld";
+import { WarmUp } from "@/components/site/warm-up";
 import { site } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
 
@@ -16,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const { src, srcSet, sizes } = getImageProps({ ...helloImage, alt: "" }).props;
   return (
     // Night, then day, then night again: the page follows the light (ADR 0038).
     <main id="content" data-night>
@@ -29,6 +33,7 @@ export default function Home() {
       <Dawn dusk />
       <OpenSource />
       <Contact />
+      <WarmUp image={{ src, srcSet, sizes }} />
     </main>
   );
 }
