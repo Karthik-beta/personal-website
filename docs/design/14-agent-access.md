@@ -124,7 +124,7 @@ Markdown. `https://karthik.nz/llms.txt` lists every page.
 **Build.**
 
 - One route, `/mcp`, using the Streamable HTTP transport, stateless, no sign-in, read-only.
-- Tools: `get_profile` (name, role, location, availability, links), `get_resume`,
+- Tools: `get_profile` (name, role, location, availability, links), `get_about`, `get_resume`,
   `list_projects`, `get_project` (by slug), `get_open_source`. (`page_karthik`, a joke
   that answers with a ready email, came later: ADR 0045.) Each returns the same Markdown as
   the registry, so the MCP server cannot drift from the site.

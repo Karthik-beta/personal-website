@@ -70,6 +70,7 @@ for (const value of [site.name, site.email, ...home.facts.map((fact) => fact.val
 }
 
 const registryTools: [string, string, Record<string, unknown>?][] = [
+  ["get_about", "/about.md"],
   ["get_resume", "/resume.md"],
   ["get_open_source", "/open-source.md"],
   ...caseStudies.map(

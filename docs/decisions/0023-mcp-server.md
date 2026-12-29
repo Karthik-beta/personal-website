@@ -24,7 +24,7 @@ convenience and a demonstration, not a ranking signal.
   sessions, plain JSON answers, a fresh server per request. Packages, pinned exactly:
   `@modelcontextprotocol/sdk` 1.32.1 and `zod` 4.6.7.
 - **Endpoint:** `https://karthik.nz/mcp`, Streamable HTTP, no sign-in, read-only.
-- **Tools:** `get_profile`, `get_resume`, `list_projects`, `get_project` (by slug),
+- **Tools:** `get_profile`, `get_about`, `get_resume`, `list_projects`, `get_project` (by slug),
   `get_open_source`. **Resources:** one per page, at its `.md` URL. All of it comes from the
   registry in `src/lib/agent-docs.ts`, so the server can't say anything the pages don't.
 - **Listed in `/llms.txt`** under "MCP". Not in the site's navigation, and not in the public MCP

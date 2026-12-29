@@ -12,6 +12,7 @@ import {
 import { bengaluruTime } from "@/lib/bengaluru-time";
 import { formatNoteDate, getNotes } from "@/lib/notes";
 import { site } from "@/lib/site";
+import listing from "../../server.json";
 
 // The read-only MCP server at /mcp (docs/design/14-agent-access.md, Phase 3). Every tool and
 // resource answers with the agent-docs registry's Markdown, so it can only say what the site says.
@@ -32,10 +33,10 @@ export async function createMcpServer() {
   // Published notes only (ADR 0033), from the cached list: drafts never reach agents.
   const notes = await getNotes();
   const server = new McpServer(
-    { name: "karthik-nz", title: site.name, version: "1.0.0", websiteUrl: site.url },
+    { name: "karthik-nz", title: site.name, version: listing.version, websiteUrl: site.url },
     {
       // No status here (availability, job search): get_profile reads it from the home page.
-      instructions: `Read-only information about ${site.name}, a software engineer. Every answer is taken from ${site.url}, the same text as its pages.`,
+      instructions: `Read-only information about ${site.name}, an AI-native full-stack engineer. Every answer is taken from ${site.url}, the same text as its pages.`,
     },
   );
 
@@ -47,6 +48,16 @@ export async function createMcpServer() {
       annotations: readOnly,
     },
     () => text(profileMarkdown()),
+  );
+
+  server.registerTool(
+    "get_about",
+    {
+      title: "About",
+      description: `${site.name}'s story: how it started, the company co-founded, and what's next.`,
+      annotations: readOnly,
+    },
+    async () => text(await doc("/about").markdown()),
   );
 
   server.registerTool(

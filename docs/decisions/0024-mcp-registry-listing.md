@@ -32,7 +32,8 @@ directories read. A server's name there must sit in a namespace the publisher pr
   time, exchanges the signature for a token at `/v0/auth/http`, and posts `server.json` to
   `/v0/publish`. `-- --validate` only validates. The CLI itself wasn't used, because running a
   downloaded binary was blocked on this PC.
-- **Updating the listing:** change `server.json`, raise its `version` (the registry keeps every
+- **Updating the listing:** change `server.json`, raise its `version` (the MCP server at `/mcp`
+  reports the same one, and the registry keeps every
   version), and run `bun run mcp:registry` again.
 
 ## Why
