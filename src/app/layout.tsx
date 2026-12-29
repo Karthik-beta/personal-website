@@ -7,6 +7,7 @@ import { Analytics } from "@/components/site/analytics";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SkipLink } from "@/components/site/skip-link";
+import { OpeningLine } from "@/components/site/opening-line";
 import { WarmUp } from "@/components/site/warm-up";
 import { caseStudies } from "@/content/case-studies";
 import { pageLightScript } from "@/lib/page-light";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
+        <OpeningLine />
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />

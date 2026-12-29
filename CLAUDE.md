@@ -90,6 +90,7 @@ file fully before doing anything in this repo.
 | [0046](docs/decisions/0046-product-films.md)                     | Six product films, streamed with hls.js from the site, in About's Work section and on the case studies                          |
 | [0047](docs/decisions/0047-pictures-and-fetching-ahead.md)       | AVIF first, six sizes, pictures come into focus from a tiny blurred copy; case studies fetched ahead too                        |
 | [0048](docs/decisions/0048-seamless-project-zoom.md)             | The project zoom never stops: pictures close up tile by tile, picks go on from what is on screen                                |
+| [0049](docs/decisions/0049-pages-ready-after-a-build.md)         | Proposed: Mumbai's cache is filled after every build; a light and an opening view show while a page is on its way               |
 
 ## Conventions
 
@@ -134,6 +135,10 @@ file fully before doing anything in this repo.
   directly. Allowed sizes and formats are in `next.config.ts`.
 - **Project zoom (ADR 0048):** described in `docs/design/16-project-zoom.md`, drawn by
   `src/lib/motion/tiles.ts`. The end of each turn must match the start of the next.
+- **Pages ready after a build (ADR 0049):** `.github/workflows/warm.yml` calls `/api/warm`, which runs in
+  Mumbai (`vercel.json`) and fills its cache through `src/lib/edge-cache.ts`. While a page is on its
+  way: `src/components/site/opening-line.tsx`, and for notes `note-opening.tsx`. Never add a
+  `loading.tsx` to `/notes/[slug]`: an unknown note would stop returning a 404.
 - **Hero (ADR 0043):** described in `docs/design/15-hero.md`. A script in the page starts it
   (`src/lib/motion/hero-inline.json`); run `bun run hero:build` after changing `globe.ts`,
   `player.ts`, `hero.ts` or `palette.ts`. Pages fetched ahead: `src/components/site/warm-up.tsx`.

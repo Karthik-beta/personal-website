@@ -140,9 +140,10 @@ let lastGood: Note[] | null = null;
  * How long a good list is kept. The webhook clears the "notes" tag on every push, so freshness
  * doesn't depend on these times. A long expire means a page nobody has opened for a while is
  * still served from the cache (and refreshed behind it), instead of making that visitor wait for
- * a cold server render and two GitHub calls.
+ * a cold server render and two GitHub calls. `stale` is how long a browser keeps a note it fetched
+ * ahead: at five minutes, reading one note was enough for the next one to need fetching again.
  */
-const notesLife = { stale: 300, revalidate: 86_400, expire: 30 * 86_400 };
+const notesLife = { stale: 3600, revalidate: 86_400, expire: 30 * 86_400 };
 
 /** Published notes on main, newest first. */
 export async function getNotes(): Promise<Note[]> {

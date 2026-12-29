@@ -68,6 +68,9 @@ const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)tex
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // How long a browser keeps the pages it fetched ahead. Next's five minutes is less than reading
+  // one page can take, and then the next press had to wait again.
+  experimental: { staleTimes: { static: 3600 } },
   // Chosen by benchmark (ADR 0047). AVIF is smaller at the same quality. Fewer sizes than Next's
   // fifteen, because the first request for each size waits about a second while Vercel makes it.
   images: {

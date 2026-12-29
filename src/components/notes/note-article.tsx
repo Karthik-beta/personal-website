@@ -1,16 +1,16 @@
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { MarginGrid } from "@/components/home/margin-grid";
 import { JsonLd } from "@/components/site/json-ld";
 import { TrackView } from "@/components/site/track-view";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
-import { getCaseStudy, type Slug } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
 import { formatNoteDate, type Note } from "@/lib/notes";
 import { noteStructuredData } from "@/lib/structured-data";
 import { NoteBody, NoteHero } from "./note-body";
-import { NoteTags, NoteWhen } from "./note-meta";
+import { NoteHeader } from "./note-header";
+import { NoteLink } from "./note-link";
+import { NoteOpening } from "./note-opening";
 
 /** One note: the case-study page's shape, with the note's own Markdown as the body. */
 export function NoteArticle({
@@ -28,7 +28,6 @@ export function NoteArticle({
   /** The branch a draft preview reads its images from. */
   previewRef?: string;
 }) {
-  const study = note.project ? getCaseStudy(note.project as Slug) : undefined;
   const onward = [newer, older].filter((other): other is Note => Boolean(other));
 
   return (
@@ -52,27 +51,7 @@ export function NoteArticle({
 
         {note.layout === "visual" && <NoteHero note={note} previewRef={previewRef} />}
 
-        <MarginGrid margin={<NoteWhen note={note} updated />}>
-          <header
-            className={cn("grid gap-4", note.layout === "essay" ? "max-w-[36rem]" : "max-w-[65ch]")}
-          >
-            <h1 className="text-3xl font-medium tight-heading">{note.title}</h1>
-            <p className="text-lg">{note.summary}</p>
-            <NoteTags tags={note.tags} />
-            {study && (
-              <p className="text-sm">
-                From the work on{" "}
-                <TextLink
-                  href={`/work/${study.slug}`}
-                  data-track="case_study_open"
-                  data-track-placement="note"
-                >
-                  {study.title}
-                </TextLink>
-              </p>
-            )}
-          </header>
-        </MarginGrid>
+        <NoteHeader note={note} />
 
         {note.layout === "standard" && <NoteHero note={note} previewRef={previewRef} />}
 
@@ -95,15 +74,13 @@ export function NoteArticle({
                       className={cn("grid gap-1 py-4", i > 0 && "border-t border-rule")}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <Link
+                        <NoteLink
                           href={`/notes/${other.slug}`}
-                          prefetch
-                          data-track="note_open"
+                          title={other.title}
+                          opening={<NoteOpening note={other} />}
                           data-track-placement="note_onward"
                           className="font-semibold text-ink decoration-2 underline-offset-[0.2em] hover:underline"
-                        >
-                          {other.title}
-                        </Link>
+                        />
                         {other.publishedAt && (
                           <time
                             dateTime={other.publishedAt}

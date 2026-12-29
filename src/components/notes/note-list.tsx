@@ -1,7 +1,8 @@
-import Link from "next/link";
 import { cn } from "@/lib/cn";
 import type { Note } from "@/lib/notes";
+import { NoteLink } from "./note-link";
 import { NoteTags, NoteWhen } from "./note-meta";
+import { NoteOpening } from "./note-opening";
 
 /**
  * Notes newest first (ADR 0033): the date and reading time on the left, the title, summary and
@@ -35,15 +36,13 @@ export function NoteList({
                 headingLevel === 2 && i === 0 ? "text-2xl" : "text-xl",
               )}
             >
-              <Link
+              <NoteLink
                 href={`/notes/${note.slug}`}
-                prefetch
-                data-track="note_open"
+                title={note.title}
+                opening={<NoteOpening note={note} />}
                 data-track-placement={placement}
                 className="text-ink decoration-2 underline-offset-[0.2em] hover:underline"
-              >
-                {note.title}
-              </Link>
+              />
               {note.status === "draft" && (
                 <span className="ml-3 align-middle text-xs font-normal text-muted">Draft</span>
               )}

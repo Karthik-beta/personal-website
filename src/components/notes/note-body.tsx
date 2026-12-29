@@ -98,22 +98,29 @@ export function NoteBody({ note, previewRef }: { note: Note; previewRef?: string
 export function NoteHero({
   note,
   previewRef,
-  className,
+  waiting,
 }: {
   note: Note;
   previewRef?: string;
-  className?: string;
+  /** Stands in the picture's place while the note is still opening. */
+  waiting?: React.CSSProperties;
 }) {
   if (!note.hero) return null;
   const span: FigureWidth = note.hero.span;
   return (
     // A full hero starts right under the header on phones, with no margin-label space above it.
-    <div
-      className={cn("note-flow", span === "full" && "pt-0", className)}
-      data-layout={note.layout}
-    >
+    <div className={cn("note-flow", span === "full" && "pt-0")} data-layout={note.layout}>
       <div className="note-figure note-hero" data-span={span}>
-        <NoteImageFigure note={note} image={note.hero} previewRef={previewRef} priority />
+        {waiting ? (
+          <div
+            style={{
+              ...waiting,
+              aspectRatio: `${note.hero.width ?? 2} / ${note.hero.height ?? 1}`,
+            }}
+          />
+        ) : (
+          <NoteImageFigure note={note} image={note.hero} previewRef={previewRef} priority />
+        )}
       </div>
     </div>
   );
