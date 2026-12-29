@@ -69,7 +69,7 @@ export function LightBoard({ projects, latest }: { projects: BoardProject[]; lat
           phones, where the strip over it hides the lights passing behind. */}
       <div
         aria-live="polite"
-        className="sticky top-12 z-10 order-first grid min-h-44 content-start justify-items-start gap-2 self-start border-b border-rule bg-paper pb-4 before:absolute before:inset-x-0 before:bottom-full before:h-12 before:bg-paper md:top-24 md:order-none md:border-b-0 md:pb-0 md:before:hidden"
+        className="sticky top-12 z-10 order-first grid min-h-44 content-start justify-items-start gap-2 self-start border-b border-rule bg-paper py-4 before:absolute before:inset-x-0 before:bottom-full before:h-12 before:bg-paper md:top-24 md:order-none md:border-b-0 md:py-0 md:before:hidden"
       >
         <p className="text-sm text-muted">
           {current.project}
