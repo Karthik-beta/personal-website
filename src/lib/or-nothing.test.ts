@@ -3,7 +3,9 @@ import { Glob } from "bun";
 import { orNothing } from "./or-nothing";
 
 test("a part whose code can't be downloaded loads as an empty one", async () => {
-  const part = await orNothing(Promise.reject(new Error("Failed to load chunk")));
+  const part = await orNothing<{ default: unknown }>(
+    Promise.reject(new Error("Failed to load chunk")),
+  );
   expect(typeof part.default).toBe("function");
   const real = { default: () => null };
   expect(await orNothing(Promise.resolve(real))).toBe(real);
