@@ -32,7 +32,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"], :has(main[data-hour])) {
+  :root:not([data-theme="light"], :has(main[data-hour]:not([style*="display: none"]))) {
     --paper: #07303a;
     --surface: #0c3b46;
     --band: #0c4250;
@@ -50,10 +50,12 @@
   }
 }
 
-/* A page with data-night on its <main> is night in both themes, header and footer included. */
-[data-theme="dark"]:not(:has(main[data-hour])),
-:root:has(main[data-night]),
-:root:has(main[data-hour="night"]) {
+/* A page with data-night on its <main> is night in both themes, header and footer included. Next
+   keeps the pages a visitor came from in the document, hidden with an inline style, so every rule
+   that looks at <main> skips hidden ones. */
+[data-theme="dark"]:not(:has(main[data-hour]:not([style*="display: none"]))),
+:root:has(main[data-night]:not([style*="display: none"])),
+:root:has(main[data-hour="night"]:not([style*="display: none"])) {
   --paper: #07303a;
   --surface: #0c3b46;
   --band: #0c4250;
@@ -75,7 +77,7 @@
    Its day is the light theme above and its night the dark one; the two sunrises are here. The dark
    rules skip the page instead of the light one naming it: the build merges a selector list into
    :is(), which would lift :root above the dark setting on every page. */
-:root:has(main[data-hour="dawn"]) {
+:root:has(main[data-hour="dawn"]:not([style*="display: none"])) {
   --paper: #ffdf9f;
   --surface: #ffeac0;
   --band: #ffd27a;
@@ -83,7 +85,7 @@
   --rule: #e3bd70;
   --rule-strong: #86682a;
 }
-:root:has(main[data-hour="sunrise"]) {
+:root:has(main[data-hour="sunrise"]:not([style*="display: none"])) {
   --paper: #ffc857;
   --surface: #ffd989;
   --band: #ffd989;
@@ -116,7 +118,7 @@
   initial-value: #41626a;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:has(main[data-hour]) {
+  :root:has(main[data-hour]:not([style*="display: none"])) {
     transition:
       --paper 400ms linear,
       --ink 1ms 200ms,
@@ -551,7 +553,7 @@
 }
 
 /* These pages set their own colours, so the theme switch would do nothing there. */
-:root:has(main:is([data-night], [data-hour])) [data-theme-toggle] {
+:root:has(main:is([data-night], [data-hour]):not([style*="display: none"])) [data-theme-toggle] {
   display: none;
 }
 
