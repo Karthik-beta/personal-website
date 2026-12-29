@@ -52,8 +52,8 @@ Never edit generated files by hand; change the script and re-run it.
 
 Provided by Karthik. Cropped (bottom trimmed; square head-and-shoulders version), renamed,
 and saved as JPEG with author, copyright and description in the EXIF metadata. The site serves it
-through `next/image`, which re-encodes it (AVIF/WebP) and strips metadata. Favicons stay the
-monogram: a face is unrecognisable at 16 px.
+through `next/image`, which re-encodes it (AVIF/WebP) and strips metadata. The favicon is a
+letter: a face is unrecognisable at 16 px.
 
 ## Link-preview (Open Graph) images
 

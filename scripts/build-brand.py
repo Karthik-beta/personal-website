@@ -34,6 +34,7 @@ APP = ROOT / "src/app"
 # The site's night, light and ink (globals.css).
 NIGHT = "#07303a"
 LIT = "#ffc857"
+DAY = "#e8f0ed"
 INK = "#07303a"
 WHITE = "#ffffff"
 
@@ -47,6 +48,14 @@ INSTANCES = {
 CAP_RATIO = 0.46  # cap height as a share of the square
 RADIUS_RATIO = 0.2  # corner radius as a share of the square
 TRACKING = -0.02  # em
+
+# The favicon: a K whose raised arm is a light (ADR 0042). Even numbers on a 32-unit grid land on
+# whole pixels at 16 px, which keeps the stem sharp in a browser tab.
+ICON_GRID = 32
+ICON_RADIUS = 7
+ICON_STEM = [(6, 6), (12, 6), (12, 26), (6, 26)]
+ICON_LEG = [(12, 17), (16.5, 13), (27, 26), (19.5, 26)]
+ICON_LIGHT = (22, 10, 5)  # centre x, centre y, radius
 
 
 def build_instances():
@@ -98,25 +107,46 @@ def svg(geo, letters, background=None, rounded=True):
     )
 
 
-def raster(font_path, px, rounded=True, cap_ratio=CAP_RATIO, supersample=8):
-    """
-    Renders the monogram with FreeType at `px` pixels. Tiny sizes use bigger letters and
-    supersample=1, so the font's hinting snaps strokes to the pixel grid (sharper at 16 px).
-    """
+def raster(font_path, px, supersample=8):
+    """The monogram as an image, `px` pixels wide."""
     font_file = TTFont(font_path)
     upm, cap = font_file["head"].unitsPerEm, font_file["OS/2"].sCapHeight
     size = px * supersample
-    scale = size / (cap / cap_ratio)
+    scale = size / (cap / CAP_RATIO)
     image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
-    radius = size * RADIUS_RATIO if rounded else 0
-    draw.rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=NIGHT)
+    draw.rounded_rectangle((0, 0, size - 1, size - 1), radius=size * RADIUS_RATIO, fill=NIGHT)
     font = ImageFont.truetype(str(font_path), size=round(upm * scale))
     left, _, right, _ = draw.textbbox((0, 0), "KP", font=font, anchor="ls")
     x = (size - (right - left)) / 2 - left
     baseline = (size + cap * scale) / 2
     draw.text((round(x), round(baseline)), "KP", font=font, fill=LIT, anchor="ls")
-    return image if supersample == 1 else image.resize((px, px), Image.LANCZOS)
+    return image.resize((px, px), Image.LANCZOS)
+
+
+def icon_svg():
+    paths = "".join(
+        "M" + "L".join(f"{x} {y}" for x, y in shape) + "Z" for shape in (ICON_STEM, ICON_LEG)
+    )
+    x, y, r = ICON_LIGHT
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ICON_GRID} {ICON_GRID}">'
+        f'<rect width="{ICON_GRID}" height="{ICON_GRID}" rx="{ICON_RADIUS}" fill="{NIGHT}"/>'
+        f'<path fill="{DAY}" d="{paths}"/><circle cx="{x}" cy="{y}" r="{r}" fill="{LIT}"/></svg>\n'
+    )
+
+
+def icon_raster(px, rounded=True, supersample=16):
+    k = px * supersample / ICON_GRID
+    image = Image.new("RGBA", (px * supersample,) * 2, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge = px * supersample - 1
+    draw.rounded_rectangle((0, 0, edge, edge), radius=ICON_RADIUS * k if rounded else 0, fill=NIGHT)
+    for shape in (ICON_STEM, ICON_LEG):
+        draw.polygon([(x * k, y * k) for x, y in shape], fill=DAY)
+    x, y, r = ICON_LIGHT
+    draw.ellipse([(x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k], fill=LIT)
+    return image.resize((px, px), Image.LANCZOS)
 
 
 def write(path, text):
@@ -132,11 +162,11 @@ def main():
     write(BRAND / "monogram.svg", svg(geo, LIT, NIGHT))
     write(BRAND / "monogram-ink.svg", svg(geo, INK))
     write(BRAND / "monogram-white.svg", svg(geo, WHITE))
-    write(APP / "icon.svg", svg(geo, LIT, NIGHT))
+    write(APP / "icon.svg", icon_svg())
 
     raster(bold, 512).save(BRAND / "monogram-512.png", optimize=True)
-    raster(bold, 180, rounded=False).convert("RGB").save(APP / "apple-icon.png", optimize=True)
-    icons = [raster(bold, 48), raster(bold, 32), raster(bold, 16, cap_ratio=0.58, supersample=1)]
+    icon_raster(180, rounded=False).convert("RGB").save(APP / "apple-icon.png", optimize=True)
+    icons = [icon_raster(px) for px in (48, 32, 16)]
     icons[0].save(APP / "favicon.ico", sizes=[(48, 48), (32, 32), (16, 16)], append_images=icons[1:])
 
     side = f"{geo['side']:.1f}".rstrip("0").rstrip(".")

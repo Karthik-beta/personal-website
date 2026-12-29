@@ -83,6 +83,7 @@ file fully before doing anything in this repo.
 | [0039](docs/decisions/0039-about-in-pictures.md)                 | Proposed: About told in four photos that turn into posters, from sunrise to sunrise; last line fits the visitor's time of day   |
 | [0040](docs/decisions/0040-search-and-link-previews.md)          | Proposed: search words from real job posts (both city spellings), fuller Person schema, bold link-preview images per page       |
 | [0041](docs/decisions/0041-versions-from-github.md)              | workclock and fiscalclock versions come from their latest stable GitHub release, on Open source and both case studies           |
+| [0042](docs/decisions/0042-favicon.md)                           | Proposed: favicon is a K whose raised arm is one yellow light; the header keeps the "KP" monogram                               |
 
 ## Conventions
 

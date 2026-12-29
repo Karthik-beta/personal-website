@@ -32,7 +32,7 @@ text that says what it shows.
 - Format: AVIF/WebP via `next/image`; the source file kept in `assets/photo/`.
 - Touch-ups (crop, light clean-up) in Canva. Background removal may not be available on Canva Free.
 - Provided 2026-10-27: `assets/photo/karthik-parameshwara-square.jpg` (see `assets/README.md`).
-- The favicon stays the monogram (decided 2026-10-27): a face is unrecognisable at 16 px.
+- The favicon is a letter, not the photo (decided 2026-10-27): a face is unrecognisable at 16 px.
 
 ## Project screenshots
 
@@ -63,12 +63,12 @@ text that says what it shows.
 - **In the nav it uses the text colour** (`ink` square, `paper` letters), not the accent (changed
   2026-10-27). With an accent square the header had two bright blocks, the monogram and the Resume
   button, pulling the eye away from the headline; now the Resume button is the nav's only accent.
-  The favicon keeps the accent version, and the shape still ties them together.
-- Used in: favicon, nav (24 px, next to the name).
-- **16 px version:** letters enlarged to 58% and rendered with font hinting so strokes snap to
-  pixels. At the standard proportions the "K" blurred at 16 px.
+- Used in: nav (24 px, next to the name).
 
 ## Favicon set
+
+A K whose raised arm is one yellow light, on the night square
+([ADR 0042](../decisions/0042-favicon.md)).
 
 | File                     | Size       | Notes                             |
 | ------------------------ | ---------- | --------------------------------- |
