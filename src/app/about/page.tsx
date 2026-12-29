@@ -50,7 +50,7 @@ export default function AboutPage() {
         <Work />
         <Container>
           <MarginGrid className="border-t border-rule pt-10">
-            <div className="grid max-w-[65ch] gap-6">
+            <div data-track-placement="about_contact" className="grid max-w-[65ch] gap-6">
               <CopyEmail email={site.email} />
               <AskAi copy={askAi.home} />
               <McpConnect />

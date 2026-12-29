@@ -47,6 +47,7 @@ export function SiteHeader() {
   return (
     <header
       ref={ref}
+      data-track-placement="header"
       onFocus={() => setHidden(false)}
       className={cn(
         "sticky top-0 z-40 border-b bg-paper transition-[translate,border-color] duration-200 ease-enter print:hidden",

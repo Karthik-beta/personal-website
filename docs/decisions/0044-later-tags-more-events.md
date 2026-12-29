@@ -25,7 +25,8 @@ Web Analytics loads as before: it is small, and it counts every visit.
 | `demo_use`     | A demo, a project in the home page's list or an About photo is pressed | `demo_pager`, `demo_database`, `demo_hours`, `demo_race`, `home_projects`, `about_hello`, `about_story`, `about_company`, `about_end`                                                                  |
 
 Every existing click event now also says which part of the page it came from, so the "Email me"
-buttons can be told apart. The home page's project links count as `case_study_open`.
+buttons can be told apart (`header`, `menu`, `footer`, `home_hero`, `home_contact`, `about_contact`,
+`resume` and so on). The home page's project links count as `case_study_open`.
 
 Nothing recorded says who a visitor is. `/privacy` now mentions parts of pages and buttons.
 
