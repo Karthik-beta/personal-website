@@ -51,7 +51,7 @@ export function LightBoard({ projects, latest }: { projects: BoardProject[]; lat
                   aria-label={`${light.title}. ${light.when}`}
                   title={light.title}
                   onClick={() => setPicked(light.id)}
-                  className="group grid size-10 cursor-pointer scroll-mt-24 place-items-center rounded-full"
+                  className="group grid size-10 cursor-pointer scroll-mt-56 place-items-center rounded-full md:scroll-mt-24"
                 >
                   <span
                     className={cn(
