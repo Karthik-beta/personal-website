@@ -18,13 +18,16 @@ type ClipProps = {
   height: number;
 };
 
+/** One clear pixel. With no poster at all, Chrome paints the player grey over the picture. */
+const clear = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
 /** Starts fetching a recording when a pointer or the keyboard reaches it, just before play. */
 const fetchSoon = (event: React.SyntheticEvent<HTMLVideoElement>) => {
   event.currentTarget.preload = "auto";
 };
 
 // No video downloads until someone reaches for it. The first picture is an image behind the
-// player rather than a `poster`: browsers fetch every poster at once, even far down the page and
+// player rather than its `poster`: browsers fetch every poster at once, even far down the page and
 // for the theme not in use, ahead of the photos on screen.
 function Video({
   source,
@@ -51,6 +54,7 @@ function Video({
         loop
         playsInline
         preload="none"
+        poster={clear}
         width={rest.width}
         height={rest.height}
         aria-label={rest.label}
