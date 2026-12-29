@@ -61,6 +61,8 @@ function Video({
         data-track-video={rest.id}
         onPointerEnter={fetchSoon}
         onFocus={fetchSoon}
+        // The clear poster is square; without this the player would be too.
+        style={{ aspectRatio: `${rest.width} / ${rest.height}` }}
         className="relative h-auto w-full"
       >
         <source src={source.webm} type='video/webm; codecs="av01.0.09M.08"' />
