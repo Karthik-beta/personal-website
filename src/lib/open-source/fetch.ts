@@ -87,9 +87,10 @@ export type OpenSourceData = {
 const userAgent = "karthik.nz (https://karthik.nz)";
 const timeout = () => AbortSignal.timeout(10_000);
 
+const bengaluruDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" });
+
 /** YYYY-MM-DD in Bengaluru. */
-export const bengaluruDate = (at: Date) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(at);
+export const bengaluruDate = (at: Date) => bengaluruDay.format(at);
 
 export const addDays = (date: string, days: number) => {
   const d = new Date(`${date}T00:00:00Z`);
