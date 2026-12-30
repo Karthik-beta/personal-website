@@ -23,36 +23,42 @@ export const hello = {
     title: "I made it twice as fast. Then I kept the slow one.",
     image: "Twice as fast.\nI kept the slow one.",
     message: "Hi Karthik, I’d like to talk about the slow one.",
-    more: [
-      "Blinkql is my SQL tool that runs DuckDB in the browser, on one thread. I built an 8-thread version on shared memory and measured both. Here is why it isn’t in the product.",
-      {
-        title: "Threads only help when the work splits",
-        text: "Summing 50 million rows in memory: 1,714 ms down to 796, about 2.2 times faster on 4 cores. Grouping them into a million groups: only 9% faster, because merging every thread’s hash table cost nearly all the time it saved. When one thread had to produce the rows, queries got 26 to 104% slower.",
-      },
-      {
-        title: "Parquet and JSON stopped loading",
-        text: "The threaded engine shares one memory between its workers. The Parquet and JSON extensions for that DuckDB version were built for memory that isn’t shared, so they couldn’t link. Parquet is Blinkql’s main format.",
-      },
-      {
-        title: "The extra threads couldn’t see the files",
-        text: "Local files are registered with the engine’s main worker, and only that worker can read them. A CSV of 100,000 rows worked. At a million rows, the first query failed.",
-      },
-      {
-        title: "It crashed, but not every time",
-        text: "Grouping into a million groups failed in 1 run of 13, and the page had to be reloaded. The same crash turned up in Chromium, Firefox and WebKit. On one thread, it never has.",
-      },
-      {
-        title: "What would change my mind",
-        text: "In December I checked a development build with DuckDB 2.0.1. Parquet and JSON loaded, and the other two problems didn’t show up, though 8 clean runs don’t rule out a crash that comes and goes. When there’s a stable release, I’ll measure again with real files.",
-      },
-    ],
-    links: [
-      {
-        label: "Every run, the method and its limits",
+    intro:
+      "Blinkql, my SQL tool, runs DuckDB in the browser on one thread. I built an 8-thread version and measured both. One query took less than half the time. It still isn’t in the product.",
+    chart: {
+      title: "Every run I measured, all 120",
+      kept: "One thread, kept",
+      rejected: "8 threads, rejected",
+      crashed: "Crashed",
+      method:
+        "Ten runs of each query on each engine, after three warm-ups, with the median at the right. The crash was in a warm-up. The two charts have different scales. Intel Core i5-8250U (4 cores), headless Chromium.",
+      link: {
+        label: "The method, the numbers and their limits",
         href: "https://github.com/Karthik-beta/Blinkql/wiki/P-08-Multithreaded-Engine",
       },
-      { label: "Blinkql case study", href: "/work/blinkql" },
-    ],
+    },
+    broke: {
+      title: "It also broke things",
+      items: [
+        {
+          title: "Parquet and JSON stopped loading",
+          text: "The 8-thread engine shares one memory between its workers. The Parquet and JSON extensions for that DuckDB version were built for memory that isn’t shared, so they couldn’t link. Parquet is Blinkql’s main format.",
+        },
+        {
+          title: "The extra threads couldn’t see files",
+          text: "Local files are registered with the engine’s main worker, and only that worker can read them. A CSV of 100,000 rows worked. At a million rows, the first query failed.",
+        },
+        {
+          title: "It crashed, but not every time",
+          text: "Grouping into a million groups failed in 1 run of 13, and the page had to be reloaded. The same crash turned up in Chromium, Firefox and WebKit. On one thread, it never has.",
+        },
+      ],
+    },
+    next: {
+      title: "What would change my mind",
+      text: "In December I checked a development build with DuckDB 2.0.1. Parquet and JSON loaded, and the other two problems didn’t show up, though 8 clean runs don’t rule out a crash that comes and goes. When there’s a stable release, I’ll measure again with real files.",
+      link: { label: "Blinkql case study", href: "/work/blinkql" },
+    },
   },
   footnotes: {
     placement: "hello_footnotes",
@@ -125,5 +131,62 @@ export const footnotes = [
     claim: "30+ customer deployments at 2 companies.",
     note: "Where the code is private, it says so.",
     link: { label: "Read the resume", href: site.resume },
+  },
+];
+
+/** Every measured run in milliseconds, from the Evidence table of Blinkql's P-08 write-up. */
+export const threadRuns = [
+  {
+    title: "When the work splits, threads win",
+    seconds: 4.7,
+    ticks: [0, 1, 2, 3, 4],
+    text: "Here 50 million rows are already in memory, and each thread takes a share. The sum is 2.2 times faster. A million groups gain only 9%, because merging every thread’s hash table costs nearly all the time it saves.",
+    queries: [
+      {
+        name: "Sum",
+        medians: [1714, 796],
+        kept: [1723, 1705, 1689, 1727, 1680, 1650, 1804, 1692, 1723, 2536],
+        rejected: [659, 616, 674, 821, 678, 771, 1120, 1034, 973, 1087],
+      },
+      {
+        name: "Group into 1,000",
+        medians: [1939, 875],
+        kept: [2455, 2879, 1945, 1876, 1983, 2036, 1932, 1820, 1909, 1897],
+        rejected: [1067, 812, 826, 790, 872, 889, 1182, 816, 946, 878],
+      },
+      {
+        name: "Group into a million",
+        medians: [3839, 3489],
+        kept: [3849, 3927, 3982, 3744, 3828, 3810, 3810, 4395, 4019, 3765],
+        rejected: [3528, 4276, 3715, 3880, 3349, 3736, 3419, 3337, 3449, 3133],
+      },
+    ],
+  },
+  {
+    title: "When it doesn’t, they lose",
+    seconds: 13,
+    ticks: [0, 3, 6, 9, 12],
+    text: "Here the rows are generated during the query, and only one thread can do that. The others have nothing to read and add coordination. Every query got slower, by 26 to 104%.",
+    queries: [
+      {
+        name: "Sum",
+        medians: [6506, 8628],
+        kept: [5802, 6127, 5675, 5712, 6174, 8663, 6838, 8818, 10730, 7463],
+        rejected: [9152, 10005, 8105, 8453, 8574, 12424, 8728, 8121, 7847, 8683],
+      },
+      {
+        name: "Group into 1,000",
+        medians: [2053, 2584],
+        kept: [2244, 1823, 2685, 2129, 1978, 2172, 1854, 2488, 1890, 1976],
+        rejected: [6753, 7434, 2451, 2366, 2079, 2467, 2107, 2701, 3789, 2888],
+      },
+      {
+        name: "Group into a million",
+        medians: [3717, 7595],
+        kept: [9082, 3575, 3672, 3728, 3583, 3874, 3723, 3792, 3579, 3711],
+        rejected: [7137, 8633, 7668, 6397, 9092, 6947, 11626, 5870, 11317, 7521],
+        crashed: true,
+      },
+    ],
   },
 ];
