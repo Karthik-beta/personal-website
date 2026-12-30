@@ -155,10 +155,13 @@ export async function getNotes(): Promise<Note[]> {
     cacheLife(notesLife);
     return notes;
   } catch (error) {
-    // Never GitHub's text, only our own message. Cached briefly, so the next try comes soon.
+    // Never GitHub's text, only our own message.
     console.error(`[notes] could not read the notes repo: ${(error as Error).message}`);
+    // An empty list would be cached, and every note would answer 404. An error isn't cached: pages
+    // that exist stay as they are, and a build stops instead of going live without its notes.
+    if (!lastGood) throw error;
     cacheLife("minutes");
-    return lastGood ?? [];
+    return lastGood;
   }
 }
 

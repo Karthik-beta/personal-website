@@ -448,8 +448,11 @@ export async function allAgentDocs(): Promise<AgentDoc[]> {
 export const markdownPath = (doc: AgentDoc) => `${doc.path === "/" ? "/index" : doc.path}.md`;
 
 /** The doc for a Markdown route's segments: ["index"], ["resume"], ["work", "aria"]. */
-export const findAgentDoc = async (segments: string[]) =>
-  (await allAgentDocs()).find((doc) => markdownPath(doc) === `/${segments.join("/")}.md`);
+export const findAgentDoc = async (segments: string[]) => {
+  const wanted = (doc: AgentDoc) => markdownPath(doc) === `/${segments.join("/")}.md`;
+  // Only a note needs the notes list, so the other pages don't depend on GitHub.
+  return agentDocs.find(wanted) ?? (await allAgentDocs()).find(wanted);
+};
 
 export const markdownHeaders = (doc: AgentDoc) => ({
   "Content-Type": "text/markdown; charset=utf-8",

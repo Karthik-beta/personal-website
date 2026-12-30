@@ -20,6 +20,7 @@ export function verifySignature(body: string, header: string | null, secret: str
 
 type PushPayload = {
   ref?: string;
+  forced?: boolean;
   repository?: { full_name?: string };
   commits?: { added?: string[]; modified?: string[]; removed?: string[] }[];
 };
@@ -76,5 +77,8 @@ export function checkWebhook({
         : /^images\/([a-z0-9]+(?:-[a-z0-9]+)*)\/[^/]+$/.exec(file)?.[1],
     )
     .filter((slug): slug is string => Boolean(slug));
+  // With no files listed, or after a force push, the payload may not show what changed.
+  if (files.length > 0 && changed.length === 0 && !payload.forced)
+    return { status: 202, reason: "ignored: no note changed" };
   return { status: 200, reason: "refresh", changed: [...new Set(changed)] };
 }

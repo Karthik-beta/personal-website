@@ -1,14 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { caseStudies, type Slug } from "@/content/case-studies";
-import {
-  agentDocs,
-  allAgentDocs,
-  markdownPath,
-  noteDoc,
-  profileMarkdown,
-  type AgentDoc,
-} from "@/lib/agent-docs";
+import { agentDocs, markdownPath, noteDoc, profileMarkdown, type AgentDoc } from "@/lib/agent-docs";
 import { bengaluruTime } from "@/lib/bengaluru-time";
 import { formatNoteDate, getNotes } from "@/lib/notes";
 import { site } from "@/lib/site";
@@ -31,7 +24,13 @@ const text = (markdown: string) => ({ content: [{ type: "text" as const, text: m
 
 export async function createMcpServer() {
   // Published notes only (ADR 0033), from the cached list: drafts never reach agents.
-  const notes = await getNotes();
+  // If they can't be read, only the notes tools fail; everything else still answers.
+  const published = await getNotes().catch(() => null);
+  const notes = () => {
+    if (!published)
+      throw new Error("The notes can't be read right now. Try again in a few minutes.");
+    return published;
+  };
   const server = new McpServer(
     { name: "karthik-nz", title: site.name, version: listing.version, websiteUrl: site.url },
     {
@@ -118,9 +117,9 @@ export async function createMcpServer() {
     },
     () =>
       text(
-        notes.length === 0
+        notes().length === 0
           ? "No notes yet.\n"
-          : notes
+          : notes()
               .map(
                 (note) =>
                   `- **${note.title}** (slug: ${note.slug}, ${formatNoteDate(note.publishedAt!)}): ${note.summary} ${site.url}/notes/${note.slug}`,
@@ -138,7 +137,7 @@ export async function createMcpServer() {
       annotations: readOnly,
     },
     async ({ slug }) => {
-      const note = notes.find((item) => item.slug === slug);
+      const note = notes().find((item) => item.slug === slug);
       if (!note) return { ...text(`No published note with the slug ${slug}.\n`), isError: true };
       return text(await noteDoc(note).markdown());
     },
@@ -172,7 +171,7 @@ export async function createMcpServer() {
     },
   );
 
-  for (const item of await allAgentDocs()) {
+  for (const item of [...agentDocs, ...(published ?? []).map(noteDoc)]) {
     const uri = `${site.url}${markdownPath(item)}`;
     server.registerResource(
       markdownPath(item).slice(1, -3),

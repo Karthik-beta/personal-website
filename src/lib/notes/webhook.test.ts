@@ -52,6 +52,19 @@ describe("checkWebhook", () => {
     });
     expect(deliver(body, sign(body))).toMatchObject({ changed: ["first-note"] });
   });
+  test("a push that touches no note is ignored with 202", () => {
+    const body = push({ commits: [{ modified: ["README.md"] }] });
+    expect(deliver(body, sign(body)).status).toBe(202);
+  });
+  test("a push that may hide changes still refreshes", () => {
+    for (const hidden of [
+      { commits: [] },
+      { forced: true, commits: [{ modified: ["README.md"] }] },
+    ]) {
+      const body = push(hidden);
+      expect(deliver(body, sign(body))).toMatchObject({ reason: "refresh", changed: [] });
+    }
+  });
   test("a bad or missing signature is 401", () => {
     const body = push();
     expect(deliver(body, sign(body, "wrong")).status).toBe(401);

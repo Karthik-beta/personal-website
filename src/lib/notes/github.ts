@@ -28,7 +28,12 @@ export function isSafeRef(ref: string): boolean {
 
 type Options = { token: string; repo: string; ref: string };
 
-async function github(path: string, { token }: Options, accept: string) {
+async function github(
+  path: string,
+  { token }: Options,
+  accept: string,
+  cache: RequestCache = "no-store",
+) {
   const res = await fetch(`https://api.github.com${path}`, {
     headers: {
       Accept: accept,
@@ -36,7 +41,7 @@ async function github(path: string, { token }: Options, accept: string) {
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "karthik.nz notes",
     },
-    cache: "no-store",
+    cache,
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok)
@@ -73,13 +78,18 @@ export async function fetchRepoTree(options: Options): Promise<RepoFile[]> {
     .map((entry) => ({ path: entry.path, size: entry.size ?? 0, sha: entry.sha }));
 }
 
-/** One file's bytes, by its blob sha (which never changes for the same bytes). */
+/**
+ * One file's bytes, by its blob sha. A sha always means the same bytes, so Next keeps the answer for
+ * good, across servers and deploys: "use cache" alone lives in one server's memory, and every new
+ * server downloading every file used up GitHub's hourly limit.
+ */
 export async function fetchBlob(options: Options, sha: string): Promise<Uint8Array> {
   if (!/^[0-9a-f]{40}$/.test(sha)) throw new NotesSourceError("bad blob sha");
   const res = await github(
     `/repos/${options.repo}/git/blobs/${sha}`,
     options,
     "application/vnd.github.raw+json",
+    "force-cache",
   );
   return new Uint8Array(await res.arrayBuffer());
 }

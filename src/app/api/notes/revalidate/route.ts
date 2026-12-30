@@ -28,6 +28,11 @@ export async function POST(request: Request) {
   }
   const { changed } = result;
 
+  // Read the new notes before clearing the old ones: if GitHub can't be read now, the site keeps what
+  // it has, and the push can be delivered again from the repo's webhook settings.
+  const onMain = await getDraftNotes("main").catch(() => null);
+  if (!onMain) return Response.json({ ok: false, reason: "GitHub can't be read" }, { status: 503 });
+
   // The published slugs before this push, from the cache it is about to clear. A removal is
   // announced only for one of these, so a deleted or broken draft's slug never leaves the site.
   const wasPublished = new Set((await getNotes()).map((note) => note.slug));
@@ -39,7 +44,6 @@ export async function POST(request: Request) {
   // After the response: tell IndexNow which URLs changed. A failure here never fails the webhook.
   after(async () => {
     try {
-      const onMain = await getDraftNotes("main");
       const published = new Set(onMain.filter((n) => n.status === "published").map((n) => n.slug));
       // Changed notes that are published now or were before (so search engines drop or update
       // them). A slug that was never published is never announced.
