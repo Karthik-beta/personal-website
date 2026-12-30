@@ -56,9 +56,16 @@ export function HelloPage({ ad, children }: { ad: HelloKey; children: React.Reac
           </ButtonLink>
         </div>
         <div className="mt-12 grid max-w-[33rem] gap-4 lg:col-span-2 lg:mt-20">
-          {more.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
+          {more.map((part) =>
+            typeof part === "string" ? (
+              <p key={part}>{part}</p>
+            ) : (
+              <section key={part.title} className="mt-4 grid gap-2">
+                <h2 className="text-xl font-medium tight-heading">{part.title}</h2>
+                <p>{part.text}</p>
+              </section>
+            ),
+          )}
           {links.map((link) => (
             <p key={link.href}>
               <TextLink href={link.href}>{link.label}</TextLink>

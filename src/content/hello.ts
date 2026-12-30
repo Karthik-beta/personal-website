@@ -24,12 +24,31 @@ export const hello = {
     image: "Twice as fast.\nI kept the slow one.",
     message: "Hi Karthik, I’d like to talk about the slow one.",
     more: [
-      "Blinkql is my SQL tool that runs in the browser. With 8 threads, one query fell from 1,714 to 796 ms.",
-      "Other queries got 26 to 104% slower, 1 run in 13 failed, and Parquet and JSON files wouldn’t load. The faster number was real. It still wasn’t the better tool.",
+      "Blinkql is my SQL tool that runs DuckDB in the browser, on one thread. I built an 8-thread version on shared memory and measured both. Here is why it isn’t in the product.",
+      {
+        title: "Threads only help when the work splits",
+        text: "Summing 50 million rows in memory: 1,714 ms down to 796, about 2.2 times faster on 4 cores. Grouping them into a million groups: only 9% faster, because merging every thread’s hash table cost nearly all the time it saved. When one thread had to produce the rows, queries got 26 to 104% slower.",
+      },
+      {
+        title: "Parquet and JSON stopped loading",
+        text: "The threaded engine shares one memory between its workers. The Parquet and JSON extensions for that DuckDB version were built for memory that isn’t shared, so they couldn’t link. Parquet is Blinkql’s main format.",
+      },
+      {
+        title: "The extra threads couldn’t see the files",
+        text: "Local files are registered with the engine’s main worker, and only that worker can read them. A CSV of 100,000 rows worked. At a million rows, the first query failed.",
+      },
+      {
+        title: "It crashed, but not every time",
+        text: "Grouping into a million groups failed in 1 run of 13, and the page had to be reloaded. The same crash turned up in Chromium, Firefox and WebKit. On one thread, it never has.",
+      },
+      {
+        title: "What would change my mind",
+        text: "In December I checked a development build with DuckDB 2.0.1. Parquet and JSON loaded, and the other two problems didn’t show up, though 8 clean runs don’t rule out a crash that comes and goes. When there’s a stable release, I’ll measure again with real files.",
+      },
     ],
     links: [
       {
-        label: "Read the full experiment",
+        label: "Every run, the method and its limits",
         href: "https://github.com/Karthik-beta/Blinkql/wiki/P-08-Multithreaded-Engine",
       },
       { label: "Blinkql case study", href: "/work/blinkql" },
