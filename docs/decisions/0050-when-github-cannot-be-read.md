@@ -1,6 +1,6 @@
 # 0050: When GitHub can't be read
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-30
 - Changes: [0033](0033-notes-from-a-github-repo.md) (notes), [0017](0017-open-source-page.md) (cached data)
 
