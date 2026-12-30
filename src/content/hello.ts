@@ -93,7 +93,7 @@ export const hello = {
     image: "My resume\nhas footnotes.",
     message: "Hi Karthik, I read the footnotes. I’m hiring for:",
     more: [
-      "Every line on it is written to be checked. Most have a note beside them that links to the code, the numbers or a live demo. Where client code is private, the note says so.",
+      "It has notes in the margin that link to the code, the case studies or a live demo. Where client code is private, the note says so.",
     ],
   },
 } as const;
