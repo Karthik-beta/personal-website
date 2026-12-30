@@ -91,6 +91,7 @@ file fully before doing anything in this repo.
 | [0047](docs/decisions/0047-pictures-and-fetching-ahead.md)       | AVIF first, six sizes, pictures come into focus from a tiny blurred copy; case studies fetched ahead too                        |
 | [0048](docs/decisions/0048-seamless-project-zoom.md)             | The project zoom never stops: pictures close up tile by tile, picks go on from what is on screen                                |
 | [0049](docs/decisions/0049-pages-ready-after-a-build.md)         | Mumbai's cache is filled after every build; a light and an opening view show while a page is on its way                         |
+| [0050](docs/decisions/0050-when-github-cannot-be-read.md)        | Proposed: each note file is downloaded once; a GitHub failure keeps the old pages and stops a build, never an empty list        |
 
 ## Conventions
 
