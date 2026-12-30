@@ -35,9 +35,10 @@ export function Footnotes() {
       <ol role="list" className="mt-6 grid gap-8 lg:gap-0">
         {cuts.map(({ name, role, when, lines, notes }, i) => (
           <li key={name} className="group grid gap-4 lg:grid-cols-[1fr_22rem] lg:gap-0">
+            {/* -mb-px: fractional heights would let the page show between two pieces of the paper. */}
             <div
               data-theme="light"
-              className="rounded-band bg-surface p-5 text-ink sm:p-8 lg:rounded-none lg:px-12 lg:group-first:rounded-t-band lg:group-first:pt-12 lg:group-last:rounded-b-band lg:group-last:pb-12"
+              className="rounded-band bg-surface p-5 text-ink sm:p-8 lg:-mb-px lg:rounded-none lg:px-12 lg:group-first:rounded-t-band lg:group-first:pt-12 lg:group-last:rounded-b-band lg:group-last:pb-12"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-6">
                 <h3 className="font-semibold">
