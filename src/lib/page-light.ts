@@ -6,6 +6,7 @@
 export const pageLight = {
   "/": { night: "" },
   "/open-source": { night: "" },
+  "/hello/bugs": { night: "" },
   "/about": { hour: "dawn" },
 } as const;
 
