@@ -24,6 +24,21 @@ export async function GET() {
           opened: pr.opened,
           url: pr.url,
         })),
+        // An issue Karthik also fixed is kept on its pull request, but it is an issue all the same.
+        ...pullRequests.flatMap(({ report, state }) =>
+          report
+            ? [
+                {
+                  project: repo,
+                  kind: "issue",
+                  title: report.title,
+                  status: state === "merged" ? "fixed" : "open",
+                  opened: report.filed,
+                  url: report.url,
+                },
+              ]
+            : [],
+        ),
         ...reports.map((report) => ({
           project: repo,
           kind: "issue",

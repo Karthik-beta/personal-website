@@ -16,21 +16,21 @@ export default function Privacy() {
   return (
     <main id="content" className="py-16 lg:py-24">
       <Container>
-        <MarginGrid margin="Updated 29 Dec 2026">
+        <MarginGrid margin="Updated 30 Dec 2026">
           <div className="grid max-w-[65ch] gap-4">
             <h1 className="text-3xl font-medium tight-heading">Privacy</h1>
             <p className="text-lg">
               I use three analytics tools to learn which pages and projects people find useful, and
               which posts and ads bring them here, so I can keep improving the site. I never sell
-              this data.
+              this data. Google Tag Manager loads the first two, a few seconds after the page.
             </p>
 
             <h2 className="mt-6 text-xl font-medium tight-heading">Google Analytics</h2>
             <p>
-              Google Analytics uses a small cookie to count returning visits. It shows me things
-              like which pages and parts of pages get read, which links and buttons get pressed, and
-              roughly where visitors are (country or city). It doesn&rsquo;t tell me who you are.
-              Google doesn&rsquo;t keep IP addresses, and the data is deleted after two months.
+              Google Analytics uses cookies to count returning visits. It shows me things like which
+              pages and parts of pages get read, which links and buttons get pressed, and roughly
+              where visitors are (country or city). It doesn&rsquo;t tell me who you are. Google
+              doesn&rsquo;t keep IP addresses, and the data is deleted after two months.
             </p>
             <p>
               If you&rsquo;d rather not be counted, a content blocker or Google&rsquo;s{" "}
@@ -54,6 +54,13 @@ export default function Privacy() {
 
             <h2 className="mt-6 text-xl font-medium tight-heading">Cloudflare Web Analytics</h2>
             <p>Cloudflare only counts visits and checks how fast pages load. It uses no cookies.</p>
+
+            <h2 className="mt-6 text-xl font-medium tight-heading">Kept in your browser</h2>
+            <p>
+              If you pick the light or dark theme, your browser remembers it. If you find your own
+              light on the home page&rsquo;s Earth, your browser remembers roughly where it is,
+              guessed from your time zone. Neither is ever sent to me.
+            </p>
 
             <h2 className="mt-6 text-xl font-medium tight-heading">Email</h2>
             <p>

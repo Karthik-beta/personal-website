@@ -194,7 +194,7 @@ export const home = {
 
   work: {
     title: "Selected work",
-    intro: "The first four have full case studies: the problem, what I did, and how it turned out.",
+    intro: "The first five have full case studies: the problem, what I did, and how it turned out.",
     /** In playing order. `film` is a key of src/content/films.ts. */
     films: [
       {
@@ -279,6 +279,19 @@ export const home = {
           { href: "/work/workclock", label: "Read the case study" },
           { href: "https://workclock.karthik.nz/docs/", label: "Read the docs" },
           { href: gh("workclock"), label: "Code on GitHub" },
+        ],
+      },
+      {
+        title: "fiscalclock",
+        href: "/work/fiscalclock",
+        years: "2026",
+        summary:
+          "A fiscal calendar engine: describe a fiscal calendar as JSON, and get the fiscal year, quarter, period and week of any date, with the same answers in Rust, Python and JavaScript.",
+        stack: ["Rust", "Python (PyO3)", "WebAssembly", "TypeScript"],
+        links: [
+          { href: "/work/fiscalclock", label: "Read the case study" },
+          { href: "https://fiscalclock.karthik.nz/", label: "Read the docs" },
+          { href: gh("fiscalclock"), label: "Code on GitHub" },
         ],
       },
       {
