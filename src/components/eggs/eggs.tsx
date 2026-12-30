@@ -3,6 +3,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { eggs } from "@/content/eggs";
 import { onHold } from "@/lib/eggs/hold";
+import { eggFor } from "@/lib/eggs/words";
 import { orNothing } from "@/lib/or-nothing";
 import { track } from "@/lib/track";
 
@@ -15,8 +16,10 @@ const found = {
 };
 type Egg = keyof typeof found;
 
-/** Typed anywhere outside a text box. `me` is answered by the hero's Earth (globe.tsx). */
-const words = { break: "break", torch: "torch", select: "query", me: "you" } as const;
+/** Whether something was pressed in `selector`. The target can also be the document itself. */
+const within = (event: Event, selector: string) =>
+  event.target instanceof Element && event.target.closest(selector) !== null;
+
 /** Hides the selected words without touching the page itself, or returns false. */
 function erase() {
   const selection = getSelection();
@@ -45,8 +48,7 @@ export function Eggs() {
 
     function onKey(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const target = event.target as Element;
-      if (target.closest("input, textarea, select, [contenteditable], dialog")) return;
+      if (within(event, "input, textarea, select, [contenteditable], dialog")) return;
       if (event.key === "Delete" || event.key === "Backspace") {
         if (!erase()) return;
         track("demo_use", { placement: "egg_erase" });
@@ -69,26 +71,24 @@ export function Eggs() {
         return;
       }
       typed.current = typed.current.slice(-12);
-      const last = typed.current.toLowerCase();
-      const word = (Object.keys(words) as (keyof typeof words)[]).find((w) => last.endsWith(w));
-      if (!word) return;
-      typed.current = typed.current.slice(-word.length);
-      const name = words[word];
-      if (name === "you") window.dispatchEvent(new Event("egg:you"));
-      else open(name);
+      const found = eggFor(typed.current);
+      if (!found) return;
+      typed.current = typed.current.slice(-found.word.length);
+      if (found.egg === "you") window.dispatchEvent(new Event("egg:you"));
+      else open(found.egg);
     }
 
     function onPress(event: PointerEvent) {
-      if (egg || !(event.target as Element).closest("[data-egg=torch]")) return;
+      if (egg || !within(event, "[data-egg=torch]")) return;
       onHold(event, () => open("torch"));
     }
     // A long press on a phone would open the link's own menu instead.
     function onMenu(event: MouseEvent) {
       const touch = (event as PointerEvent).pointerType === "touch";
-      if (touch && (event.target as Element).closest("[data-egg]")) event.preventDefault();
+      if (touch && within(event, "[data-egg]")) event.preventDefault();
     }
     function onClick(event: MouseEvent) {
-      if ((event.target as Element).closest("[data-egg=break]")) open("break");
+      if (within(event, "[data-egg=break]")) open("break");
     }
 
     window.addEventListener("keydown", onKey);

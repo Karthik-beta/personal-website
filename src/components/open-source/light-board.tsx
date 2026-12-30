@@ -20,7 +20,7 @@ export function LightBoard({ projects, latest }: { projects: BoardProject[]; lat
   // A light on the home page links to the same light here.
   const linked = useSyncExternalStore(
     subscribe,
-    () => decodeURIComponent(window.location.hash.slice(1)),
+    () => window.location.hash.slice(1),
     () => "",
   );
   const all = projects.flatMap((project) =>

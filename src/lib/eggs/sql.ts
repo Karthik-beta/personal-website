@@ -14,14 +14,18 @@ const writes = /^\s*(drop|delete|update|insert|alter|truncate|create)\b/i;
 const compare = (a: Value, b: Value) =>
   a === b ? 0 : a === null ? 1 : b === null ? -1 : a < b ? -1 : 1;
 
+// An empty value sorts last, but is neither more nor less than anything.
+const order = (test: (difference: number) => boolean) => (a: Value, b: Value) =>
+  a !== null && b !== null && test(compare(a, b));
+
 const tests: Record<string, (a: Value, b: Value) => boolean> = {
   "=": (a, b) => a === b,
   "!=": (a, b) => a !== b,
   "<>": (a, b) => a !== b,
-  "<": (a, b) => compare(a, b) < 0,
-  ">": (a, b) => compare(a, b) > 0,
-  "<=": (a, b) => compare(a, b) <= 0,
-  ">=": (a, b) => compare(a, b) >= 0,
+  "<": order((d) => d < 0),
+  ">": order((d) => d > 0),
+  "<=": order((d) => d <= 0),
+  ">=": order((d) => d >= 0),
   like: (a, b) =>
     new RegExp(
       `^${String(b)

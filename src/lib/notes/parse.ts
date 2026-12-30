@@ -296,7 +296,7 @@ export const escapeHtml = (text: string) =>
 /** http(s), mailto and site-relative links only; anything else (javascript:, data:) is dropped. */
 export function safeHref(href: string): string | null {
   const value = href.trim();
-  if (/^\/(?!\/)/.test(value) || value.startsWith("#")) return value;
+  if (/^\/(?![/\\])/.test(value) || value.startsWith("#")) return value;
   try {
     const url = new URL(value);
     return ["http:", "https:", "mailto:"].includes(url.protocol) ? url.href : null;
@@ -440,7 +440,8 @@ function loneImage(token: Token): Tokens.Image | null {
 
 function calloutHtml(kind: "note" | "warning", inner: string) {
   const label = kind === "note" ? "Note" : "Warning";
-  return `<div class="note-callout" data-kind="${kind}" role="note"><p class="note-callout-label">${label}</p>${inner}</div>\n`;
+  // An <aside>, which nothing inside a callout can be, so feedBody() can tell where it ends.
+  return `<aside class="note-callout" data-kind="${kind}" role="note"><p class="note-callout-label">${label}</p>${inner}</aside>\n`;
 }
 
 /**
@@ -625,7 +626,7 @@ export function feedBody(slug: string, blocks: Block[], hero?: NoteImage): strin
         case "html":
           return absolute(
             block.html.replace(
-              /<div class="note-callout" data-kind="(\w+)" role="note"><p class="note-callout-label">(\w+)<\/p>([\s\S]*?)<\/div>\n/g,
+              /<aside class="note-callout" data-kind="(\w+)" role="note"><p class="note-callout-label">(\w+)<\/p>([\s\S]*?)<\/aside>\n/g,
               (_, _kind: string, label: string, inner: string) =>
                 `<blockquote><p><strong>${label}</strong></p>${inner}</blockquote>\n`,
             ),

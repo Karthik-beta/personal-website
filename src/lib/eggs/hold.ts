@@ -12,11 +12,11 @@ export function onHold(event: PointerEvent, done: () => void) {
       click.stopPropagation();
     };
     window.addEventListener("click", drop, { capture: true, once: true });
-    window.addEventListener(
-      "pointerup",
-      () => setTimeout(() => window.removeEventListener("click", drop, { capture: true })),
-      { once: true },
-    );
+    // A press the browser takes over (to scroll, say) ends in pointercancel, with no click to drop.
+    const over = () =>
+      setTimeout(() => window.removeEventListener("click", drop, { capture: true }));
+    window.addEventListener("pointerup", over, { once: true });
+    window.addEventListener("pointercancel", over, { once: true });
     done();
   }, HOLD);
   signal.addEventListener("abort", () => clearTimeout(timer));

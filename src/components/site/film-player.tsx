@@ -52,14 +52,23 @@ export function FilmPlayer({
   const held = useRef(false);
   const start = useRef({ sound, picked });
   const [state, setState] = useState<"still" | "silent" | "sound">("still");
+  /** The visitor pressed play and the film couldn't load. */
+  const [failed, setFailed] = useState(false);
+  const pressed = useRef(false);
+
+  const lost = () => {
+    opened.current = null; // A press opens it again.
+    setState("still");
+    setFailed(pressed.current);
+  };
 
   const open = async () => {
     if (!video.current || !abort.current) return;
-    opened.current ??= openFilm(video.current, film.slug, abort.current.signal);
+    opened.current ??= openFilm(video.current, film.slug, abort.current.signal, lost);
     try {
       await opened.current;
     } catch {
-      opened.current = null; // The library didn't load: a press tries again.
+      lost();
     }
   };
 
@@ -68,6 +77,8 @@ export function FilmPlayer({
     if (!element) return;
     // Connecting the stream cancels a play that has already been asked for.
     await open();
+    // Paused, or gone from the page, while it was opening.
+    if (!opened.current || abort.current?.signal.aborted || (!loud && held.current)) return;
     element.muted = !loud;
     try {
       await element.play();
@@ -114,6 +125,9 @@ export function FilmPlayer({
   }, []);
 
   const pressLight = () => {
+    held.current = false;
+    pressed.current = true;
+    setFailed(false);
     if (video.current) video.current.currentTime = 0;
     track("video_play", { video: `film-${film.slug}` });
     onSound?.();
@@ -162,6 +176,13 @@ export function FilmPlayer({
           <Play aria-hidden size={28} strokeWidth={2} fill="currentColor" className="ml-1" />
         </button>
       )}
+      <p
+        role="status"
+        data-theme="dark"
+        className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] rounded-control bg-paper px-4 py-2 text-sm text-ink empty:sr-only md:top-5 md:left-5"
+      >
+        {failed && "The film didn’t load. Check your connection, then press play again."}
+      </p>
       {/* In the top corner while it plays: the films put their own words lower down. */}
       {state === "silent" && (
         <div className="absolute top-3 right-3 flex gap-2 md:top-5 md:right-5">

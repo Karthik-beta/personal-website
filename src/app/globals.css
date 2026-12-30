@@ -597,10 +597,11 @@
   }
 }
 
-/* Full blocks reach the screen's edges on phones. Outside the layer, so they win over the
-   Figure's border and radius utilities. */
+/* Full blocks reach the screen's edges on phones, by undoing the Container's gutters: 50vw would
+   count a scrollbar's width too, and the page would scroll sideways. Outside the layer, so they win
+   over the Figure's border and radius utilities. */
 .note-flow > [data-span="full"] {
-  margin-inline: calc(50% - 50vw);
+  margin-inline: --spacing(-5);
 }
 .note-flow > [data-span="full"] img {
   border-inline-width: 0;
@@ -608,6 +609,11 @@
 }
 .note-flow > [data-span="full"] figcaption {
   padding-inline: --spacing(4);
+}
+@media (width >= 40rem) {
+  .note-flow > [data-span="full"] {
+    margin-inline: --spacing(-8);
+  }
 }
 @media (width >= 48rem) {
   .note-flow > [data-span="full"] {

@@ -280,6 +280,8 @@ describe("Markdown", () => {
   test("safeHref", () => {
     expect(safeHref("mailto:a@b.c")).toBe("mailto:a@b.c");
     expect(safeHref("//evil.example")).toBeNull();
+    // Browsers read a backslash as a slash.
+    expect(safeHref("/\\evil.example")).toBeNull();
     expect(safeHref(" JavaScript:alert(1)")).toBeNull();
   });
 });
@@ -391,7 +393,7 @@ describe("building blocks (ADR 0035)", () => {
     );
     expect(result[0]).toEqual({
       kind: "html",
-      html: '<div class="note-callout" data-kind="note" role="note"><p class="note-callout-label">Note</p><p>Mind the <em>time zone</em>.</p>\n</div>\n<div class="note-callout" data-kind="warning" role="note"><p class="note-callout-label">Warning</p><p>Not for production.</p>\n</div>\n',
+      html: '<aside class="note-callout" data-kind="note" role="note"><p class="note-callout-label">Note</p><p>Mind the <em>time zone</em>.</p>\n</aside>\n<aside class="note-callout" data-kind="warning" role="note"><p class="note-callout-label">Warning</p><p>Not for production.</p>\n</aside>\n',
     });
     expect(result[1]).toEqual({ kind: "aside", html: "<p>In the margin.</p>\n" });
     expect(result[2]).toEqual({

@@ -56,7 +56,8 @@ export async function POST(request: Request) {
       // Render the changed pages now, so the first reader after a merge gets a cached page
       // instead of waiting for a cold render. Runs in Mumbai (vercel.json), so it fills the cache
       // there. Runs no client code, so it's never a visit.
-      await fillEdgeCache(urls.map((url) => new URL(url).pathname));
+      const { failed } = await fillEdgeCache(urls.map((url) => new URL(url).pathname));
+      if (failed.length > 0) console.warn(`[notes] not warmed: ${failed.join(", ")}`);
       const status = await pingIndexNow(urls);
       console.log(`[notes] IndexNow answered ${status} for ${urls.length} URLs`);
     } catch (error) {

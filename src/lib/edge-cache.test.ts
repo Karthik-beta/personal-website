@@ -14,6 +14,8 @@ test("asks for the same parts of a page as the browser does", () => {
   expect(parts("/work/aria")).toEqual([undefined, "/_tree", "/work/aria/__PAGE__"]);
   expect(parts("/notes")).toEqual([undefined, "/_tree", "/notes/__PAGE__"]);
   expect(parts("/notes/a-note")).toEqual([undefined, "/_tree", "/notes/$d$slug/__PAGE__"]);
+  // A file, not a page: no link fetches parts of it.
+  expect(parts("/notes/feed.xml")).toEqual([undefined]);
 });
 
 test("finds each file of a page once", () => {

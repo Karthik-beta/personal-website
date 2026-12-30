@@ -137,3 +137,10 @@ class DOMParserLike {
     this.ok = ok && stack.length === 0;
   }
 }
+
+test("a table inside a callout stays inside its blockquote", () => {
+  const html = feedHtml("x", "```note\n| a | b |\n|---|---|\n| 1 | 2 |\n\nAfter.\n```\n");
+  expect(html).toStartWith("<blockquote><p><strong>Note</strong></p>");
+  expect(html).toEndWith("<p>After.</p>\n</blockquote>\n");
+  expect(html.match(/<div/g)?.length).toBe(html.match(/<\/div>/g)?.length);
+});

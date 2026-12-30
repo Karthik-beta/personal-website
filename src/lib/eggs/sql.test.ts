@@ -66,3 +66,8 @@ test("says what is wrong in plain words", () => {
   expect(says("select title from prs join x")).toContain("lost at join");
   expect(says("select title from prs where title = 'open")).toContain("can’t read");
 });
+
+test("an empty value is never more or less than a number", () => {
+  expect(titles("select title from prs where days > 5")).toEqual(["It's faster"]);
+  expect(titles("select title from prs where days <= 3")).toEqual(["Fix a bug", "Fix 100% of it"]);
+});

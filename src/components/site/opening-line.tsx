@@ -28,12 +28,14 @@ export function OpeningLine() {
       timer = window.setTimeout(stop, GIVE_UP);
     };
     document.addEventListener("click", press);
-    // Coming back to a page the browser kept as it was left.
+    // Coming back to a page, whether the browser kept it as it was left or the router did.
     window.addEventListener("pageshow", stop);
+    window.addEventListener("popstate", stop);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener("click", press);
       window.removeEventListener("pageshow", stop);
+      window.removeEventListener("popstate", stop);
     };
   }, []);
 

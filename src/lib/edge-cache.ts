@@ -5,8 +5,10 @@ import { site } from "@/lib/site";
 
 const PREFETCH = { RSC: "1", "Next-Router-Prefetch": "1" };
 
-/** What a browser asks for to open a page: the page itself, then the two parts a link fetches. */
+/** What a browser asks for to open a page: the page itself, then the two parts a link fetches.
+ *  A file such as the feed has no parts. */
 export function asks(path: string): Record<string, string>[] {
+  if (/\.\w+$/.test(path)) return [{}];
   const route = path === "/" ? "" : path.replace(/^\/notes\/[^/]+$/, "/notes/$d$slug");
   return [
     {},
