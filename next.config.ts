@@ -97,17 +97,19 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "default-src 'none'; style-src 'unsafe-inline'",
+            value: "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
           },
           { key: "X-Robots-Tag", value: "noindex" },
         ],
       },
       // Markdown copies and generated share images are for agents and link previews, not search
       // results: Google was crawling them and listing them as "Crawled - currently not indexed".
-      ...["/:path*.md", "/opengraph-image", "/:path*/opengraph-image"].map((source) => ({
-        source,
-        headers: [noindex],
-      })),
+      ...["/:path*.md", "/md/:path*", "/opengraph-image", "/:path*/opengraph-image"].map(
+        (source) => ({
+          source,
+          headers: [noindex],
+        }),
+      ),
       // The same URL answers with HTML or Markdown, so caches must key on Accept.
       ...markdownPages.flatMap(({ source, markdown }) => [
         { source, headers: [{ key: "Vary", value: "Accept" }] },

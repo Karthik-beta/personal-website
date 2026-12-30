@@ -114,14 +114,20 @@ async function siteIcon(site: string) {
     find((rel) => rel === "apple-touch-icon") ??
     find((rel, type) => rel.split(" ").includes("icon") && type === "image/png") ??
     find((rel, type) => rel.split(" ").includes("icon") && type !== "image/svg+xml");
-  return dataUrl(new URL(tag ? attr(tag, "href") : "/favicon.ico", site).href);
+  return picture(new URL(tag ? attr(tag, "href") : "/favicon.ico", site).href, 64);
 }
 
-async function dataUrl(url: string) {
+/** An image as a small data URL, `size` pixels square: twice what the page shows. */
+async function picture(url: string, size: number) {
   const res = await fetch(url, { headers: { "User-Agent": userAgent }, signal: timeout() });
   const type = res.headers.get("content-type") ?? "";
   if (!res.ok || !type.startsWith("image/")) throw new Error(`${url}: HTTP ${res.status} ${type}`);
-  return `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
+  const { default: sharp } = await import("sharp");
+  const webp = await sharp(await res.arrayBuffer())
+    .resize(size, size, { fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toBuffer();
+  return `data:image/webp;base64,${webp.toString("base64")}`;
 }
 
 async function getJson(url: string, init?: RequestInit) {
@@ -464,7 +470,9 @@ async function fetchGitHub(token: string, now: Date, today: string) {
   // Swap each avatar URL for the image itself; a repository whose image fails just has none.
   await Promise.all(
     contributions.map(async (entry) => {
-      entry.avatar = entry.avatar ? await dataUrl(entry.avatar).catch(() => undefined) : undefined;
+      entry.avatar = entry.avatar
+        ? await picture(entry.avatar, 48).catch(() => undefined)
+        : undefined;
     }),
   );
 

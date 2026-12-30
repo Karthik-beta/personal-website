@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Only src/: scratch folders beside it hold saved pages, whose class names ended up in the CSS. */
+@import "tailwindcss" source("..");
 
 /*
  * Design tokens. Source of truth: docs/design/02-typography.md, 03-color.md,

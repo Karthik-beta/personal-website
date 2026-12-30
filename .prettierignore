@@ -8,3 +8,6 @@ AGENTS.md
 /.wiki/
 /src/content/resume.json
 /.verify-runs/
+/.playwright-mcp/
+/docs/content/
+/docs/research/

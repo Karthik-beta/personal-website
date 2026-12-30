@@ -8,7 +8,15 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Must come last: turns off ESLint rules that would fight Prettier's formatting.
   prettier,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    ".verify-runs/**",
+    ".playwright-mcp/**",
+    "docs/content/**",
+  ]),
 ]);
 
 export default eslintConfig;

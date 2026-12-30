@@ -12,7 +12,9 @@ export type { OpenSourceData } from "./fetch";
  */
 export async function getOpenSource(): Promise<OpenSourceData> {
   "use cache";
-  cacheLife("hours");
+  // Next's "hours" would drop the copy after a day without visitors, and the next one would wait
+  // for GitHub. `stale` matches the rest of the site (next.config.ts).
+  cacheLife({ stale: 3600, revalidate: 3600, expire: 30 * 86_400 });
   return fetchOpenSource({
     token: process.env.GITHUB_TOKEN,
     fallback: snapshot as OpenSourceData,

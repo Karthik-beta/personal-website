@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/notes/[slug]">): 
   const { isEnabled } = await draftMode();
   if (isEnabled) return { title: "Draft preview", robots: { index: false, follow: false } };
   const note = await getNote(slug);
-  if (!note) return {};
+  if (!note) return { title: "Page not found" };
   const url = `/notes/${note.slug}`;
   const shared = { title: `${note.title} | ${site.name}`, description: note.summary };
   return {

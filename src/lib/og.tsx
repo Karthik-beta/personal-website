@@ -2,7 +2,6 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
-import sharp from "sharp";
 import { day, lit, night, sea } from "@/lib/motion/palette";
 import { earth, tiles } from "@/lib/og-art";
 import { site } from "@/lib/site";
@@ -14,17 +13,15 @@ import { site } from "@/lib/site";
 // change; otherwise LinkedIn and others keep showing their cached copy.
 export const ogSize = { width: 1200, height: 630 };
 
-const white = "#eef6f4";
+export const white = "#eef6f4";
 const dawn = "#ffdf9f";
 
-const asset = (path: string) => readFile(join(process.cwd(), "assets", path));
-
-const [medium, semibold, hello] = await Promise.all([
-  asset("fonts/static/FamiljenGrotesk-Medium.ttf"),
-  asset("fonts/static/FamiljenGrotesk-SemiBold.ttf"),
-  asset("photo/about/hello-poster.jpg"),
+// Each path is written out in full: from a path put together at run time, the build can't tell which
+// files are needed, and puts all of assets/ in every image's function.
+const [medium, semibold] = await Promise.all([
+  readFile(join(process.cwd(), "assets/fonts/static/FamiljenGrotesk-Medium.ttf")),
+  readFile(join(process.cwd(), "assets/fonts/static/FamiljenGrotesk-SemiBold.ttf")),
 ]);
-const helloSrc = `data:image/jpeg;base64,${hello.toString("base64")}`;
 
 const fonts = [
   { name: "Familjen Grotesk", data: medium, weight: 500 as const, style: "normal" as const },
@@ -32,7 +29,7 @@ const fonts = [
 ];
 
 /** The ground, the name with its light at the top, and the words under it. */
-function card({
+export function card({
   ground,
   ink,
   light = lit,
@@ -91,7 +88,7 @@ function card({
   );
 }
 
-function Picture({
+export function Picture({
   src,
   width,
   height,
@@ -129,25 +126,6 @@ export function renderEarthCard({ title, after }: { title: string; after: string
     ),
     behind: <Picture src={earth(900)} width={900} height={900} left={620} top={-60} />,
   });
-}
-
-/** About: Karthik in front of the sun. A JPEG: as a PNG the photo is over WhatsApp's limit. */
-export async function renderPosterCard({ title, role }: { title: string; role: string }) {
-  const png = await card({
-    ground: night,
-    ink: white,
-    title,
-    size: 132,
-    width: 520,
-    below: (
-      <span style={{ marginTop: 28, fontSize: 44, fontWeight: 500, lineHeight: 1.1, color: lit }}>
-        {role}
-      </span>
-    ),
-    behind: <Picture src={helloSrc} width={640} height={763} left={560} top={-86} />,
-  }).arrayBuffer();
-  const jpeg = await sharp(png).jpeg({ quality: 86 }).toBuffer();
-  return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": "image/jpeg" } });
 }
 
 /** Resume: one dot for each customer deployment. */

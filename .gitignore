@@ -60,3 +60,7 @@ Desktop.ini
 !/docs/research/README.md
 /docs/content/*
 !/docs/content/README.md
+
+# Screenshots and logs from browser checks
+/.verify-runs/
+/.playwright-mcp/

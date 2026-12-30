@@ -51,3 +51,21 @@ test("an app with no release yet has no version and doesn't make the page look o
   ]);
   expect(fetchedAt >= started && fetchedAt < github.fetchedAt).toBe(true);
 });
+
+test("a project's icon is shrunk to what the page shows", async () => {
+  const { default: sharp } = await import("sharp");
+  const big = await sharp({ create: { width: 180, height: 180, channels: 3, background: "red" } })
+    .png()
+    .toBuffer();
+  globalThis.fetch = (async (url: string | URL | Request) => {
+    if (String(url).endsWith("/releases/latest"))
+      return Response.json({ tag_name: "v1.0.0", published_at: "2026-12-28T14:54:32Z" });
+    return String(url).endsWith("icon.png")
+      ? new Response(new Uint8Array(big), { headers: { "Content-Type": "image/png" } })
+      : new Response(`<link rel="apple-touch-icon" href="/icon.png">`);
+  }) as typeof fetch;
+  const { releases } = await fetchOpenSource({ fallback });
+  const icon = releases.find((release) => release.icon)!.icon!;
+  const { width, format } = await sharp(Buffer.from(icon.split(",")[1], "base64")).metadata();
+  expect([width, format]).toEqual([64, "webp"]);
+});
