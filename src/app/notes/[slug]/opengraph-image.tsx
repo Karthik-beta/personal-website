@@ -1,4 +1,4 @@
-import { getMediaFile, getNote } from "@/lib/notes";
+import { getMediaFile, getNote, noteParams } from "@/lib/notes";
 import { mediaExtension } from "@/lib/notes/media";
 import { ogSize, renderNoteCard, renderNoteHeroCard } from "@/lib/og";
 import { site } from "@/lib/site";
@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 export const alt = `A note by ${site.name}: its title.`;
 export const size = ogSize;
 export const contentType = "image/png";
+export const generateStaticParams = noteParams;
 
 const dataTypes = { png: "image/png", svg: "image/svg+xml" } as const;
 

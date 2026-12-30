@@ -179,7 +179,7 @@ export function FilmPlayer({
       <p
         role="status"
         data-theme="dark"
-        className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] rounded-control bg-paper px-4 py-2 text-sm text-ink empty:sr-only md:top-5 md:left-5"
+        className="absolute right-4 bottom-6 left-22 w-fit rounded-control bg-paper px-4 py-2 text-sm text-ink empty:sr-only md:bottom-10 md:left-28"
       >
         {failed && "The film didn’t load. Check your connection, then press play again."}
       </p>

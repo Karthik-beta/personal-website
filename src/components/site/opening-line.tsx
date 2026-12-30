@@ -21,7 +21,7 @@ export function OpeningLine() {
       setLeaving(undefined);
     };
     const press = (event: MouseEvent) => {
-      const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+      const link = (event.target as Element).closest?.<HTMLAnchorElement>("a[href]");
       if (!link || !opensAnotherPage(link, event, location)) return;
       window.clearTimeout(timer);
       setLeaving(location.pathname);

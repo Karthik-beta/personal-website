@@ -28,10 +28,12 @@ export function workingPeriods(now: number, options = workingHours): Periods {
 
 /**
  * The periods for the clock (ADR 0034), computed on the server with workclock so its
- * WebAssembly never reaches the browser. Cached for hours; the page picks the current state.
+ * WebAssembly never reaches the browser. Refreshed hourly; the page
+ * picks the current state. Kept for a week, well inside the days it knows, so that a quiet day
+ * doesn't leave the next visitor waiting for a fresh page.
  */
 export async function getWorkingPeriods(): Promise<Periods> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 3600, revalidate: 3600, expire: 7 * 86_400 });
   return workingPeriods(Date.now());
 }

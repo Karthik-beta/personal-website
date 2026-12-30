@@ -165,6 +165,15 @@ export async function getNotes(): Promise<Note[]> {
   }
 }
 
+/**
+ * The notes to prerender. Cache Components needs at least one: with none (no token at build time),
+ * a slug that can't be a real note (they are kebab-case), which renders the not-found page.
+ */
+export async function noteParams() {
+  const notes = await getNotes();
+  return notes.length > 0 ? notes.map((note) => ({ slug: note.slug })) : [{ slug: "_" }];
+}
+
 export async function getNote(slug: string): Promise<Note | undefined> {
   return (await getNotes()).find((note) => note.slug === slug);
 }

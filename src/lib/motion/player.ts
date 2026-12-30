@@ -137,7 +137,7 @@ export function createPlayer({
   }
 
   function onClick(event: MouseEvent) {
-    const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+    const link = (event.target as Element).closest?.<HTMLAnchorElement>("a[href]");
     if (!link || link.target || link.origin !== location.origin) return;
     if (link.pathname === location.pathname) return;
     cancelAnimationFrame(frame);

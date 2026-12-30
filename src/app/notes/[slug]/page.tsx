@@ -4,21 +4,14 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DraftBar } from "@/components/notes/draft-bar";
 import { NoteArticle } from "@/components/notes/note-article";
-import { getDraftNotes, getNote, getNotes, neighbours } from "@/lib/notes";
+import { getDraftNotes, getNote, getNotes, neighbours, noteParams } from "@/lib/notes";
 import { isSafeRef } from "@/lib/notes/github";
 import { site } from "@/lib/site";
 
 // New notes appear without a build (ADR 0033): published notes are prerendered, and a note
 // merged later is rendered on its first visit and then cached until the webhook clears "notes".
 
-// Cache Components needs at least one param. With no notes (no token at build time), this slug
-// can't be a real note (slugs are kebab-case), so it renders the not-found page.
-const placeholder = "_";
-
-export async function generateStaticParams() {
-  const notes = await getNotes();
-  return notes.length > 0 ? notes.map((note) => ({ slug: note.slug })) : [{ slug: placeholder }];
-}
+export const generateStaticParams = noteParams;
 
 export async function generateMetadata({ params }: PageProps<"/notes/[slug]">): Promise<Metadata> {
   const { slug } = await params;

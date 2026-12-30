@@ -66,7 +66,7 @@ export default function Torch({ onClose }: EggProps) {
       "focusin",
       (event) => {
         const target = event.target as Element;
-        if (!target.matches(":focus-visible")) return;
+        if (!target.matches?.(":focus-visible")) return;
         const box = target.getBoundingClientRect();
         point(box.left + box.width / 2, box.top + box.height / 2);
       },
@@ -76,7 +76,7 @@ export default function Torch({ onClose }: EggProps) {
     window.addEventListener(
       "pointerdown",
       (event) => {
-        if ((event.target as Element).closest("[data-egg=torch]")) onHold(event, onClose);
+        if ((event.target as Element).closest?.("[data-egg=torch]")) onHold(event, onClose);
       },
       { signal },
     );
