@@ -92,9 +92,36 @@ export const hello = {
     title: "My resume has footnotes.",
     image: "My resume\nhas footnotes.",
     message: "Hi Karthik, I read the footnotes. I’m hiring for:",
-    more: [
-      "It has notes in the margin that link to the code, the case studies or a live demo. Where client code is private, the note says so.",
-    ],
+    intro:
+      "Below is a piece of it, word for word. The notes link to the code, the packages and the live products, so you can check me before you write to me.",
+    sheet: "Four lines, with their notes",
+    more: {
+      title: "What else you can check",
+      items: [
+        {
+          title: "40 merged pull requests",
+          text: "Across 9 projects, including Zed, Haystack and Hugging Face. Each one links to GitHub, where the project’s own team accepted it.",
+          link: { label: "Check the list", href: "/open-source" },
+        },
+        {
+          title: "A pager that keeps every alert",
+          text: "The core of Bellrope is mathematically proven never to lose a saved alert. It isn’t released yet, but the proofs are public.",
+          link: {
+            label: "See what is proven",
+            href: "https://github.com/Karthik-beta/bellrope/blob/main/PROOFS.md",
+          },
+        },
+        {
+          title: "And what you can’t",
+          text: "My 20+ customer deployments at Getin Solutions were client work, so there’s no public code to show. The resume says so, right beside that line.",
+          link: { label: "Find it on the resume", href: site.resume },
+        },
+      ],
+    },
+    whole: {
+      title: "The whole resume",
+      text: "Read it on the site with its notes, or take the PDF with you.",
+    },
   },
 } as const;
 
@@ -274,23 +301,11 @@ export const plantedBugs: PlantedBug[] = [
   },
 ];
 
-/** Claims from the resume, with what backs each one. */
+/** The lines of the resume on the footnotes page, and which of their notes stand beside them. */
 export const footnotes = [
-  {
-    claim: "40 merged pull requests across 9 projects.",
-    note: "Each one links to GitHub.",
-    link: { label: "Check the list", href: "/open-source" },
-  },
-  {
-    claim: "280 times faster than the Python library it replaces.",
-    note: "The numbers are public.",
-    link: { label: "Check the numbers", href: "/work/workclock" },
-  },
-  {
-    claim: "30+ customer deployments at 2 companies.",
-    note: "Where the code is private, it says so.",
-    link: { label: "Read the resume", href: site.resume },
-  },
+  { bullets: ["pivotr-1", "pivotr-2"], facts: ["pivotr.erp-modules", "pivotr.deployments"] },
+  { bullets: ["blinkql-1"], facts: ["blinkql.what"] },
+  { bullets: ["workclock-1"], facts: ["workclock.what"] },
 ];
 
 /** Every measured run in milliseconds, from the Evidence table of Blinkql's P-08 write-up. */

@@ -3,9 +3,9 @@ import { CopyEmail } from "@/components/site/copy-email";
 import { buttonClasses, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Photo } from "@/components/ui/photo";
+import { TextLink } from "@/components/ui/text-link";
 import { hello, helloWords, messageLink, type HelloKey } from "@/content/hello";
 import { home } from "@/content/home";
-import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
 import photo from "../../../assets/photo/karthik-parameshwara-square.jpg";
 
@@ -35,9 +35,9 @@ function HelloPerson() {
   );
 }
 
-function HelloActions({ message, className }: { message: string; className?: string }) {
+function HelloActions({ message }: { message: string }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+    <div className="flex flex-wrap items-center gap-3">
       <a
         href={messageLink(message)}
         target="_blank"
@@ -61,7 +61,7 @@ export function HelloShell({
   children,
   aside,
 }: {
-  ad: "bugs" | "speed";
+  ad: HelloKey;
   children: React.ReactNode;
   /** Beside the email, at the end. */
   aside: React.ReactNode;
@@ -99,7 +99,7 @@ export function HelloPoints({
   items,
 }: {
   title: string;
-  items: readonly { title: string; text: string }[];
+  items: readonly { title: string; text: string; link?: { label: string; href: string } }[];
 }) {
   return (
     <section>
@@ -109,33 +109,14 @@ export function HelloPoints({
           <div key={item.title} className="max-w-[33rem]">
             <h3 className="text-xl font-medium tight-heading">{item.title}</h3>
             <p className="mt-2">{item.text}</p>
+            {item.link && (
+              <p className="mt-2">
+                <TextLink href={item.link.href}>{item.link.label}</TextLink>
+              </p>
+            )}
           </div>
         ))}
       </div>
     </section>
-  );
-}
-
-/** A page an ad opens (ADR 0051): who, the claim, the proof and how to reply, on one phone screen. */
-export function HelloPage({ ad, children }: { ad: "footnotes"; children: React.ReactNode }) {
-  const { title, placement, message, more } = hello[ad];
-  return (
-    <main id="content" data-track-placement={placement} className="pt-4 pb-16 lg:pt-12 lg:pb-24">
-      <Container className="grid gap-x-16 lg:grid-cols-2">
-        <div className="grid content-start gap-5">
-          <HelloPerson />
-          <h1 className="max-w-[13em] text-3xl font-medium tight-heading">{title}</h1>
-        </div>
-        <div className="mt-5 lg:row-span-2 lg:mt-0">{children}</div>
-        <HelloActions message={message} className="mt-5 self-start" />
-        <div className="mt-12 grid max-w-[33rem] gap-4 lg:col-span-2 lg:mt-20">
-          {more.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-          <h2 className="mt-10 text-xl font-medium tight-heading">{helloWords.closing}</h2>
-          <CopyEmail email={site.email} />
-        </div>
-      </Container>
-    </main>
   );
 }

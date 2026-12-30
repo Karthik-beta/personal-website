@@ -27,6 +27,8 @@ page that carries on from the sentence that was pressed.
    explains each failure, in place of the race of dots.
 7. **`/hello/bugs` follows the same layout** (added the same day). Its lights are sorted by how many
    simulated runs each bug survived, and pressing one shows the code change behind it.
+8. **`/hello/footnotes` shows a cut of the real resume** (added the same day): four lines and their
+   margin notes, read from `resume.json`, so the page can't say anything the resume doesn't.
 
 ## Consequences
 
