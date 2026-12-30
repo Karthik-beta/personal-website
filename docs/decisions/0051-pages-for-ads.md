@@ -25,12 +25,14 @@ page that carries on from the sentence that was pressed.
 6. **`/hello/speed` has its own layout** (added the same day). An engineer who pressed the ad wrote
    that it promised architecture and the page had none. It now draws all 120 measured runs and
    explains each failure, in place of the race of dots.
+7. **`/hello/bugs` follows the same layout** (added the same day). Its lights are sorted by how many
+   simulated runs each bug survived, and pressing one shows the code change behind it.
 
 ## Consequences
 
 - The runs on the speed page are copied from Blinkql's P-08 write-up; a test compares them with its
   published medians.
-- The bug names repeat Bellrope's `tests/gates/planted.mjs`. If that list changes, change
-  `src/content/hello.ts` with it.
+- The bugs and their code repeat Bellrope's `tests/gates/planted.mjs`, and the run numbers come from
+  its nightly job of 29 December 2026. If that list changes, change `src/content/hello.ts` with it.
 - These visitors' phones do a little more work during the first seconds.
 - When the ads are over, the pages can stay: old links to them keep working.

@@ -7,16 +7,43 @@ export const hello = {
     title: "I planted 21 bugs in my own pager. One gets away.",
     image: "21 bugs, planted.\n20 caught.\nOne got away.",
     message: "Hi Karthik, I tapped the dark light.",
-    more: [
-      "Bellrope is the on-call pager I’m building: when software breaks, it messages people one after another until someone answers. It runs in a test deployment and isn’t released yet.",
-      "A pager that fails quietly is worse than none. So every night a job puts these bugs back into the code, one at a time, and checks that the tests notice.",
-    ],
-    links: [
-      {
-        label: "See all 21 in the code",
+    intro:
+      "Bellrope is the on-call pager I’m building: when software breaks, it messages people one after another until someone answers. A pager that fails quietly is worse than none. So every night a job plants 21 bugs in its code, one at a time, and checks that my tests notice.",
+    board: {
+      title: "How long each bug survived",
+      text: "Each light is a bug, sorted by how many simulated runs it took to catch it. Press one to see it in the code.",
+      change: "What the job changes",
+      source:
+        "Results of the run on 29 December 2026. Bellrope runs in a test deployment and isn’t released yet.",
+      link: {
+        label: "All 21 in the code",
         href: "https://github.com/Karthik-beta/bellrope/blob/main/tests/gates/planted.mjs",
       },
-    ],
+    },
+    missed: {
+      title: "The one that got away",
+      text: [
+        "Someone presses an old button and gets the wrong reply. Bellrope’s core still refuses the press, so no alert changes. The simulator can’t see that reply, so 10,000 runs go by and nothing looks wrong.",
+        "It stays on the list, with that reason beside it. If the simulator ever does catch it, the job fails until I correct the list.",
+      ],
+    },
+    how: {
+      title: "Why I trust the 20 it caught",
+      items: [
+        {
+          title: "Everything goes wrong at once",
+          text: "Each run plays the whole pager for up to half an hour. A random seed decides what happens and what fails. Then the faults stop, and every open alert has to carry on in time.",
+        },
+        {
+          title: "It believes people, not the pager",
+          text: "The checks compare what senders and the people on call saw. They don’t ask the pager’s own records whether it did well.",
+        },
+        {
+          title: "It tests itself first",
+          text: "The job starts with no bug planted. If that fails, it stops there, because a broken simulator would seem to catch everything.",
+        },
+      ],
+    },
   },
   speed: {
     placement: "hello_speed",
@@ -68,7 +95,6 @@ export const hello = {
     more: [
       "Every line on it is written to be checked. Most have a note beside them that links to the code, the numbers or a live demo. Where client code is private, the note says so.",
     ],
-    links: [],
   },
 } as const;
 
@@ -87,32 +113,165 @@ const xUserId = "2271237014";
 export const messageLink = (text: string) =>
   `https://x.com/messages/compose?recipient_id=${xUserId}&text=${encodeURIComponent(text)}`;
 
-/** The planted bugs, in the order of tests/gates/planted.mjs in the Bellrope repo. */
-export const plantedBugs: { text: string; missed?: true }[] = [
-  { text: "The last message went out before checking that anything could be saved." },
-  { text: "A refused message was tried again before checking that anything could be saved." },
-  { text: "The next person’s message went out before checking that anything could be saved." },
-  { text: "Setting the same alarm twice saved nothing." },
-  { text: "Updates counted in the order they arrived, not the order they happened." },
-  { text: "The next person got a message although somebody had just answered." },
-  { text: "The last message went out although the alert had just started again." },
-  { text: "An old message took the words of a newer round." },
-  { text: "Two runs sent messages at the same time." },
-  { text: "A late timer counted before the message was sent, so a person was skipped." },
-  { text: "The last message was tried only once." },
-  { text: "Nobody noted who had the last message." },
-  { text: "It said “accepted” before the alert was on the list." },
-  { text: "A stranger could answer the alert." },
+/**
+ * The planted bugs, in the order of tests/gates/planted.mjs in the Bellrope repo. `run` is the
+ * simulated run that caught it, from the nightly job of 29 December 2026; the one without it was
+ * missed. `pull` fixed the bug when it was a real one.
+ */
+export type PlantedBug = {
+  text: string;
+  run?: number;
+  file: string;
+  removed?: string;
+  added?: string;
+  pull?: number;
+};
+
+export const plantedBugs: PlantedBug[] = [
   {
-    text: "Someone presses an old button and gets the wrong reply. The core still refuses the press, so no alert changes. The nightly test can’t see that reply, so the bug stays on the list.",
-    missed: true,
+    text: "The last message went out before checking that anything could be saved.",
+    run: 18,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "host.wake_by(next_ms).await?;",
   },
-  { text: "An alarm that failed didn’t set another one." },
-  { text: "A sender’s count wasn’t saved." },
-  { text: "Ended alerts were never deleted." },
-  { text: "After a deletion, rounds started again at one." },
-  { text: "A message taken after an answer was missing from the history." },
-  { text: "A refused message was never tried again." },
+  {
+    text: "A refused message was tried again before checking that anything could be saved.",
+    run: 20,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "host.wake_by(next_ms).await?;",
+  },
+  {
+    text: "The next person’s message went out before checking that anything could be saved.",
+    run: 21,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "host.wake_by(due_ms).await // storage",
+    added: "let _ = due_ms; Ok(())",
+  },
+  {
+    text: "Setting the same alarm twice saved nothing.",
+    run: 2119,
+    file: "crates/cloudflare/src/alert.rs",
+    removed: "if self.changed.get() { alarm_at } else { first_alarm_at }",
+    added: "if true { alarm_at } else { first_alarm_at }",
+  },
+  {
+    text: "Updates counted in the order they arrived, not the order they happened.",
+    run: 589,
+    file: "crates/cloudflare/src/saved.rs",
+    removed: "if version < self.version {",
+    added: "if false && version < self.version {",
+    pull: 96,
+  },
+  {
+    text: "The next person got a message although somebody had just answered.",
+    run: 16,
+    file: "crates/cloudflare/src/alert.rs",
+    removed: "alert.status == Status::Open && alert.place == place) {",
+    added: "alert.status == Status::Open && alert.place == place) && false {",
+  },
+  {
+    text: "The last message went out although the alert had just started again.",
+    run: 135,
+    file: "crates/cloudflare/src/alert.rs",
+    removed: "if self.last_message_until().await?.is_none() {",
+    added: "if self.last_message_until().await?.is_none() && false {",
+    pull: 103,
+  },
+  {
+    text: "An old message took the words of a newer round.",
+    run: 2,
+    file: "crates/cloudflare/src/alert.rs",
+    removed: "let text = if now == Some(round) {",
+    added: "let text = if now == Some(round) || true {",
+  },
+  {
+    text: "Two runs sent messages at the same time.",
+    run: 8,
+    file: "crates/cloudflare/src/alert.rs",
+    removed: "if busy(self.alive_ms.get(), now_ms) {",
+    added: "if false && busy(self.alive_ms.get(), now_ms) {",
+  },
+  {
+    text: "A late timer counted before the message was sent, so a person was skipped.",
+    run: 8,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "left = send(host, left).await?; // others",
+    added:
+      "if left < MOST_MESSAGES || host.timers().await?.iter().all(|(due_ms, _)| *due_ms > host.now_ms()) {\n  left = send(host, left).await?;\n}",
+  },
+  {
+    text: "The last message was tried only once.",
+    run: 2,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "if host.send_last_message().await || host.now_ms() >= until_ms {",
+    added: "if host.send_last_message().await || true || host.now_ms() >= until_ms {",
+  },
+  {
+    text: "Nobody noted who had the last message.",
+    run: 3,
+    file: "crates/cloudflare/src/alert.rs",
+    removed: 'self.changing()?.put(vec![("told".into(), told)]).await?; // storage',
+    added: "let _ = told;",
+  },
+  {
+    text: "It said “accepted” before the alert was on the list.",
+    run: 7,
+    file: "crates/cloudflare/src/alert.rs",
+    removed: "report(self).await?; // others",
+  },
+  {
+    text: "A stranger could answer the alert.",
+    run: 90,
+    file: "crates/cloudflare/src/telegram.rs",
+    removed: "return Outcome::Stranger;",
+    added: "let _ = Outcome::Stranger;",
+  },
+  {
+    text: "Someone pressed an old button and got the wrong reply.",
+    file: "crates/cloudflare/src/telegram.rs",
+    removed: "saved.filter(|(alert, _)| alert.place.round == round)",
+    added: "saved.filter(|(alert, _)| alert.place.round == round || true)",
+  },
+  {
+    text: "An alarm that failed didn’t set another one.",
+    run: 2,
+    file: "crates/cloudflare/src/alert.rs",
+    added: ".filter(|_| false)",
+  },
+  {
+    text: "A sender’s count wasn’t saved.",
+    run: 11,
+    file: "crates/cloudflare/src/senders.rs",
+    removed: 'storage.put(vec![("full_ms".into(), full_ms)]).await?;',
+    added: "let _ = full_ms;",
+  },
+  {
+    text: "Ended alerts were never deleted.",
+    run: 2,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "host.delete().await?; // storage",
+  },
+  {
+    text: "After a deletion, rounds started again at one.",
+    run: 2,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "now_ms.checked_sub(1).map(unused)",
+    added: "now_ms.checked_sub(1).map(|_| unused(0))",
+  },
+  {
+    text: "A message taken after an answer was missing from the history.",
+    run: 22,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "return host.note(entry, place).await; // storage",
+    added: "let _ = entry; return Ok(());",
+  },
+  {
+    text: "A refused message was never tried again.",
+    run: 134,
+    file: "crates/cloudflare/src/pager.rs",
+    removed: "if let Some((place, started_ms, wait_ms)) = waiting.filter(ready) {",
+    added: "if let Some((place, started_ms, wait_ms)) = waiting.filter(ready).filter(|_| false) {",
+  },
 ];
 
 /** Claims from the resume, with what backs each one. */

@@ -25,15 +25,15 @@ export function renderBugsCard() {
           gap: 18,
         }}
       >
-        {plantedBugs.map(({ missed }, i) => (
+        {plantedBugs.map(({ run }, i) => (
           <div
             key={i}
             style={{
               width: 60,
               height: 60,
               borderRadius: 30,
-              border: `5px solid ${missed ? unlit : lit}`,
-              backgroundColor: missed ? night : lit,
+              border: `5px solid ${run ? lit : unlit}`,
+              backgroundColor: run ? lit : night,
             }}
           />
         ))}
