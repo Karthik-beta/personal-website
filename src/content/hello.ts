@@ -5,7 +5,7 @@ export const hello = {
   bugs: {
     placement: "hello_bugs",
     title: "I planted 21 bugs in my own pager. One gets away.",
-    image: "21 bugs, planted.\n20 caught.\nWhich one\ngot away?",
+    image: "21 bugs, planted.\n20 caught.\nOne got away.",
     message: "Hi Karthik, I tapped the dark light.",
     more: [
       "Bellrope is the on-call pager I’m building: when software breaks, it messages people one after another until someone answers. It runs in a test deployment and isn’t released yet.",
@@ -90,24 +90,21 @@ export const plantedBugs: { text: string; missed?: true }[] = [
   { text: "A refused message was never tried again." },
 ];
 
-/** Claims from the resume, with what backs each one. `short` is for the ad's picture. */
+/** Claims from the resume, with what backs each one. */
 export const footnotes = [
   {
     claim: "40 merged pull requests across 9 projects.",
     note: "Each one links to GitHub.",
-    short: "40 merged pull requests. Each one is linked.",
     link: { label: "Check the list", href: "/open-source" },
   },
   {
     claim: "280 times faster than the Python library it replaces.",
     note: "The numbers are public.",
-    short: "280 times faster. The numbers are public.",
     link: { label: "Check the numbers", href: "/work/workclock" },
   },
   {
     claim: "30+ customer deployments at 2 companies.",
     note: "Where the code is private, it says so.",
-    short: "30+ deployments. Private code? It says so.",
     link: { label: "Read the resume", href: site.resume },
   },
 ];
