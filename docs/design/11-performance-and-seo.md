@@ -195,15 +195,15 @@ and the [Schema Markup Validator](https://validator.schema.org/).
 
 Set for every path in `next.config.ts` ([ADR 0013](../decisions/0013-search-and-security-headers.md)):
 
-| Header                       | Value (summary)                                                                | What it does                                                    |
-| ---------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| `Content-Security-Policy`    | own origin only, plus the analytics tags; no plugins; `frame-ancestors 'none'` | Blocks scripts and other content from anywhere not listed       |
-| `X-Content-Type-Options`     | `nosniff`                                                                      | Browsers don't guess file types                                 |
-| `X-Frame-Options`            | `DENY`                                                                         | No other site can show this one in a frame (older browsers)     |
-| `Referrer-Policy`            | `strict-origin-when-cross-origin`                                              | Other sites see only "karthik.nz" as the referrer, not the path |
-| `Cross-Origin-Opener-Policy` | `same-origin`                                                                  | Pages opened from here can't reach back into this one           |
-| `Permissions-Policy`         | camera, microphone, location, payment, USB and Topics off                      | The site never asks for these                                   |
-| `Strict-Transport-Security`  | from Vercel, two years                                                         | HTTPS only                                                      |
+| Header                       | Value (summary)                                                                | What it does                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `Content-Security-Policy`    | own origin only, plus the analytics tags; no plugins; `frame-ancestors 'none'` | Blocks scripts and other content from anywhere not listed                                      |
+| `X-Content-Type-Options`     | `nosniff`                                                                      | Browsers don't guess file types                                                                |
+| `X-Frame-Options`            | `DENY`                                                                         | No other site can show this one in a frame (older browsers)                                    |
+| `Referrer-Policy`            | `strict-origin-when-cross-origin`                                              | Other sites see only "karthik.nz" as the referrer, not the path                                |
+| `Cross-Origin-Opener-Policy` | `same-origin`                                                                  | Pages opened from here can't reach back into this one. Off with `gtm_debug`, for Tag Assistant |
+| `Permissions-Policy`         | camera, microphone, location, payment, USB and Topics off                      | The site never asks for these                                                                  |
+| `Strict-Transport-Security`  | from Vercel, two years                                                         | HTTPS only                                                                                     |
 
 - The CSP allows `'unsafe-inline'` scripts because pages are pre-rendered: a per-request nonce
   would make every page render on demand. It still blocks every third-party script except the

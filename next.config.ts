@@ -85,6 +85,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Tag Assistant opens the site to preview Tag Manager changes, and has to be able to reach it.
+      {
+        source: "/:path*",
+        has: [{ type: "query", key: "gtm_debug" }],
+        headers: [{ key: "Cross-Origin-Opener-Policy", value: "unsafe-none" }],
+      },
       // The films' folder name carries a version, so browsers can keep the files for good (ADR 0046).
       {
         source: "/films/:path*",
