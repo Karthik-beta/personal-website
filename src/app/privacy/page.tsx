@@ -16,7 +16,7 @@ export default function Privacy() {
   return (
     <main id="content" className="py-16 lg:py-24">
       <Container>
-        <MarginGrid margin="Updated 30 Dec 2026">
+        <MarginGrid margin="Updated 1 Jan 2027">
           <div className="grid max-w-[65ch] gap-4">
             <h1 className="text-3xl font-medium tight-heading">Privacy</h1>
             <p className="text-lg">
@@ -40,6 +40,12 @@ export default function Privacy() {
                 partner-sites policy
               </TextLink>
               .
+            </p>
+            <p>
+              My photo&rsquo;s link, karthik.nz/photo.jpg, is counted too. Each time it&rsquo;s
+              opened, my server tells Google Analytics when, which site it was opened from, and
+              roughly where (country or city). It uses no cookies and doesn&rsquo;t send your IP
+              address. The opt-out add-on can&rsquo;t turn this off, because it only works on pages.
             </p>
 
             <h2 className="mt-6 text-xl font-medium tight-heading">X (Twitter) pixel</h2>

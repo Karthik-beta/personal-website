@@ -246,6 +246,8 @@ behaviour.
   scrolling and PDF opens. The site adds `resume_open` (a link to `/resume`), `resume_download`, `email_click` and
   `email_copy`; any element
   with `data-track="<event>"` sends that event when clicked.
+- The server sends `photo_open` when `/photo.jpg` is opened
+  ([ADR 0052](../decisions/0052-photo-link.md)).
 - It sets cookies and there is deliberately no consent banner. `/privacy` says what is recorded
   and how to opt out. Retention stays at two months and Google Signals stays off; the privacy page
   states both.
