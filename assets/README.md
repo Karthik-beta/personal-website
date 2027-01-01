@@ -53,6 +53,9 @@ and saved as JPEG with author, copyright and description in the EXIF metadata. T
 through `next/image`, which re-encodes it (AVIF/WebP) and strips metadata. The favicon is a
 letter: a face is unrecognisable at 16 px.
 
+Job application forms ask for a link to a photo: `https://karthik.nz/photo.jpg`. It serves
+the square photo and counts each opening ([ADR 0052](../docs/decisions/0052-photo-link.md)).
+
 ## Link-preview (Open Graph) images
 
 Not stored here. Each page's `opengraph-image.tsx` renders its own through `src/lib/og.tsx`, with

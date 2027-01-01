@@ -93,6 +93,7 @@ file fully before doing anything in this repo.
 | [0049](docs/decisions/0049-pages-ready-after-a-build.md)         | Mumbai's cache is filled after every build; a light and an opening view show while a page is on its way                         |
 | [0050](docs/decisions/0050-when-github-cannot-be-read.md)        | Each note file is downloaded once; a GitHub failure keeps the old pages and stops a build, never an empty list                  |
 | [0051](docs/decisions/0051-pages-for-ads.md)                     | A page for each X ad (`/hello/…`), its picture is the ad; tags load at once for ad visitors; new `dm_click` event               |
+| [0052](docs/decisions/0052-photo-link.md)                        | `/photo.jpg` for job forms; the server sends GA4 a `photo_open` event each time it is opened                                    |
 
 ## Conventions
 
