@@ -338,6 +338,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Rust", "Python (PyO3)", "WebAssembly", "TypeScript"],
     links: [
       { href: "https://fiscalclock.karthik.nz/", label: "Read the docs" },
+      { href: "https://fiscalclock.karthik.nz/calendars/retail-4-5-4/", label: "4-5-4 calendar dates" },
       { href: gh("fiscalclock"), label: "Code on GitHub" },
     ],
     problem: {
